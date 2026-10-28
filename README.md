@@ -1,9 +1,27 @@
 # TorqueHarbor
 
-TorqueHarbor is a WordPress vehicle maintenance and work order product in development. Its intended workflow connects vehicle records, service reservations, repair fulfillment and rental operations.
+TorqueHarbor is an in-development premium WordPress plugin for vehicle maintenance, work orders and vehicle rentals.
 
-The installable release and customer guide will be provided after verification. This repository is not yet a tested release.
+The intended product connects customer and vehicle records with service appointments, estimates, repair history, preventive maintenance and individual-vehicle rental reservations. These describe the product's direction; they are not a list of released or verified features.
 
-Author: Eduardo Silveira Rios ([webdesigntrade](https://codecanyon.net/user/webdesigntrade)).
+## Availability
 
-Product support: [author support](https://codecanyon.net/user/webdesigntrade).
+No installable release is published by this repository yet. Installation instructions, release notes and confirmed compatibility information will accompany a release. A GitHub source archive is not an installable plugin package.
+
+Development targets PHP 8.3 and a standard WordPress installation with a left-to-right interface. This target is not a compatibility certification or a production-readiness claim.
+
+## Author and contact
+
+TorqueHarbor is maintained by **Eduardo Silveira Rios**.
+
+- Repository: [eduardosrios/plugindev15](https://github.com/eduardosrios/plugindev15).
+- Author and support contact: [webdesigntrade on CodeCanyon](https://codecanyon.net/user/webdesigntrade).
+- Security reports: follow [SECURITY.md](SECURITY.md); keep vulnerabilities and customer data out of public issues.
+
+No marketplace item listing, purchase availability or support response time is claimed here.
+
+## Participation and licensing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [CONTRIBUTORS.md](CONTRIBUTORS.md) before participating.
+
+[LICENSE](LICENSE) explains the GPL-covered code and documentation, the treatment of separable assets and third-party notices. The full GNU GPL version 2 is included in [COPYING](COPYING).

@@ -1,0 +1,40 @@
+TorqueHarbor — licensing notice
+Copyright (C) 2026 Eduardo Silveira Rios
+
+GPL-covered work
+
+TorqueHarbor PHP code and integrated HTML are licensed under the GNU General
+Public License as published by the Free Software Foundation, either version 2
+of the License or, at your option, any later version (GPL-2.0-or-later).
+Newly authored repository documentation is provided under the same terms.
+The complete GNU GPL version 2 text is included in COPYING.
+
+GPL-covered work is provided without warranty, as described in that license.
+Its permissions to use, modify and redistribute are not limited by a purchase
+requirement, a support entitlement or the separable-asset terms below.
+
+Separable original assets
+
+Original separable assets that are not governed by the GPL or another stated
+license may have different terms. When supplied through an Envato Market
+purchase, such assets are governed by the applicable license accompanying
+that purchase. See https://codecanyon.net/licenses/standard .
+
+An asset-specific notice must identify any separate permission grant.
+Public visibility alone does not grant unrestricted reuse of non-GPL assets.
+Do not apply this section to GPL-covered code, integrated HTML, or third-party
+material whose existing license grants different rights.
+
+Third-party material
+
+Third-party components retain their own copyright and license notices.
+Their terms govern those components; this notice does not relicense them.
+Required attribution, license text and source obligations must be preserved.
+
+Status
+
+TorqueHarbor is in development. This notice does not claim that a marketplace
+listing or installable release exists. Any distributed product must identify
+its actual component licenses and include their required notices.
+
+Licensing contact: https://codecanyon.net/user/webdesigntrade
