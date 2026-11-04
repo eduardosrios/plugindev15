@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 			<div><p class="tqh-brand-name">TorqueHarbor</p><p><?php esc_html_e( 'Vehicle maintenance, reservations and rentals', 'torqueharbor' ); ?></p></div>
 		</div>
 		<div class="tqh-header-actions">
-			<a class="tqh-header-button" href="<?php echo esc_url( $this->tqh_url( 'documentation/index.html' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'torqueharbor' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'torqueharbor' ); ?></span></a>
+			<a class="tqh-header-button" href="<?php echo esc_url( is_file( TQH_PATH . 'documentation/index.html' ) ? $this->tqh_url( 'documentation/index.html' ) : admin_url( 'admin.php?page=torqueharbor-instructions' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'torqueharbor' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'torqueharbor' ); ?></span></a>
 			<a class="tqh-header-button" href="https://codecanyon.net/user/webdesigntrade" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'torqueharbor' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'torqueharbor' ); ?></span></a>
 		</div>
 	</header>

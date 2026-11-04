@@ -11,7 +11,9 @@ defined( 'ABSPATH' ) || exit;
 <section class="tqh-panel">
 	<h2><?php esc_html_e( 'Quick reference', 'torqueharbor' ); ?></h2>
 	<p><?php esc_html_e( 'Use the navigation above to open the workflows available to your role. Your permissions also determine which records and actions you can use.', 'torqueharbor' ); ?></p>
+	<?php if ( is_file( TQH_PATH . 'documentation/index.html' ) ) : ?>
 	<p><a href="<?php echo esc_url( $this->tqh_url( 'documentation/index.html' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Access Documentation for the full guide (opens in a new tab)', 'torqueharbor' ); ?></a></p>
+	<?php endif; ?>
 	<h3><?php esc_html_e( 'Set up your shop', 'torqueharbor' ); ?></h3>
 	<ol>
 		<li><?php esc_html_e( 'Use Catalog to prepare the services, resources and availability your shop offers. Use Settings for the registered booking, finance, maintenance and notification policies.', 'torqueharbor' ); ?></li>
