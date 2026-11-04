@@ -1,0 +1,24 @@
+/** Google Maps content keeps its own visible provider attribution. */
+.tqh-maps textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 48rem;
+    margin-bottom: 0.75rem;
+}
+.tqh-maps__canvas {
+    width: 100%;
+    height: 20rem;
+    margin-top: 1rem;
+}
+.tqh-maps__canvas[hidden] {
+    display: none;
+}
+.tqh-maps__disclosure,
+.tqh-maps__attributions {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.tqh-maps__attributions a {
+    margin-right: 0.5rem;
+}

@@ -1,0 +1,71 @@
+/* Custom field manager and scoped answer controls. */
+.tqh-fields fieldset {
+	border: 1px solid #d7dde8;
+	border-radius: 4px;
+	margin: 20px 0;
+	padding: 16px;
+}
+.tqh-fields legend {
+	font-weight: 600;
+	padding: 0 4px;
+}
+.tqh-fields-editor > p > label,
+.tqh-field-services > label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+.tqh-fields-editor input[type="text"],
+.tqh-fields-editor input[type="url"],
+.tqh-fields-editor textarea,
+.tqh-field-form textarea,
+.tqh-field-form input:not([type="radio"]):not([type="checkbox"]),
+.tqh-field-form select {
+	box-sizing: border-box;
+	max-width: 100%;
+	width: 100%;
+}
+.tqh-option-row,
+.tqh-rule-row {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.tqh-option-row label,
+.tqh-rule-row label {
+	display: block;
+	flex: 1 1 180px;
+}
+.tqh-option-row input,
+.tqh-rule-row select {
+	display: block;
+	margin-top: 6px;
+	max-width: 100%;
+	width: 100%;
+}
+.tqh-fields [hidden] {
+	display: none;
+}
+.tqh-fields .tqh-fields-error {
+	background-color: #ffffff;
+	color: #9d201c;
+}
+.tqh-fields .tqh-fields-success {
+	background-color: #ffffff;
+	color: #14663b;
+}
+.tqh-fields .tqh-choice,
+.tqh-fields .tqh-service-add {
+	display: block;
+	margin: 8px 0;
+}
+.tqh-fields .tqh-field-description {
+	white-space: pre-line;
+}
+.tqh-fields nav [aria-current="page"] {
+	background-color: #ffffff;
+	border-color: #1047dc;
+	color: #1047dc;
+}

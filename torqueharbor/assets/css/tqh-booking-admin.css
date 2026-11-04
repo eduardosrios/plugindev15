@@ -1,0 +1,94 @@
+.tqh-booking-admin .tqh-panel {
+	margin: 20px 0;
+}
+
+.tqh-booking-admin .tqh-booking-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.tqh-booking-admin .tqh-booking-form {
+	margin: 16px 0;
+	padding: 16px;
+	border: 1px solid #d8e1ef;
+	border-radius: 6px;
+	background: #fff;
+	color: #172238;
+}
+
+.tqh-booking-admin .tqh-booking-slot {
+	display: block;
+	margin: 8px 0;
+	padding: 10px;
+	border: 1px solid #d8e1ef;
+	border-radius: 4px;
+}
+
+.tqh-booking-admin .tqh-booking-slot:focus-within {
+	outline: 2px solid #1047dc;
+	outline-offset: 2px;
+}
+
+.tqh-booking-admin .tqh-booking-table {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.tqh-booking-admin .tqh-booking-day th {
+	color: #10347a;
+	background: #edf3ff;
+}
+
+.tqh-booking-admin .tqh-booking-state {
+	display: grid;
+	grid-template-columns: minmax(100px, 1fr) minmax(100px, 2fr);
+	max-width: 720px;
+}
+
+.tqh-booking-admin .tqh-booking-state dt,
+.tqh-booking-admin .tqh-booking-state dd {
+	margin: 0;
+	padding: 6px;
+}
+
+.tqh-booking-admin .tqh-booking-state dt {
+	font-weight: 600;
+}
+
+.tqh-booking-admin [hidden] {
+	display: none;
+}
+
+.tqh-booking-print {
+	color: #172238;
+	background: #fff;
+	font: 14px Arial, sans-serif;
+}
+
+.tqh-booking-print table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+.tqh-booking-print th,
+.tqh-booking-print td {
+	padding: 8px;
+	border: 1px solid #aebbd1;
+	text-align: left;
+	vertical-align: top;
+}
+
+@media screen {
+	.tqh-booking-print main {
+		margin: 24px;
+	}
+}
+
+@media print {
+	.tqh-booking-print tr {
+		break-inside: avoid;
+	}
+}

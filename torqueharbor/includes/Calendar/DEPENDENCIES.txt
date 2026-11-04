@@ -1,0 +1,13 @@
+# Local calendar dependency notices
+
+The bundled runtime preserves the original readable PHP source and license notices. PHP-Scoper 0.18.20 adapted the namespace to `TorqueHarborCalendarVendor` and regenerated an authoritative Composer autoloader. No calendar/QR algorithm or license text was changed. The build tools, test decoder and source installation cache are development-only and are not required or bundled as product executables.
+
+| Package | Exact version | Original source reference | License |
+| --- | --- | --- | --- |
+| sabre/vobject | 4.6.1 | 63613f6c53a0a2bddfe22caba0d052e6c59f7d0e | BSD-3-Clause |
+| sabre/xml | 4.1.0 | bec83cbe2f4e1e1ca4254ed8d7caa7e32cc74b05 | BSD-3-Clause |
+| sabre/uri | 3.1.0 | a926c749dddfb289b8a9b5218d16ac06affdc631 | BSD-3-Clause |
+| bacon/bacon-qr-code | 3.1.1 | 4da2233e72eeecd9be3b62e0dc2cc9ed8e2e31c2 | BSD-2-Clause |
+| dasprid/enum | 1.0.7 | b5874fa9ed0043116c72162ec7f4fb50e02e7cce | BSD-2-Clause |
+
+Sources: [sabre/vobject](https://github.com/sabre-io/vobject), [sabre/xml](https://github.com/sabre-io/xml), [sabre/uri](https://github.com/sabre-io/uri), [BaconQrCode](https://github.com/Bacon/BaconQrCode), [DASPRiD/Enum](https://github.com/DASPRiD/Enum). Their original copyright/license files are preserved in each package directory. Native GD generates the QR PNG locally; no external QR service is contacted. Namespace isolation prevents this bundled runtime from publishing the original global library classes/functions into the site's other plugins.

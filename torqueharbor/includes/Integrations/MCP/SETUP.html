@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorqueHarbor — Local API, calendar and Claude Desktop setup</title>
+</head>
+<body>
+<main>
+<h1>Local API, calendar and Claude Desktop setup</h1>
+
+<p>TorqueHarbor serves this installation's calendars and restricted local tools. Calendar clients subscribe to TorqueHarbor. TorqueHarbor does not fetch or synchronize Google, Outlook or Apple calendars. The local MCP process uses this installation's WordPress plugin; it does not call a model, chatbot, seller relay or hosted MCP service.</p>
+
+<h2>Enable the selected protocol</h2>
+
+<p>Open <strong>TorqueHarbor → Advanced → Calendars and local automation</strong>. Individual ICS/subscriptions, notification attachments, appointment QR, the local REST API and local MCP each have actual switches. All start Off. Attachments and QR require calendars; MCP requires the API. Turning API/MCP Off prevents subsequent access, including an existing process or previously cached command result. Turning calendars Off prevents later subscription and individual downloads. Already downloaded files cannot be recalled.</p>
+
+<p>Open <strong>Tools → Calendars and local automation</strong> to create, review and revoke your own credentials and subscriptions. An API credential needs a name, explicit scopes and a UTC expiry within 366 days. Its issuing WordPress account must already possess the actual capabilities; a scope grants no additional role or ownership. A token is shown once in the immediate protected response. Store it privately. Neither list views nor operation receipts can recover it. If the response is lost, review the current list, revoke the uncertain entry and create a replacement. Never put a token in a public page, screenshot, repository, shared export or support log.</p>
+
+<p>Read scopes and write scopes are separate. <code>mcp</code> permits the local MCP session but does not grant any entity/action scope. Write keys identify one exact intent. Reuse a key only for the identical operation/payload. Revisions identify actual current records; a refused stale revision requires a fresh review and a new intent. An uncertain payment/provider result must be reconciled through its own real workflow, never assumed successful.</p>
+
+<h2>REST envelopes</h2>
+
+<p>Use HTTPS for a remotely accessible installation. The isolated loopback installation may use its verified local HTTP address. Send <code>Authorization: Bearer &lt;ONCE_SHOWN_TOKEN&gt;</code> and <code>Content-Type: application/json</code> to the local installation. Tokens are accepted only in this header, never query parameters.</p>
+
+<p>Read endpoint: <code>/wp-json/torqueharbor/v1/local/read</code>.</p>
+
+<pre><code>{&quot;operation&quot;:&quot;bookings.list&quot;,&quot;input&quot;:{&quot;type&quot;:&quot;booking&quot;,&quot;limit&quot;:20,&quot;offset&quot;:0}}</code></pre>
+
+<p>Write endpoint: <code>/wp-json/torqueharbor/v1/local/write</code>.</p>
+
+<pre><code>{&quot;operation&quot;:&quot;bookings.cancel&quot;,&quot;input&quot;:{&quot;id&quot;:123,&quot;revision&quot;:4},&quot;key&quot;:&quot;installation-intent-123-cancel-v4&quot;}</code></pre>
+
+<p>The example identifiers are placeholders; choose actual authorized records and the current domain-required fields. Write operations use the existing real command handlers, including their exact field validation, customer verification, approval, capacity, financial and cutoff rules. Prices supplied by an integration are never authoritative. A quote is created server-side with <code>quotes.create</code>; actual creation/reschedule consumes the reviewed issued quote. Payment, approval and occupancy remain independent.</p>
+
+<p>Fixed reads: <code>bookings.list/get</code> (<code>booking</code> or <code>assessment_request</code>), <code>rentals.list/get</code>, <code>entities.list/get</code> (<code>customer</code>, <code>vehicle</code>, <code>service</code>, <code>service_extra</code>, <code>location</code>, <code>resource</code>), <code>slots.find</code>, <code>payments.list/get</code> (actual financial accounts/balances), and <code>coupons.list/get</code>. List filters are exact typed <code>type</code>, <code>customer_id</code>, <code>status</code>, <code>limit</code> (1–100) and <code>offset</code>. Details require positive integer <code>id</code> and optional allowed <code>type</code>. The slot input is <code>{selection,date,cursor?,limit?}</code> using the real selection schema and location-local <code>YYYY-MM-DD</code>; a page may be empty with a next cursor. Diagnostic requests have no invented occupied appointment interval. Coupon operations require the actual installed coupon module and catalog authority.</p>
+
+<p>Fixed writes: <code>quotes.create</code>; <code>bookings.create/cancel/reschedule/decision/schedule_request</code>; <code>rentals.create/cancel/reschedule</code>; <code>customers.save/archive</code>; <code>vehicles.save/archive</code>; <code>catalog.service.save</code>; <code>catalog.extra.save</code>; <code>finance.offline.record/refund</code>; <code>finance.online.prepare/prepare_action</code>; <code>payments.run</code>; <code>coupons.save/archive</code>. These names cannot be replaced by arbitrary command names, PHP, SQL, paths, callbacks or caller-selected identities. Offline financial facts retain their actual cash/bank/outside restrictions; this API does not invent provider settlement/refund success. Credential creation/revocation is available only through the protected installation UI, not the automation key.</p>
+
+<p>Online preparation reuses the actual provider configuration and guarded payment engine. <code>payments.run</code> executes an existing authorized payment operation through that engine; it does not accept caller-authored provider facts. Its exact input is <code>{operation_id,return_url,cancel_url?}</code>. Return/cancel URLs must use this installation's exact origin and installation path. REST callers may additionally supply a Square <code>source_token</code> only as transient request data; it is never persisted in a command or receipt. MCP never accepts card/source tokens. Raw dispatch, provider apply/reject and provider actors are not automation operations. A transport result remains subject to the actual payment state and authenticated reconciliation; it is not proof of collection, capture or refund.</p>
+
+<h2>Claude Desktop on the installation owner's computer</h2>
+
+<p>Use an actual PHP <strong>8.3 CLI</strong> executable. Use the installed plugin's <code>includes/Integrations/MCP/stdio.php</code> as its only script argument. The process and WordPress installation must be accessible on that computer. This CLI entrypoint starts no web listener. It accepts newline-delimited UTF8 JSON-RPC on standard input and writes only protocol responses on standard output. It stops when the client closes input. Safe setup errors use standard error.</p>
+
+<p>Configure the local client's MCP server entry with the following shape. Replace placeholders with actual local paths and a newly issued private credential. On Windows JSON paths use escaped backslashes or forward slashes.</p>
+
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;torqueharbor&quot;: {
+      &quot;command&quot;: &quot;&lt;PHP_8_3_EXECUTABLE&gt;&quot;,
+      &quot;args&quot;: [&quot;&lt;PLUGIN_ROOT&gt;/includes/Integrations/MCP/stdio.php&quot;],
+      &quot;env&quot;: {
+        &quot;TQH_WORDPRESS_ROOT&quot;: &quot;&lt;WORDPRESS_ROOT&gt;&quot;,
+        &quot;TQH_MCP_TOKEN&quot;: &quot;&lt;PRIVATE_ONCE_SHOWN_CREDENTIAL&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+
+<p>Protect the local client configuration with the operating system account's normal private-file access. Restart the client after changing configuration. Enable the API and MCP switches, issue a credential with <code>mcp</code> plus only the needed operation scopes, then connect. Current expiry, revocation, scope and owner checks run again before every tool read/action and command receipt replay. User capability capture is refreshed for each authenticated call. Removing a role does not grant a key continued access.</p>
+
+<p>Supported negotiation: MCP <code>2025-11-25</code> and <code>2025-06-18</code>; initialization, initialized notification, ping, tools/list and tools/call. Fixed tools use the REST operation names above. Their arguments are <code>{input:&lt;EXACT_TYPED_DOMAIN_FIELDS&gt;}</code> for reads and <code>{input:&lt;EXACT_TYPED_DOMAIN_FIELDS&gt;,key:&lt;STABLE_INTENT_KEY&gt;}</code> for writes. Listing tools grants no operation authority. The client should present consequential writes for user review; the domain still requires actual authorization and current revisions. No sampling, prompts, file browsing, shell command or model inference tool is exposed.</p>
+
+<p>An installed binary, saved key, successful source check or protocol probe does not verify a configured Claude Desktop session. The dashboard and Advanced status retain that distinction. Perform an actual client connection and scoped lookup/action review on the installation owner's computer; keep unavailable client validation as a documented manual follow-up.</p>
+
+<h2>Calendars, QR and availability import</h2>
+
+<p>Individual appointment downloads and QR contain minimal actual event data: stable installation-specific identity, revision, UTC range, generic appointment/rental label, location label and current tentative/confirmed/canceled state. They exclude billing details, VIN, private notes, provider information and credentials. The QR encodes the actual individual ICS bytes, not a ticket or subscription URL. Customer and staff notification attachments validate their actual recipient and assignment separately. An unscheduled diagnostic request has no fictitious calendar slot.</p>
+
+<p>Subscriptions may cover this account's authorized appointments, one actual vehicle or one actual staff resource. The private URL is displayed once. Every fetch checks current owner, role, scope, expiry and revocation. The served window contains the preceding 30 days and next 366 days. Keep the URL private; anyone possessing it can read its minimal scoped events. A calendar application may retain an old downloaded copy after revocation. Client refresh timing is controlled by that application.</p>
+
+<p>Availability import accepts a <strong>local uploaded ICS file</strong>, never an external URL. Select an actual resource, an explicit IANA timezone for floating/date-only events and a UTC review window up to 366 days. Limits: 1 MiB input, 1,000 VEVENT components, 1,000 busy occurrences and 5,000 recurrence scan steps. Standard UTC/TZID, date-only, floating, bounded daily/weekly/monthly/yearly recurrence, EXDATE, RDATE and individual recurrence overrides are supported within the documented parser field combinations. Unsupported rules, custom timezone identifiers, ambiguous/nonexistent local times, malformed dates and excessive input are refused rather than approximated. A file with RRULE and RDATE on the same event is refused. Positive bounded DURATION values are supported instead of DTEND; the two cannot coexist. Expanded occurrences are clipped to the selected review window. Canceled/transparent events do not create busy time. No alarms, attachments or embedded URLs are fetched or run.</p>
+
+<p>Preview preserves existing availability. Review each occurrence/conflict and select valid rows before applying. The preview expires after one hour and binds the actual resource revision. Apply rechecks current reservations and previous imports in the same guarded transaction, then creates actual resource downtime atomically. Existing reservations are never overwritten. Existing busy-time overlap is a review warning and may be combined safely; an identical previous import or an actual reservation blocks that occurrence. Concurrent changes may require a new preview. The import narrows availability; it does not create an appointment, imply capacity, or establish continuing external synchronization.</p>
+
+<p>Protocol references: <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP transport</a>, <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">MCP lifecycle</a>, <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP tools</a>, <a href="https://datatracker.ietf.org/doc/html/rfc5545">iCalendar RFC 5545</a>. Bundled readable dependency sources and their original notices are retained under <code>includes/Calendar/vendor</code>; the adjacent dependency notice records the exact versions and namespace adaptation.</p>
+</main>
+</body>
+</html>

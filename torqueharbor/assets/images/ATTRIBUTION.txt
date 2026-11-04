@@ -1,0 +1,12 @@
+Car repair icon created by Smashicons - Flaticon
+Icon: https://www.flaticon.com/free-icon/car-repair_226308
+Author: https://www.flaticon.com/authors/smashicons
+License terms: https://www.flaticon.com/legal
+
+Suggested equivalent HTML credit, authored for this project:
+<a href="https://www.flaticon.com/free-icon/car-repair_226308" title="car repair icon">Car repair icon created by Smashicons - Flaticon</a>
+
+Keep a visible linked credit on the plugin's Instructions/credits surface wherever
+this illustration is used, and retain this source record with the asset.
+This is an attributed provisional illustration, not the definitive product brand.
+The PNG is supplied under the Flaticon License, not the SimpleBar MIT license.

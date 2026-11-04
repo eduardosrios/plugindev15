@@ -1,0 +1,51 @@
+.tqh-feedback {
+	box-sizing: border-box;
+	max-width: 640px;
+	margin: 24px auto;
+	padding: 24px;
+	color: #1d2735;
+	background-color: #f4f7fb;
+	font-family: Arial, sans-serif;
+	line-height: 1.5;
+}
+.tqh-feedback fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 16px;
+	border: 1px solid #6f7c8f;
+}
+.tqh-feedback label {
+	display: block;
+	margin-top: 16px;
+	font-weight: bold;
+}
+.tqh-feedback select,
+.tqh-feedback textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	padding: 10px;
+	color: #1d2735;
+	background-color: #ffffff;
+	border: 1px solid #6f7c8f;
+	font: inherit;
+}
+.tqh-feedback button {
+	padding: 10px 16px;
+	color: #ffffff;
+	background-color: #1047dc;
+	border: 1px solid #092d8f;
+	border-radius: 4px;
+	font: inherit;
+	cursor: pointer;
+}
+.tqh-feedback :focus-visible {
+	outline: 3px solid #8c3900;
+	outline-offset: 3px;
+}
+.tqh-feedback [role="alert"] {
+	padding: 12px;
+	color: #7d1919;
+	background-color: #ffffff;
+	border-left: 4px solid #a02020;
+}

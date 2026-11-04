@@ -1,0 +1,11 @@
+SimpleBar 6.3.3, containing simplebar-core 1.3.2, is included under its preserved MIT and third-party notices. All copyright, license and disclaimer banners remain intact.
+
+TorqueHarbor isolates its runtime export as tqhSimpleBar, generated classes as tqh-simplebar-, and data attributes as data-tqh-simplebar. The runtime automatic document-wide HTML initializer is disabled. The plugin initializes its bounded scroll regions explicitly and retains native overflow as the fallback when enhancement is unavailable.
+
+Both the runtime JavaScript and the readable source/simplebar.original.js contain local quality corrections. The historical original filename does not mean its bytes are untouched upstream. Corrections use standard prototype APIs, explicit known-host resolution, initialized function scope, equivalent conditional statements, preserved dynamic debounce receivers, genuine environment/export declarations and unambiguous ternary formatting. Frozen helper dictionaries reuse the included Microsoft assignment helper and retain their null prototype.
+
+Static inheritance uses Object.setPrototypeOf, then Reflect.setPrototypeOf, then the existing own-enumerable-property fallback. Hosts without both standard prototype APIs no longer use deprecated __proto__ mutation. Global resolution retains the browser/worker self and Node global paths; unusual hosts exposing neither receive an empty host object instead of evaluating generated code. These boundaries do not claim support for additional environments.
+
+Both stylesheets remove only the later duplicate left/right declarations from the identical scrollbar pseudo-element selector. Earlier declarations retain the same computed values. Vendor compatibility declarations and scrolling behavior remain present.
+
+The source/ directory is readable review and rebuilding material with these documented local corrections. Official SimpleBar 6.3.3 release sources remain available from the upstream project. These changes do not claim an independently verified upstream release.

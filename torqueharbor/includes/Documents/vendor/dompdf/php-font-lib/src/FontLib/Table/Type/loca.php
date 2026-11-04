@@ -1,0 +1,63 @@
+<?php
+/* TorqueHarbor modification 2026-10-28: namespace isolated with PHP-Scoper 0.18.20. Original license and copyright notices are retained. Dynamic lookup corrections are documented in THIRD-PARTY-NOTICES.md. */
+
+
+/**
+ * @package php-font-lib
+ * @link    https://github.com/dompdf/php-font-lib
+ * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
+ */
+namespace TorqueHarborVendor\FontLib\Table\Type;
+
+use TorqueHarborVendor\FontLib\Table\Table;
+/**
+ * `loca` font table.
+ *
+ * @package php-font-lib
+ */
+class loca extends Table
+{
+    protected function _parse()
+    {
+        $font = $this->getFont();
+        $offset = $font->pos();
+        $indexToLocFormat = $font->getData("head", "indexToLocFormat");
+        $numGlyphs = $font->getData("maxp", "numGlyphs");
+        $font->seek($offset);
+        $data = array();
+        // 2 bytes
+        if ($indexToLocFormat == 0) {
+            $d = $font->read(($numGlyphs + 1) * 2);
+            $loc = unpack("n*", $d);
+            for ($i = 0; $i <= $numGlyphs; $i++) {
+                $data[] = isset($loc[$i + 1]) ? $loc[$i + 1] * 2 : 0;
+            }
+        } else if ($indexToLocFormat == 1) {
+            $d = $font->read(($numGlyphs + 1) * 4);
+            $loc = unpack("N*", $d);
+            for ($i = 0; $i <= $numGlyphs; $i++) {
+                $data[] = isset($loc[$i + 1]) ? $loc[$i + 1] : 0;
+            }
+        }
+        $this->data = $data;
+    }
+    function _encode()
+    {
+        $font = $this->getFont();
+        $data = $this->data;
+        $indexToLocFormat = $font->getData("head", "indexToLocFormat");
+        $numGlyphs = $font->getData("maxp", "numGlyphs");
+        $length = 0;
+        // 2 bytes
+        if ($indexToLocFormat == 0) {
+            for ($i = 0; $i <= $numGlyphs; $i++) {
+                $length += $font->writeUInt16($data[$i] / 2);
+            }
+        } else if ($indexToLocFormat == 1) {
+            for ($i = 0; $i <= $numGlyphs; $i++) {
+                $length += $font->writeUInt32($data[$i]);
+            }
+        }
+        return $length;
+    }
+}

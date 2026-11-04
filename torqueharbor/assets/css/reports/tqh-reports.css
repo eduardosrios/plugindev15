@@ -1,0 +1,54 @@
+.tqh-reports .tqh-report-table {
+    max-width: 100%;
+    overflow: auto;
+    margin: 12px 0;
+}
+
+.tqh-reports .tqh-report-table:focus {
+    outline: 2px solid #1047dc;
+    outline-offset: 2px;
+}
+
+.tqh-report-print {
+    color: #172033;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+}
+
+.tqh-report-print table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+}
+
+.tqh-report-print th,
+.tqh-report-print td {
+    padding: 3pt;
+    border: 1px solid #9aa2b1;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tqh-report-print h2 {
+    margin-top: 20pt;
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    .tqh-report-print .tqh-report-table {
+        overflow: visible;
+    }
+
+    .tqh-report-print thead {
+        display: table-header-group;
+    }
+
+    .tqh-report-print tr {
+        page-break-inside: avoid;
+    }
+}

@@ -1,0 +1,144 @@
+.tqh-portal {
+	box-sizing: border-box;
+	max-width: 1100px;
+	margin: 24px auto;
+	border: 1px solid #cbd5e1;
+	border-radius: 12px;
+	color: #172b45;
+	background: #fff;
+	font-family: Arial, sans-serif;
+	line-height: 1.55;
+}
+.tqh-portal *, .tqh-portal *::before, .tqh-portal *::after {
+	box-sizing: inherit;
+}
+.tqh-portal .tqh-portal-header {
+	padding: 24px;
+	border-radius: 11px 11px 0 0;
+	color: #fff;
+	background: #1047dc;
+}
+.tqh-portal .tqh-portal-header h2, .tqh-portal .tqh-portal-header p {
+	margin: 0 0 8px;
+	color: #fff;
+	background: #1047dc;
+}
+.tqh-portal .tqh-portal-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 16px;
+	border-bottom: 1px solid #cbd5e1;
+}
+.tqh-portal button {
+	min-height: 42px;
+	max-width: 100%;
+	padding: 9px 14px;
+	border: 1px solid #1047dc;
+	border-radius: 6px;
+	color: #fff;
+	background: #1047dc;
+	font: inherit;
+	line-height: 1.4;
+	cursor: pointer;
+}
+.tqh-portal .tqh-portal-nav button {
+	color: #1047dc;
+	background: #fff;
+}
+.tqh-portal .tqh-portal-nav button[aria-current="page"] {
+	color: #fff;
+	background: #1047dc;
+}
+.tqh-portal button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+.tqh-portal a {
+	color: #1047dc;
+	background: #fff;
+	text-decoration: underline;
+	overflow-wrap: break-word;
+}
+.tqh-portal :focus-visible {
+	outline: 3px solid #123f7e;
+	outline-offset: 3px;
+}
+.tqh-portal .tqh-portal-content, .tqh-portal footer, .tqh-portal .tqh-portal-feedback {
+	padding: 16px;
+}
+.tqh-portal .tqh-portal-card {
+	margin: 0 0 20px;
+	padding: 18px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+}
+.tqh-portal .tqh-portal-state {
+	font-weight: bold;
+}
+.tqh-portal .tqh-portal-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin: 16px 0;
+}
+.tqh-portal .tqh-portal-control, .tqh-portal .tqh-catalog-field {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+.tqh-portal label, .tqh-portal .tqh-catalog-label {
+	display: block;
+	font-weight: bold;
+}
+.tqh-portal input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .tqh-portal select, .tqh-portal textarea {
+	width: 100%;
+	min-height: 42px;
+	max-width: 100%;
+	margin-top: 5px;
+	padding: 8px;
+	border: 1px solid #64748b;
+	border-radius: 5px;
+	color: #172b45;
+	background: #fff;
+	font: inherit;
+}
+.tqh-portal fieldset, .tqh-portal .tqh-fields {
+	flex-basis: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+.tqh-portal .tqh-catalog-row {
+	margin-bottom: 12px;
+	padding: 12px;
+	border: 1px solid #cbd5e1;
+}
+.tqh-portal .tqh-portal-form-status {
+	flex-basis: 100%;
+}
+.tqh-portal .tqh-portal-pagination, .tqh-portal .tqh-portal-slots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.tqh-portal details {
+	margin: 16px 0;
+}
+.tqh-portal summary {
+	padding: 8px 0;
+	font-weight: bold;
+	cursor: pointer;
+}
+.tqh-portal table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.tqh-portal th, .tqh-portal td {
+	padding: 8px;
+	border: 1px solid #cbd5e1;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+.tqh-portal [hidden] {
+	display: none;
+}

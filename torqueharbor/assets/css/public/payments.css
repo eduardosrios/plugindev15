@@ -1,0 +1,9 @@
+.tqh-public-payments { margin: 1rem 0; padding: 1rem; border: 1px solid #cbd6e6; border-radius: 6px; background: #f5f8ff; color: #183148; }
+.tqh-public-payments form { display: flex; flex-wrap: wrap; gap: 1rem; }
+.tqh-public-payments label { display: flex; flex: 1 1 14rem; flex-direction: column; gap: 0.5rem; min-width: 0; font-weight: 600; }
+.tqh-public-payments input, .tqh-public-payments select { box-sizing: border-box; width: 100%; min-width: 0; padding: 0.65rem; border: 1px solid #7c8ca3; border-radius: 4px; background: white; color: #183148; font: inherit; }
+.tqh-public-payments button { padding: 0.65rem 1rem; border: 1px solid #1645e6; border-radius: 4px; background: #1645e6; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.tqh-public-payments button:disabled { background: #4f6185; border-color: #394b6e; color: white; cursor: wait; }
+.tqh-public-payments input:focus, .tqh-public-payments select:focus, .tqh-public-payments button:focus { outline: 2px solid #183148; outline-offset: 2px; }
+.tqh-public-payments [data-tqh-payment-card], .tqh-public-payments form > button, .tqh-public-payments form > p { flex-basis: 100%; }
+.tqh-public-payments [role="status"] { color: #253e5e; background: #f5f8ff; }

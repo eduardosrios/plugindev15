@@ -1,0 +1,19 @@
+# Offline document dependencies
+
+TorqueHarbor uses Dompdf 3.1.6 to render genuine PDF documents locally. Provider credentials and remote resources are not required for this path. Remote resource loading, embedded PHP, JavaScript and arbitrary HTML templates are disabled by the authored renderer.
+
+The readable dependency sources are bundled under `vendor/`, with namespaces isolated as `TorqueHarborVendor` using PHP-Scoper 0.18.20. Original license files, attribution, font notices and readable font data remain alongside their corresponding packages. Generated Composer autoload files are included. The original dependency resolution is retained in `dependencies.lock.json`; it is build evidence, not an instruction to download packages during a customer request.
+
+| Dependency | Version | License | Official source |
+| --- | --- | --- | --- |
+| dompdf/dompdf | 3.1.6 | LGPL-2.1 | https://github.com/dompdf/dompdf |
+| dompdf/php-font-lib | 1.0.2 | LGPL-2.1-or-later | https://github.com/dompdf/php-font-lib |
+| dompdf/php-svg-lib | 1.0.2 | LGPL-3.0-or-later | https://github.com/dompdf/php-svg-lib |
+| masterminds/html5 | 2.12.0 | MIT | https://github.com/Masterminds/html5-php |
+| sabberworm/php-css-parser | 9.5.0 | MIT | https://github.com/sabberworm/PHP-CSS-Parser |
+
+Dompdf includes DejaVu fonts. Their full original copyright and font license are preserved in `vendor/dompdf/dompdf/lib/fonts/DejaVu-LICENSE.txt`, together with readable font metrics and font files. Unicode customer text is retained as UTF-8 in the immutable snapshot and XML. PDF glyph coverage follows the bundled fonts; translation infrastructure does not imply every Unicode glyph exists in every font.
+
+The derivative PHP sources carry a dated modification notice. Namespace prefixing changes PHP namespace references without changing the package's business logic. Twelve exact dynamic-lookup adaptations in `dompdf/dompdf/src/Frame/Factory.php`, `dompdf/php-font-lib/src/FontLib/Font.php` and `dompdf/php-font-lib/src/FontLib/TrueType/File.php` complete the prefixing of dynamically assembled class strings and the corresponding font-type namespace lookup. Composer autoload metadata was regenerated after prefixing. Original upstream license headers remain intact. PHP-Scoper and its own dependencies are private build tools and are not shipped here. Customer runtime never invokes Composer or PHP-Scoper.
+
+Financial XML uses the bundled `schemas/financial-document-v1.xsd` and namespace `urn:torqueharbor:financial-document:1`. It is an explicit local interchange format; it makes no statutory tax filing, Peppol, UBL, Factur-X or governmental certification claim.

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tqh="urn:torqueharbor:financial-document:1"
+           targetNamespace="urn:torqueharbor:financial-document:1"
+           elementFormDefault="qualified">
+  <xs:annotation><xs:documentation>TorqueHarbor financial snapshot interchange version 1. Amounts are exact ISO currency minor-unit integers. Credit line directions negate line amounts. Security and gratuity remain separately named balance buckets. This is a local interchange schema, not a statutory e-invoicing standard.</xs:documentation></xs:annotation>
+  <xs:simpleType name="MinorAmount"><xs:restriction base="xs:nonNegativeInteger"><xs:maxInclusive value="9000000000000000"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Direction"><xs:restriction base="xs:string"><xs:enumeration value="debit"/><xs:enumeration value="credit"/></xs:restriction></xs:simpleType>
+  <xs:complexType name="Fields"><xs:sequence><xs:element name="Field" minOccurs="1" maxOccurs="unbounded"><xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="name" type="xs:string" use="required"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType>
+  <xs:complexType name="Tax"><xs:sequence><xs:element name="Code" type="xs:string"/><xs:element name="Label" type="xs:string"/><xs:element name="RateBps" type="xs:nonNegativeInteger"/><xs:element name="AmountMinor" type="tqh:MinorAmount"/></xs:sequence></xs:complexType>
+  <xs:complexType name="Line"><xs:sequence>
+    <xs:element name="Description" type="xs:string"/>
+    <xs:element name="TaxMode"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="inclusive"/><xs:enumeration value="exclusive"/></xs:restriction></xs:simpleType></xs:element>
+    <xs:element name="SubtotalMinor" type="tqh:MinorAmount"/>
+    <xs:element name="DiscountMinor" type="tqh:MinorAmount"/>
+    <xs:element name="NetMinor" type="tqh:MinorAmount"/>
+    <xs:element name="TaxMinor" type="tqh:MinorAmount"/>
+    <xs:element name="GrossMinor" type="tqh:MinorAmount"/>
+    <xs:element name="Taxes"><xs:complexType><xs:sequence><xs:element name="Tax" type="tqh:Tax" minOccurs="0" maxOccurs="20"/></xs:sequence></xs:complexType></xs:element>
+  </xs:sequence><xs:attribute name="id" type="xs:string" use="required"/><xs:attribute name="direction" type="tqh:Direction" use="required"/></xs:complexType>
+  <xs:element name="FinancialDocument"><xs:complexType><xs:sequence>
+    <xs:element name="Number" type="xs:string"/>
+    <xs:element name="Kind"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="invoice"/><xs:enumeration value="estimate"/><xs:enumeration value="contract"/></xs:restriction></xs:simpleType></xs:element>
+    <xs:element name="Scope"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="financial_account"/><xs:enumeration value="proposed_repair"/></xs:restriction></xs:simpleType></xs:element>
+    <xs:element name="IssuedAt" type="xs:dateTime"/>
+    <xs:element name="Revision" type="xs:positiveInteger"/>
+    <xs:element name="Currency"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-Z]{3}"/></xs:restriction></xs:simpleType></xs:element>
+    <xs:element name="Exponent"><xs:simpleType><xs:restriction base="xs:nonNegativeInteger"><xs:maxInclusive value="4"/></xs:restriction></xs:simpleType></xs:element>
+    <xs:element name="Seller" type="tqh:Fields"/>
+    <xs:element name="Customer" type="tqh:Fields"/>
+    <xs:element name="Vehicle" type="tqh:Fields"/>
+    <xs:element name="Proposal" type="tqh:Fields" minOccurs="0"/>
+    <xs:element name="Lines"><xs:complexType><xs:sequence><xs:element name="Line" type="tqh:Line" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="Balance"><xs:complexType><xs:sequence><xs:element name="Amount" minOccurs="1" maxOccurs="unbounded"><xs:complexType><xs:simpleContent><xs:extension base="tqh:MinorAmount"><xs:attribute name="name" type="xs:string" use="required"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+    <xs:element name="Agreement" type="xs:string"/>
+    <xs:element name="AgreementRevision" type="xs:nonNegativeInteger"/>
+    <xs:element name="AgreementAccepted" type="xs:boolean"/>
+    <xs:element name="AgreementProvenance" type="tqh:Fields" minOccurs="0"/>
+    <xs:element name="Corrects" type="xs:string"/>
+    <xs:element name="Note" type="xs:string"/>
+    <xs:element name="SnapshotDigest"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[a-f0-9]{64}"/></xs:restriction></xs:simpleType></xs:element>
+  </xs:sequence></xs:complexType></xs:element>
+  <xs:element name="FinancialDocumentBatch"><xs:complexType><xs:sequence><xs:element ref="tqh:FinancialDocument" minOccurs="1" maxOccurs="25"/></xs:sequence></xs:complexType></xs:element>
+</xs:schema>
