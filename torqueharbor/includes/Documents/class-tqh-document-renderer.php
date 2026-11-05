@@ -180,7 +180,7 @@ final class TQH_Document_Renderer {
 	 * @since 1.0.0
 	 * @param array $documents Authorized immutable documents; bounded selection upstream.
 	 * @return string|WP_Error Actual PDF bytes or an explicit rendering failure.
-	 * @throws RuntimeException Internally for invalid PDF bytes; caught and returned as WP_Error.
+	 * @throws RuntimeException Internally for unavailable fonts or invalid PDF bytes; caught and returned as WP_Error.
 	 */
 	public static function tqh_pdf( array $documents ): string|WP_Error {
 		if ( array() === $documents || 25 < count( $documents ) ) {
@@ -198,7 +198,13 @@ final class TQH_Document_Renderer {
 			$options->setDefaultPaperSize( 'a4' );
 			$options->setFontCache( get_temp_dir() );
 			$options->setTempDir( get_temp_dir() );
-			$pdf  = new \TorqueHarborVendor\Dompdf\Dompdf( $options );
+			$pdf = new \TorqueHarborVendor\Dompdf\Dompdf( $options );
+			foreach ( array( 'normal', 'bold' ) as $weight ) {
+				$font = $pdf->getFontMetrics()->getFont( 'DejaVu Sans', $weight );
+				if ( ! is_string( $font ) || '' === $font || ! is_file( $font . '.ttf' ) || ! is_readable( $font . '.ttf' ) || ! is_file( $font . '.ufm' ) || ! is_readable( $font . '.ufm' ) ) {
+					throw new RuntimeException( 'Required local PDF font is unavailable.' );
+				}
+			}
 			$html = '<!doctype html><html lang="en"><head><meta charset="UTF-8"><style>@page{margin:20mm 18mm}body{font-family:"DejaVu Sans",sans-serif;font-size:10pt;color:#15283d}h1{font-size:24pt;color:#1047dc;margin:0}h2{font-size:13pt;margin:10pt 0 5pt}h2,h3{page-break-after:avoid}p{margin:4pt 0;word-wrap:break-word}.tqh-number{font-size:13pt}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{padding:5pt;text-align:left;vertical-align:top;word-wrap:break-word}.tqh-parties td{width:50%;padding:8pt 0}.tqh-lines th{background:#1047dc;color:#fff}.tqh-lines td{border-bottom:1pt solid #d9e2ef}.tqh-lines th:first-child{width:49%}.tqh-money{text-align:right}.tqh-totals{margin-top:10pt}.tqh-totals th{width:70%;font-weight:normal}.tqh-totals td{text-align:right}.tqh-totals th,.tqh-totals td{padding:4pt}small{font-size:8pt;color:#4c6075}footer{margin-top:12pt;border-top:1pt solid #d9e2ef;padding-top:6pt;page-break-inside:avoid}.tqh-document{page-break-after:always}.tqh-document:last-child{page-break-after:auto}tr{page-break-inside:avoid}</style></head><body>';
 			foreach ( $documents as $document ) {
 				$html .= self::tqh_html( $document );

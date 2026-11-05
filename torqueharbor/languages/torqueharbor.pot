@@ -5330,7 +5330,7 @@ msgid "Select one to twenty-five distinct issued documents."
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1559
-#: includes/Documents/class-tqh-document-renderer.php:244
+#: includes/Documents/class-tqh-document-renderer.php:250
 msgid "Select one to twenty-five issued documents."
 msgstr ""
 
@@ -7851,9 +7851,9 @@ msgstr ""
 msgid "Calculated from the return reading"
 msgstr ""
 
-#: includes/Documents/class-tqh-document-renderer.php:256
-#: includes/Documents/class-tqh-document-renderer.php:260
-#: includes/Documents/class-tqh-document-renderer.php:264
+#: includes/Documents/class-tqh-document-renderer.php:262
+#: includes/Documents/class-tqh-document-renderer.php:266
+#: includes/Documents/class-tqh-document-renderer.php:270
 msgid "The financial XML selection could not be generated."
 msgstr ""
 
