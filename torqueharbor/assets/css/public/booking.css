@@ -67,7 +67,12 @@
 .tqh-public summary { cursor: pointer; font-weight: 600; }
 .tqh-public-dialog { width: min(1140px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); border: 0; border-radius: 4px; padding: 0; color: var(--tqh-ink); background: #fff; overflow: auto; }
 .tqh-public-dialog::backdrop { background: rgb(12 27 52 / 65%);  color: inherit;}
-@media (prefers-reduced-motion: no-preference) { .tqh-public-dialog[open] { animation: tqh-public-enter 150ms ease-out; } }
+@media (prefers-reduced-motion: no-preference) {
+	.tqh-public-dialog[open] { opacity: 0; transform: scale(0.98); transition: opacity 150ms ease, transform 150ms ease; }
+	.tqh-public-dialog[open].tqh-public-visible { opacity: 1; transform: scale(1); }
+	.tqh-public-dialog[open]::backdrop { opacity: 0; transition: opacity 150ms ease; }
+	.tqh-public-dialog[open].tqh-public-visible::backdrop { opacity: 1; }
+}
 .tqh-public-dialog .tqh-public-header { background: var(--tqh-primary); color: #fff; border-top: 0; }
 .tqh-public-dialog .tqh-public-header p, .tqh-public-dialog .tqh-public-eyebrow { color: #fff !important;  background-color: inherit;}
 .tqh-public-close { align-self: start; flex-shrink: 0; font-size: 24px !important; padding: 3px 12px !important; }
@@ -77,7 +82,6 @@
 .tqh-public .tqh-private-upload-send { margin-top: 10px; }
 .tqh-public .tqh-private-upload-status { margin-top: 8px; }
 .tqh-public-error { color: #8e2525; padding: 16px; border: 1px solid #d5a5a5; border-radius: 4px;  background-color: inherit;}
-@keyframes tqh-public-enter { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
 
 .tqh-public-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; margin: 20px 0; }
 .tqh-public-catalog .tqh-public-card { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow-wrap: anywhere; }
