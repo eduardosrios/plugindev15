@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T22:45:15-03:00\n"
+"POT-Creation-Date: 2026-11-04T23:15:00-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: torqueharbor\n"
@@ -74,7 +74,12 @@ msgid "Integration status"
 msgstr ""
 
 #: admin/views/instructions.php:25
-msgid "Off prevents use of an integration. Configured credentials do not establish a verified connection. Review the stated missing setup and complete the provider checks before relying on live delivery or payments."
+#: includes/Admin/class-tqh-admin.php:599
+msgid "For payments, Off prevents new checkout. Existing payments can still receive authenticated reconciliation, cancellation, refunds and signed receipts."
+msgstr ""
+
+#: admin/views/instructions.php:25
+msgid "Configured credentials do not establish a verified connection. Review the stated missing setup and complete the provider checks before relying on live delivery or payments."
 msgstr ""
 
 #: admin/views/instructions.php:26
@@ -560,10 +565,6 @@ msgstr ""
 msgid "On — allow new use when configured. Unchecked: Off."
 msgstr ""
 
-#: includes/Admin/class-tqh-admin.php:599
-msgid "For payments, Off prevents new checkout. Existing payments can still receive authenticated reconciliation, cancellation, refunds and signed receipts."
-msgstr ""
-
 #: includes/Admin/class-tqh-admin.php:618
 msgid "Clear the stored value"
 msgstr ""
@@ -676,7 +677,7 @@ msgstr ""
 #: includes/Integrations/Builders/class-tqh-embed.php:64
 #: assets/js/public/booking.js:154
 #: assets/js/public/booking.js:189
-#: assets/js/public/visits.js:51
+#: assets/js/public/visits.js:55
 msgid "Location"
 msgstr ""
 
@@ -713,13 +714,13 @@ msgstr ""
 
 #: includes/Admin/class-tqh-operational-overview.php:427
 #: includes/Bookings/class-tqh-booking-admin.php:953
-#: assets/js/public/visits.js:88
+#: assets/js/public/visits.js:92
 msgid "Previous page"
 msgstr ""
 
 #: includes/Admin/class-tqh-operational-overview.php:430
 #: includes/Bookings/class-tqh-booking-admin.php:956
-#: assets/js/public/visits.js:88
+#: assets/js/public/visits.js:92
 msgid "Next page"
 msgstr ""
 
@@ -1281,7 +1282,7 @@ msgstr ""
 #: includes/Bookings/class-tqh-booking-admin.php:1068
 #: includes/Rentals/class-tqh-rental-panels.php:37
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:34
 msgid "Approval"
 msgstr ""
 
@@ -1296,7 +1297,7 @@ msgstr ""
 #: includes/Core/guarded-message-catalog.php:1414
 #: includes/Rentals/class-tqh-rental-admin.php:474
 #: assets/js/public/booking.js:286
-#: assets/js/public/visits.js:67
+#: assets/js/public/visits.js:71
 msgid "Required prepayment"
 msgstr ""
 
@@ -1372,7 +1373,7 @@ msgstr ""
 #: includes/Rentals/class-tqh-rental-panels.php:34
 #: includes/Reports/class-tqh-report-labels.php:129
 #: assets/js/public/booking.js:200
-#: assets/js/public/visits.js:51
+#: assets/js/public/visits.js:55
 msgid "Vehicle"
 msgstr ""
 
@@ -1598,7 +1599,7 @@ msgstr ""
 #: includes/Bookings/class-tqh-booking-admin.php:1071
 #: includes/Portal/class-tqh-portal-view.php:350
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:34
 msgid "Paid"
 msgstr ""
 
@@ -2076,7 +2077,7 @@ msgstr ""
 
 #: includes/Cart/class-tqh-visit-admin.php:299
 #: includes/Reports/class-tqh-report-labels.php:99
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Repeat"
 msgstr ""
 
@@ -2130,7 +2131,7 @@ msgid "Cancel recurring visits"
 msgstr ""
 
 #: includes/Cart/class-tqh-visit-admin.php:326
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "Cancellation scope"
 msgstr ""
 
@@ -2706,7 +2707,7 @@ msgid "Apply this location service area and travel fee"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:216
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Appointment"
 msgstr ""
 
@@ -6890,7 +6891,7 @@ msgid "Verify customer contact details"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:2377
-#: assets/js/public/visits.js:127
+#: assets/js/public/visits.js:131
 msgid "Verify your contact details"
 msgstr ""
 
@@ -7728,7 +7729,7 @@ msgstr ""
 
 #: includes/Documents/class-tqh-document-renderer.php:93
 #: includes/Finance/class-tqh-finance-admin.php:303
-#: assets/js/public/visits.js:51
+#: assets/js/public/visits.js:55
 msgid "Separate tip"
 msgstr ""
 
@@ -7832,17 +7833,17 @@ msgid "Hourly"
 msgstr ""
 
 #: includes/Documents/class-tqh-document-renderer.php:152
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Daily"
 msgstr ""
 
 #: includes/Documents/class-tqh-document-renderer.php:153
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Weekly"
 msgstr ""
 
 #: includes/Documents/class-tqh-document-renderer.php:154
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Monthly"
 msgstr ""
 
@@ -7907,8 +7908,8 @@ msgstr ""
 
 #: includes/Estimates/functions.php:39
 #: assets/js/public/booking.js:280
-#: assets/js/public/visits.js:42
-#: assets/js/public/visits.js:127
+#: assets/js/public/visits.js:46
+#: assets/js/public/visits.js:131
 msgid "Send verification code"
 msgstr ""
 
@@ -8694,7 +8695,7 @@ msgstr ""
 
 #: includes/Integrations/Builders/class-tqh-embed.php:76
 #: assets/js/public/booking.js:190
-#: assets/js/public/visits.js:105
+#: assets/js/public/visits.js:109
 msgid "Staff member"
 msgstr ""
 
@@ -9946,7 +9947,7 @@ msgid "Purchase amount"
 msgstr ""
 
 #: includes/Portal/class-tqh-portal-view.php:282
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:99
 msgid "Expires"
 msgstr ""
 
@@ -12078,7 +12079,7 @@ msgid "Back to services"
 msgstr ""
 
 #: assets/js/public/booking.js:190
-#: assets/js/public/visits.js:105
+#: assets/js/public/visits.js:109
 msgid "Assign an available staff member"
 msgstr ""
 
@@ -12139,17 +12140,17 @@ msgid "Include optional insurance"
 msgstr ""
 
 #: assets/js/public/booking.js:236
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "First occurrence"
 msgstr ""
 
 #: assets/js/public/booking.js:236
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Second occurrence"
 msgstr ""
 
 #: assets/js/public/booking.js:237
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Repeated daylight saving time"
 msgstr ""
 
@@ -12202,8 +12203,8 @@ msgid "Confirm your current contact details before booking. The code expires aft
 msgstr ""
 
 #: assets/js/public/booking.js:280
-#: assets/js/public/visits.js:42
-#: assets/js/public/visits.js:127
+#: assets/js/public/visits.js:46
+#: assets/js/public/visits.js:131
 msgid "Six-digit code"
 msgstr ""
 
@@ -12257,22 +12258,22 @@ msgid "Your request is saved"
 msgstr ""
 
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:29
+#: assets/js/public/visits.js:33
 msgid "Reference"
 msgstr ""
 
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:34
 msgid "Reservation"
 msgstr ""
 
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:34
 msgid "Balance due"
 msgstr ""
 
 #: assets/js/public/booking.js:338
-#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:34
 msgid "Temporary reservation expires at"
 msgstr ""
 
@@ -12281,7 +12282,7 @@ msgid "Total including optional tip:"
 msgstr ""
 
 #: assets/js/public/booking.js:367
-#: assets/js/public/visits.js:155
+#: assets/js/public/visits.js:159
 msgid "The verification email is queued. Check your inbox shortly."
 msgstr ""
 
@@ -12479,18 +12480,18 @@ msgid "Independent visits"
 msgstr ""
 
 #: assets/js/public/visits.js:23
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:80
 msgid "Repeat this service"
 msgstr ""
 
 #: assets/js/public/visits.js:23
-#: assets/js/public/visits.js:87
-#: assets/js/public/visits.js:159
+#: assets/js/public/visits.js:91
+#: assets/js/public/visits.js:163
 msgid "Your recurring visits"
 msgstr ""
 
 #: assets/js/public/visits.js:23
-#: assets/js/public/visits.js:101
+#: assets/js/public/visits.js:105
 msgid "Services in one visit"
 msgstr ""
 
@@ -12499,7 +12500,7 @@ msgid "Packages"
 msgstr ""
 
 #: assets/js/public/visits.js:23
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Waitlist"
 msgstr ""
 
@@ -12507,424 +12508,427 @@ msgstr ""
 msgid "Close options"
 msgstr ""
 
-#: assets/js/public/visits.js:28
-msgid "Your changes are saved"
-msgstr ""
-
-#: assets/js/public/visits.js:31
-msgid "Saved bookings do not mean payment was received. Offline instructions and available online methods are shown for each actual account. Unpaid reservations keep their displayed deadlines."
-msgstr ""
-
-#: assets/js/public/visits.js:32
-msgid "Payment scope"
-msgstr ""
-
-#: assets/js/public/visits.js:35
-msgid "The save is confirmed. Refresh your account to load its current details."
-msgstr ""
-
-#: assets/js/public/visits.js:42
-msgid "Verify these visits"
-msgstr ""
-
-#: assets/js/public/visits.js:42
-msgid "Verify your current contact details for this exact group before reserving it."
-msgstr ""
-
-#: assets/js/public/visits.js:42
-#: assets/js/public/visits.js:127
-msgid "Verify and continue"
-msgstr ""
-
-#: assets/js/public/visits.js:49
-msgid "Independent service visits"
-msgstr ""
-
-#: assets/js/public/visits.js:49
-msgid "Each visit keeps its own vehicle, service, staff, location, time, intake, taxes, tip and prepayment. Nothing is reserved until the complete cart is submitted."
-msgstr ""
-
-#: assets/js/public/visits.js:49
-msgid "Replace edited visit with current review"
-msgstr ""
-
-#: assets/js/public/visits.js:49
-msgid "Add current reviewed visit"
-msgstr ""
-
-#: assets/js/public/visits.js:50
-msgid "Editing visit"
-msgstr ""
-
-#: assets/js/public/visits.js:50
-msgid "Review the revised visit in the form, then replace it here."
-msgstr ""
-
-#: assets/js/public/visits.js:50
-msgid "Cancel editing"
-msgstr ""
-
-#: assets/js/public/visits.js:51
-msgid "Edit visit"
-msgstr ""
-
-#: assets/js/public/visits.js:51
-msgid "Remove visit"
-msgstr ""
-
-#: assets/js/public/visits.js:51
-msgid "Review all visits"
-msgstr ""
-
-#: assets/js/public/visits.js:56
-msgid "This reviewed visit is already in the cart. Choose and review another visit before adding it."
-msgstr ""
-
-#: assets/js/public/visits.js:65
-msgid "Review all independent visits"
-msgstr ""
-
-#: assets/js/public/visits.js:67
-msgid "Service total"
-msgstr ""
-
-#: assets/js/public/visits.js:67
-msgid "Included tax"
-msgstr ""
-
-#: assets/js/public/visits.js:67
-msgid "Separate tips"
-msgstr ""
-
-#: assets/js/public/visits.js:68
-msgid "Payment method for these visits"
-msgstr ""
-
-#: assets/js/public/visits.js:68
-msgid "Offline payment"
-msgstr ""
-
-#: assets/js/public/visits.js:68
-msgid "Online payment after reservation"
-msgstr ""
-
-#: assets/js/public/visits.js:68
-msgid "Reserve all reviewed visits"
-msgstr ""
-
-#: assets/js/public/visits.js:68
-msgid "Review the conflicting visits or incompatible payment methods. No subset will be booked."
-msgstr ""
-
-#: assets/js/public/visits.js:69
-msgid "Edit cart"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Every occurrence is reviewed together. A conflict prevents reserving the required series; no partial series is silently booked."
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "First local date and time"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Every number of periods"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "End the series"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "After a finite number"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "On a final local date"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Number of occurrences, at most 100"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Final local date"
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Nonexistent local times and invalid monthly dates require correction. They are not skipped automatically."
-msgstr ""
-
-#: assets/js/public/visits.js:76
-msgid "Payment collection scope"
-msgstr ""
-
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:29
+#: assets/js/public/visits.js:80
 msgid "Pay each occurrence when due"
 msgstr ""
 
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:30
+#: assets/js/public/visits.js:80
 msgid "Collect the first occurrence now"
 msgstr ""
 
-#: assets/js/public/visits.js:76
+#: assets/js/public/visits.js:31
+#: assets/js/public/visits.js:80
 msgid "Collect all occurrences now"
 msgstr ""
 
-#: assets/js/public/visits.js:76
-msgid "Each visit keeps its own charges, prepayment rules and reservation expiry. This choice does not mark future accounts paid. Tips for individual visits can be added through the independent cart."
+#: assets/js/public/visits.js:32
+msgid "Your changes are saved"
 msgstr ""
 
-#: assets/js/public/visits.js:76
-msgid "Preview every occurrence"
+#: assets/js/public/visits.js:35
+msgid "Saved bookings do not mean payment was received. Offline instructions and available online methods are shown for each actual account. Unpaid reservations keep their displayed deadlines."
+msgstr ""
+
+#: assets/js/public/visits.js:36
+msgid "Payment scope"
+msgstr ""
+
+#: assets/js/public/visits.js:39
+msgid "The save is confirmed. Refresh your account to load its current details."
+msgstr ""
+
+#: assets/js/public/visits.js:46
+msgid "Verify these visits"
+msgstr ""
+
+#: assets/js/public/visits.js:46
+msgid "Verify your current contact details for this exact group before reserving it."
+msgstr ""
+
+#: assets/js/public/visits.js:46
+#: assets/js/public/visits.js:131
+msgid "Verify and continue"
+msgstr ""
+
+#: assets/js/public/visits.js:53
+msgid "Independent service visits"
+msgstr ""
+
+#: assets/js/public/visits.js:53
+msgid "Each visit keeps its own vehicle, service, staff, location, time, intake, taxes, tip and prepayment. Nothing is reserved until the complete cart is submitted."
+msgstr ""
+
+#: assets/js/public/visits.js:53
+msgid "Replace edited visit with current review"
+msgstr ""
+
+#: assets/js/public/visits.js:53
+msgid "Add current reviewed visit"
+msgstr ""
+
+#: assets/js/public/visits.js:54
+msgid "Editing visit"
+msgstr ""
+
+#: assets/js/public/visits.js:54
+msgid "Review the revised visit in the form, then replace it here."
+msgstr ""
+
+#: assets/js/public/visits.js:54
+msgid "Cancel editing"
+msgstr ""
+
+#: assets/js/public/visits.js:55
+msgid "Edit visit"
+msgstr ""
+
+#: assets/js/public/visits.js:55
+msgid "Remove visit"
+msgstr ""
+
+#: assets/js/public/visits.js:55
+msgid "Review all visits"
+msgstr ""
+
+#: assets/js/public/visits.js:60
+msgid "This reviewed visit is already in the cart. Choose and review another visit before adding it."
+msgstr ""
+
+#: assets/js/public/visits.js:69
+msgid "Review all independent visits"
+msgstr ""
+
+#: assets/js/public/visits.js:71
+msgid "Service total"
+msgstr ""
+
+#: assets/js/public/visits.js:71
+msgid "Included tax"
+msgstr ""
+
+#: assets/js/public/visits.js:71
+msgid "Separate tips"
+msgstr ""
+
+#: assets/js/public/visits.js:72
+msgid "Payment method for these visits"
+msgstr ""
+
+#: assets/js/public/visits.js:72
+msgid "Offline payment"
+msgstr ""
+
+#: assets/js/public/visits.js:72
+msgid "Online payment after reservation"
+msgstr ""
+
+#: assets/js/public/visits.js:72
+msgid "Reserve all reviewed visits"
+msgstr ""
+
+#: assets/js/public/visits.js:72
+msgid "Review the conflicting visits or incompatible payment methods. No subset will be booked."
+msgstr ""
+
+#: assets/js/public/visits.js:73
+msgid "Edit cart"
 msgstr ""
 
 #: assets/js/public/visits.js:80
+msgid "Every occurrence is reviewed together. A conflict prevents reserving the required series; no partial series is silently booked."
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "First local date and time"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Every number of periods"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "End the series"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "After a finite number"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "On a final local date"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Number of occurrences, at most 100"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Final local date"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Nonexistent local times and invalid monthly dates require correction. They are not skipped automatically."
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Payment collection scope"
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Each visit keeps its own charges, prepayment rules and reservation expiry. This choice does not mark future accounts paid. Tips for individual visits can be added through the independent cart."
+msgstr ""
+
+#: assets/js/public/visits.js:80
+msgid "Preview every occurrence"
+msgstr ""
+
+#: assets/js/public/visits.js:84
 msgid "Choose the final local date."
 msgstr ""
 
-#: assets/js/public/visits.js:83
+#: assets/js/public/visits.js:87
 msgid "Review every occurrence"
 msgstr ""
 
-#: assets/js/public/visits.js:83
+#: assets/js/public/visits.js:87
 msgid "Optional alternative time in UTC"
 msgstr ""
 
-#: assets/js/public/visits.js:83
+#: assets/js/public/visits.js:87
 msgid "Review explicit alternative times"
 msgstr ""
 
-#: assets/js/public/visits.js:83
+#: assets/js/public/visits.js:87
 msgid "Change recurrence"
 msgstr ""
 
-#: assets/js/public/visits.js:83
+#: assets/js/public/visits.js:87
 msgid "Prepare all reviewed occurrences"
 msgstr ""
 
-#: assets/js/public/visits.js:85
+#: assets/js/public/visits.js:89
 msgid "All occurrences prepared"
 msgstr ""
 
-#: assets/js/public/visits.js:85
+#: assets/js/public/visits.js:89
 msgid "The reviewed series is saved as a draft. Capacity is reserved only when the whole series is committed."
 msgstr ""
 
-#: assets/js/public/visits.js:85
+#: assets/js/public/visits.js:89
 msgid "Reserve the complete reviewed series"
 msgstr ""
 
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "Starting occurrence number"
 msgstr ""
 
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "Only this occurrence"
 msgstr ""
 
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "This and all later occurrences"
 msgstr ""
 
-#: assets/js/public/visits.js:86
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:90
+#: assets/js/public/visits.js:99
 msgid "Cancellation reason"
 msgstr ""
 
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "Cancel selected occurrences"
 msgstr ""
 
-#: assets/js/public/visits.js:86
+#: assets/js/public/visits.js:90
 msgid "Saved cutoffs still apply. Cancellation does not automatically refund collected money."
 msgstr ""
 
-#: assets/js/public/visits.js:92
+#: assets/js/public/visits.js:96
 msgid "Packages and remaining uses"
 msgstr ""
 
-#: assets/js/public/visits.js:92
+#: assets/js/public/visits.js:96
 msgid "A package purchase has its own payment, activation and expiry. Using an entitlement does not make each appointment paid in cash."
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Validity in days after activation"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Appointments required at purchase"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Allowed services"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Service reference"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Allowed staff"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Staff reference"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Extras, taxes and tips remain separate."
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Do not include this appointment"
 msgstr ""
 
-#: assets/js/public/visits.js:93
+#: assets/js/public/visits.js:97
 msgid "Purchase this package"
 msgstr ""
 
-#: assets/js/public/visits.js:94
+#: assets/js/public/visits.js:98
 msgid "Your purchases"
 msgstr ""
 
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:99
 msgid "uses remaining"
 msgstr ""
 
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:99
 msgid "Refresh payment and remaining uses"
 msgstr ""
 
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:99
 msgid "Use one entitlement"
 msgstr ""
 
-#: assets/js/public/visits.js:95
+#: assets/js/public/visits.js:99
 msgid "Cancel future entitlement use"
 msgstr ""
 
-#: assets/js/public/visits.js:96
+#: assets/js/public/visits.js:100
 msgid "Appointment choices use the current appointment page. Change page to select another eligible appointment."
 msgstr ""
 
-#: assets/js/public/visits.js:101
+#: assets/js/public/visits.js:105
 msgid "No current combined visit is configured for this service."
 msgstr ""
 
-#: assets/js/public/visits.js:101
+#: assets/js/public/visits.js:105
 msgid "A combined visit uses one vehicle and location. Its configured simultaneous services, sequential services and processing gaps are reserved together."
 msgstr ""
 
-#: assets/js/public/visits.js:101
+#: assets/js/public/visits.js:105
 msgid "Combined visit"
 msgstr ""
 
-#: assets/js/public/visits.js:101
+#: assets/js/public/visits.js:105
 msgid "Choose component details"
 msgstr ""
 
-#: assets/js/public/visits.js:105
+#: assets/js/public/visits.js:109
 msgid "A required component is no longer visible. Contact the service provider."
 msgstr ""
 
-#: assets/js/public/visits.js:105
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:109
+#: assets/js/public/visits.js:119
 msgid "Processing gap in minutes"
 msgstr ""
 
-#: assets/js/public/visits.js:105
+#: assets/js/public/visits.js:109
 msgid "Service duration in minutes"
 msgstr ""
 
-#: assets/js/public/visits.js:105
+#: assets/js/public/visits.js:109
 msgid "I accept these component terms."
 msgstr ""
 
-#: assets/js/public/visits.js:105
-#: assets/js/public/visits.js:121
+#: assets/js/public/visits.js:109
+#: assets/js/public/visits.js:125
 msgid "Service notes"
 msgstr ""
 
-#: assets/js/public/visits.js:106
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:110
+#: assets/js/public/visits.js:119
 msgid "Review the complete combined visit"
 msgstr ""
 
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:119
 msgid "Specified resources remain reserved through this gap."
 msgstr ""
 
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:119
 msgid "Resources are released through this gap."
 msgstr ""
 
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:119
 msgid "Change component details"
 msgstr ""
 
-#: assets/js/public/visits.js:115
+#: assets/js/public/visits.js:119
 msgid "Reserve the complete combined visit"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Joining does not reserve a place. A current offer has a deadline and is checked again when accepted."
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Join this service waitlist"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Desired window start in UTC"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Desired window end in UTC"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Join waitlist without reserving capacity"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Leave this waitlist"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Available offer"
 msgstr ""
 
-#: assets/js/public/visits.js:118
-#: assets/js/public/visits.js:121
+#: assets/js/public/visits.js:122
+#: assets/js/public/visits.js:125
 msgid "Offer expires at"
 msgstr ""
 
-#: assets/js/public/visits.js:118
+#: assets/js/public/visits.js:122
 msgid "Review and accept offer"
 msgstr ""
 
-#: assets/js/public/visits.js:121
+#: assets/js/public/visits.js:125
 msgid "Review waitlist offer"
 msgstr ""
 
-#: assets/js/public/visits.js:121
+#: assets/js/public/visits.js:125
 msgid "I accept this offer and its current service terms."
 msgstr ""
 
-#: assets/js/public/visits.js:121
+#: assets/js/public/visits.js:125
 msgid "Accept and reserve this current offer"
 msgstr ""
 
-#: assets/js/public/visits.js:148
+#: assets/js/public/visits.js:152
 msgid "Select the required number of eligible appointments for this package."
 msgstr ""
 
-#: assets/js/public/visits.js:155
+#: assets/js/public/visits.js:159
 msgid "Contact verified. Review the current details before submitting."
 msgstr ""
 
-#: assets/js/public/visits.js:159
+#: assets/js/public/visits.js:163
 msgid "Add separate visits to a cart, review a finite series, use a configured combined visit, manage packages or check a waitlist."
 msgstr ""
