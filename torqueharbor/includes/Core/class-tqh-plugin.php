@@ -176,7 +176,19 @@ final class TQH_Plugin {
 	public static function tqh_deactivate() {
 		remove_action( 'shutdown', array( 'TQH_Notifications', 'tqh_schedule' ) );
 		remove_action( 'shutdown', array( 'TQH_Availability', 'tqh_schedule' ) );
-		foreach ( array( 'tqh_dispatch_outbox', 'tqh_notifications_watchdog', 'tqh_notifications_retention', 'tqh_maintenance_due', 'tqh_expire_reservations', 'tqh_messaging_retention' ) as $hook ) {
+		$hooks = array(
+			'tqh_dispatch_outbox',
+			'tqh_notifications_watchdog',
+			'tqh_notifications_retention',
+			'tqh_maintenance_due',
+			'tqh_maintenance_daily',
+			'tqh_maintenance_continue',
+			'tqh_lead_retention',
+			'tqh_waitlist_expire',
+			'tqh_expire_reservations',
+			'tqh_messaging_retention',
+		);
+		foreach ( $hooks as $hook ) {
 			wp_unschedule_hook( $hook );
 		}
 	}
