@@ -278,7 +278,7 @@ final class TQH_Portal_View {
 			echo '<p>' . esc_html( $item['usable_now'] ? __( 'This entitlement is currently usable.', 'torqueharbor' ) : __( 'This entitlement is not currently usable. Remaining units alone do not confirm active status, payment or validity.', 'torqueharbor' ) ) . '</p>';
 			echo '<p>' . esc_html__( 'Purchase amount', 'torqueharbor' ) . ': ' . esc_html( self::tqh_money( $item['amount_minor'], $item['currency'] ) ) . '</p>';
 			if ( null !== $item['expires_at'] ) {
-				$expires = TQH_Catalog_Selection::tqh_instant( $item['expires_at'] )->setTimezone( new DateTimeZone( $timezone ) )->format( 'Y-m-d H:i:s P' );
+				$expires = TQH_Time::tqh_label( $item['expires_at'], $timezone );
 				echo '<p>' . esc_html__( 'Expires', 'torqueharbor' ) . ': ' . esc_html( $expires . ' (' . $timezone . ')' ) . '</p>';
 			}
 			foreach ( $item['pools'] as $pool ) {
@@ -293,7 +293,7 @@ final class TQH_Portal_View {
 			}
 			foreach ( $item['state']['triggers'] as $kind => $trigger ) {
 				if ( isset( $trigger['at'] ) ) {
-					$at = TQH_Catalog_Selection::tqh_instant( $trigger['at'] )->setTimezone( new DateTimeZone( $timezone ) )->format( 'Y-m-d H:i:s P' );
+					$at = TQH_Time::tqh_label( $trigger['at'], $timezone );
 					echo '<p>' . esc_html__( 'Scheduled threshold', 'torqueharbor' ) . ': ' . esc_html( $at . ' (' . $timezone . ')' ) . '</p>';
 				} elseif ( isset( $trigger['threshold_milli'] ) ) {
 					$unit   = 'engine' === $kind ? 'h' : $item['odometer_unit'];
@@ -335,7 +335,7 @@ final class TQH_Portal_View {
 			'end_at'   => __( 'Ends', 'torqueharbor' ),
 		) as $name => $label ) {
 			if ( ! empty( $item[ $name ] ) ) {
-				$local = TQH_Catalog_Selection::tqh_instant( $item[ $name ] )->setTimezone( new DateTimeZone( $timezone ) )->format( 'Y-m-d H:i:s P' );
+				$local = TQH_Time::tqh_label( $item[ $name ], $timezone );
 				echo '<p>' . esc_html( $label ) . ': <time datetime="' . esc_attr( str_replace( ' ', 'T', $item[ $name ] ) . 'Z' ) . '">' . esc_html( $local . ' (' . $timezone . ')' ) . '</time></p>';
 			}
 		}
@@ -484,9 +484,8 @@ final class TQH_Portal_View {
 			return $context;
 		}
 		ob_start();
-		$zone  = new DateTimeZone( $context['timezone'] );
-		$start = TQH_Catalog_Selection::tqh_instant( $selection['start_at'] )->setTimezone( $zone )->format( 'Y-m-d H:i:s P' );
-		$end   = TQH_Catalog_Selection::tqh_instant( $quote['end_at'] )->setTimezone( $zone )->format( 'Y-m-d H:i:s P' );
+		$start = TQH_Time::tqh_label( $selection['start_at'], $context['timezone'] );
+		$end   = TQH_Time::tqh_label( $quote['end_at'], $context['timezone'] );
 		echo '<h4>' . esc_html__( 'Review this exact replacement quote', 'torqueharbor' ) . '</h4><p>' . esc_html( $context['booking']['label'] . ': ' . $start . ' – ' . $end . ' (' . $context['timezone'] . ')' ) . '</p>';
 		$pricing = $quote['pricing'];
 		foreach ( array(
@@ -496,7 +495,7 @@ final class TQH_Portal_View {
 		) as $key => $label ) {
 			echo '<p>' . esc_html( $label ) . ': ' . esc_html( self::tqh_money( $pricing['known_charges'][ $key ], $pricing['currency'] ) ) . '</p>';
 		}
-		echo '<p>' . esc_html( $quote['agreement']['text'] ) . '</p><p>' . esc_html__( 'The quote expires at', 'torqueharbor' ) . ' ' . esc_html( $quote['expires_at'] . ' UTC' ) . '</p>';
+		echo '<p>' . esc_html( $quote['agreement']['text'] ) . '</p><p>' . esc_html__( 'The quote expires at', 'torqueharbor' ) . ' ' . esc_html( TQH_Time::tqh_label( $quote['expires_at'], 'UTC' ) . ' UTC' ) . '</p>';
 		if ( 'available' === $quote['availability']['state'] ) {
 			self::tqh_open(
 				$rental ? 'rental.reschedule' : 'reschedule.confirm',

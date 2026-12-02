@@ -26,6 +26,7 @@ require_once TQH_PATH . 'includes/Core/guarded-message-catalog.php';
 require_once TQH_PATH . 'includes/Core/class-tqh-guarded-messages.php';
 require_once TQH_PATH . 'includes/Core/class-tqh-domain-exception.php';
 require_once TQH_PATH . 'includes/Core/class-tqh-data.php';
+require_once TQH_PATH . 'includes/Core/class-tqh-time.php';
 require_once TQH_PATH . 'includes/Core/class-tqh-actor.php';
 require_once TQH_PATH . 'includes/Database/class-tqh-connection.php';
 require_once TQH_PATH . 'includes/Database/class-tqh-schema.php';

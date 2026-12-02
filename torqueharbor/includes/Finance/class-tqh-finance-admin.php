@@ -503,6 +503,7 @@ final class TQH_Finance_Admin {
 					),
 					$raw
 				);
+				echo '<p>' . esc_html__( 'If security authorization is unavailable or definitively rejected, choose another configured provider or use Collect now for refundable security. Use Record refundable security received only after receiving it outside this checkout. Reconcile an unconfirmed request before starting a replacement.', 'torqueharbor' ) . '</p>';
 			} elseif ( 'online_action' === $action ) {
 				$choices = array();
 				foreach ( $view['operations'] as $operation ) {

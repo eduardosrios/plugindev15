@@ -71,12 +71,14 @@ final class TQH_Public_Visits {
 		if ( 'visits-read' === $action ) {
 			TQH_Bookings::tqh_keys( $payload, array( 'section', 'filters', 'limit', 'offset' ) );
 			TQH_Data::tqh_require( is_string( $payload['section'] ) && is_array( $payload['filters'] ) && is_int( $payload['limit'] ) && is_int( $payload['offset'] ) );
-			return self::$tqh_plugin->tqh_records()->tqh_snapshot( static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_page( $unit, $payload, $actor ) );
+			$result = self::$tqh_plugin->tqh_records()->tqh_snapshot( static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_page( $unit, $payload, $actor ) );
+			return $result instanceof WP_Error ? $result : self::tqh_page_labels( $result, $payload['section'] );
 		}
 		TQH_Bookings::tqh_keys( $payload, array( 'operation', 'input' ), 'visits-verification' === $action ? array( 'action', 'code' ) : array() );
 		TQH_Data::tqh_require( is_string( $payload['operation'] ) && is_array( $payload['input'] ) );
 		if ( 'visits-preview' === $action ) {
-			return self::$tqh_plugin->tqh_records()->tqh_snapshot( static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_preview( $unit, $payload['operation'], $payload['input'], $actor ) );
+			$result = self::$tqh_plugin->tqh_records()->tqh_snapshot( static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_preview( $unit, $payload['operation'], $payload['input'], $actor ) );
+			return $result instanceof WP_Error ? $result : self::tqh_preview_labels( $result, $payload['operation'] );
 		}
 		if ( 'visits-verification' === $action ) {
 			return self::tqh_verification( $payload, $actor, $key );
@@ -84,6 +86,63 @@ final class TQH_Public_Visits {
 		TQH_Data::tqh_require( 'visits-mutate' === $action && isset( self::TQH_COMMANDS[ $payload['operation'] ] ) );
 		$result = self::$tqh_plugin->tqh_commands()->tqh_execute( self::TQH_COMMANDS[ $payload['operation'] ], $payload['input'], $actor, $key );
 		return $result instanceof WP_Error ? $result : self::tqh_receipt( $result, $actor );
+	}
+
+	/**
+	 * Adds human labels to the fixed public visit pages after their snapshot.
+	 *
+	 * @since 1.0.0
+	 * @param array  $page Actual authorized page.
+	 * @param string $section Actual fixed page family.
+	 * @return array Same page with separate saved-format labels.
+	 */
+	private static function tqh_page_labels( array $page, string $section ): array {
+		foreach ( $page['items'] as &$item ) {
+			if ( 'carts' === $section ) {
+				$item['items'] = TQH_Time::tqh_labels( $item['items'], 'UTC' );
+			} elseif ( in_array( $section, array( 'bookings', 'waitlist' ), true ) ) {
+				$item['display_start'] = TQH_Time::tqh_label( $item['start_at'], 'UTC' );
+				$item['display_end']   = TQH_Time::tqh_label( $item['end_at'], 'UTC' );
+			} elseif ( 'offers' === $section ) {
+				$item['display_start'] = TQH_Time::tqh_label( $item['selection']['start_at'], 'UTC' );
+				$item['display_end']   = TQH_Time::tqh_label( $item['end_at'], 'UTC' );
+			} elseif ( 'packages' === $section && is_string( $item['expires_at'] ) ) {
+				$item['display_expires_at'] = TQH_Time::tqh_label( $item['expires_at'], 'UTC' );
+			}
+		}
+		unset( $item );
+		return $page;
+	}
+
+	/**
+	 * Adds labels to the three known preview shapes without changing digests.
+	 *
+	 * @since 1.0.0
+	 * @param array  $review Actual current compiler review.
+	 * @param string $operation Actual fixed preview operation.
+	 * @return array Same review with separate human presentation fields.
+	 */
+	private static function tqh_preview_labels( array $review, string $operation ): array {
+		if ( 'cart-review' === $operation ) {
+			foreach ( $review['items'] as &$item ) {
+				$item['display_start'] = TQH_Time::tqh_label( $item['quote']['selection']['start_at'], 'UTC' );
+			}
+			unset( $item );
+		} elseif ( 'series-preview' === $operation ) {
+			foreach ( $review['occurrences'] as &$occurrence ) {
+				$occurrence['display_original_local'] = TQH_Time::tqh_label( $occurrence['original_start_at'], $review['specification']['timezone'] );
+				$occurrence['display_start']          = TQH_Time::tqh_label( $occurrence['selection']['start_at'], 'UTC' );
+			}
+			unset( $occurrence );
+		} elseif ( 'compound-preview' === $operation ) {
+			$review['compiled']['display_start'] = TQH_Time::tqh_label( $review['compiled']['start_at'], 'UTC' );
+			$review['compiled']['display_end']   = TQH_Time::tqh_label( $review['compiled']['end_at'], 'UTC' );
+			foreach ( $review['compiled']['components'] as &$component ) {
+				$component['display_start'] = TQH_Time::tqh_label( $component['selection']['start_at'], 'UTC' );
+			}
+			unset( $component );
+		}
+		return $review;
 	}
 
 	/**
@@ -199,8 +258,8 @@ final class TQH_Public_Visits {
 	 * @return array Safe receipt and actual account collection scope.
 	 */
 	private static function tqh_receipt( array $result, TQH_Actor $actor ): array {
-		$receipt                     = TQH_Visit_API::tqh_receipt( $result );
-		$details                     = self::$tqh_plugin->tqh_records()->tqh_snapshot(
+		$receipt             = TQH_Visit_API::tqh_receipt( $result );
+		$details             = self::$tqh_plugin->tqh_records()->tqh_snapshot(
 			static function ( TQH_Unit_Of_Work $unit ) use ( $receipt, $actor ): array {
 				$bookings = array();
 				foreach ( $receipt['records'] as $row ) {
@@ -211,7 +270,13 @@ final class TQH_Public_Visits {
 				return array( 'bookings' => $bookings );
 			}
 		);
-		$receipt['bookings']         = $details instanceof WP_Error ? array() : $details['bookings'];
+		$receipt['bookings'] = $details instanceof WP_Error ? array() : TQH_Time::tqh_labels( $details['bookings'], 'UTC' );
+		foreach ( $receipt['bookings'] as &$booking ) {
+			if ( is_string( $booking['hold_expires_at'] ) ) {
+				$booking['display_hold_expires_at'] = TQH_Time::tqh_label( $booking['hold_expires_at'], 'UTC' );
+			}
+		}
+		unset( $booking );
 		$receipt['refresh_required'] = $details instanceof WP_Error;
 		return $receipt;
 	}

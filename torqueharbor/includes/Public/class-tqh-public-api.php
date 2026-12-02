@@ -263,6 +263,9 @@ final class TQH_Public_API {
 	 * @return WP_REST_Response Safe standard REST response.
 	 */
 	public static function tqh_response( array|WP_Error $result ): WP_REST_Response {
+		if ( is_array( $result ) && is_string( $result['hold_expires_at'] ?? null ) ) {
+			$result['display_hold_expires_at'] = TQH_Time::tqh_label( $result['hold_expires_at'], 'UTC' );
+		}
 		$response = is_wp_error( $result ) ? rest_convert_error_to_response( $result ) : new WP_REST_Response( $result );
 		$response->header( 'Cache-Control', 'no-store, private' );
 		return $response;

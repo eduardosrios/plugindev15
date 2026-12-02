@@ -100,7 +100,7 @@
 		(result.slots || []).forEach(function (slot) {
 			var pick = $('<form class="tqh-portal-form" data-tqh-action="reschedule.quote"></form>');
 			tqhHidden(pick, 'id', values.id); tqhHidden(pick, 'revision', values.revision); tqhHidden(pick, 'start_at', slot.start_at);
-			$('<button type="submit"></button>').text(slot.local_start + ' – ' + slot.local_end).appendTo(pick);
+			$('<button type="submit"></button>').text(slot.display_start + ' – ' + slot.display_end).appendTo(pick);
 			$('<p class="tqh-portal-form-status" role="status"></p>').appendTo(pick);
 			box.append(pick);
 		});

@@ -33,12 +33,16 @@ final class TQH_Available_Slots {
 	 * @return array|WP_Error Safe slots and continuation, or a safe input failure.
 	 */
 	public static function tqh_find( array $selection, string $date, TQH_Actor $actor, string $cursor = '', int $limit = 20 ): array|WP_Error {
-		$now = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
-		return tqh_plugin()->tqh_records()->tqh_snapshot(
+		$now    = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+		$result = tqh_plugin()->tqh_records()->tqh_snapshot(
 			static function ( TQH_Unit_Of_Work $unit ) use ( $selection, $date, $actor, $cursor, $limit, $now ): array {
 				return self::tqh_find_in_unit( $unit, $selection, $date, $actor, $now, $cursor, $limit );
 			}
 		);
+		if ( is_array( $result ) ) {
+			$result['slots'] = TQH_Time::tqh_labels( $result['slots'], $result['timezone'] );
+		}
+		return $result;
 	}
 
 	/**

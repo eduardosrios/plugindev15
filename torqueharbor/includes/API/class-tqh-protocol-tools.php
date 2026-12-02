@@ -247,7 +247,7 @@ final class TQH_Protocol_Tools {
 					'existing_busy_time'   => __( 'Overlaps existing busy time; availability remains blocked', 'torqueharbor' ),
 				);
 				$blocking = array_diff( $event['conflicts'], array( 'existing_busy_time' ) );
-				echo '<li><label><input type="checkbox" name="selected_indices[]" value="' . esc_attr( (string) $event['index'] ) . '" ' . disabled( array() !== $blocking, true, false ) . '> ' . esc_html( $event['start_at'] . ' — ' . $event['end_at'] . ' UTC' ) . '</label> ' . esc_html( implode( ', ', array_intersect_key( $labels, array_flip( $event['conflicts'] ) ) ) ) . '</li>';
+				echo '<li><label><input type="checkbox" name="selected_indices[]" value="' . esc_attr( (string) $event['index'] ) . '" ' . disabled( array() !== $blocking, true, false ) . '> ' . esc_html( TQH_Time::tqh_label( $event['start_at'], 'UTC' ) . ' — ' . TQH_Time::tqh_label( $event['end_at'], 'UTC' ) . ' UTC' ) . '</label> ' . esc_html( implode( ', ', array_intersect_key( $labels, array_flip( $event['conflicts'] ) ) ) ) . '</li>';
 			}
 			echo '</ul>';
 			submit_button( __( 'Apply selected busy times', 'torqueharbor' ), 'secondary' );
@@ -276,7 +276,7 @@ final class TQH_Protocol_Tools {
 				),
 				'tqh_calendar_download'
 			);
-			echo '<li>' . esc_html( $event['label'] . ' — ' . $event['start_at'] . ' UTC' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Download ICS', 'torqueharbor' ) . '</a>';
+			echo '<li>' . esc_html( $event['label'] . ' — ' . TQH_Time::tqh_label( $event['start_at'], 'UTC' ) . ' UTC' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Download ICS', 'torqueharbor' ) . '</a>';
 			if ( $state['policy']['data']['qr_enabled'] ) {
 				echo ' · <a href="' . esc_url( add_query_arg( 'format', 'qr', $url ) ) . '">' . esc_html__( 'Download appointment QR', 'torqueharbor' ) . '</a>';
 			}

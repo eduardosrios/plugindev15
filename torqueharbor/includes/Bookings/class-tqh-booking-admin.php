@@ -373,9 +373,14 @@ final class TQH_Booking_Admin {
 			if ( ! $actor->tqh_can( 'tqh_manage_settings' ) ) {
 				TQH_Domain_Exception::tqh_raise( 'tqh_booking_policy', __( 'You cannot change booking policy.', 'torqueharbor' ) );
 			}
-			$payload             = self::tqh_policy_payload( self::tqh_tree( 'tqh_policy' ) );
-			$payload['id']       = TQH_Catalog_Form::tqh_integer( self::tqh_input( 'tqh_policy_id', INPUT_POST, '0' ) );
-			$payload['revision'] = TQH_Catalog_Form::tqh_integer( self::tqh_input( 'tqh_policy_revision', INPUT_POST, '0' ) );
+			$payload  = self::tqh_policy_payload( self::tqh_tree( 'tqh_policy' ) );
+			$id       = TQH_Catalog_Form::tqh_integer( self::tqh_input( 'tqh_policy_id', INPUT_POST, '0' ) );
+			$revision = TQH_Catalog_Form::tqh_integer( self::tqh_input( 'tqh_policy_revision', INPUT_POST, '0' ) );
+			TQH_Data::tqh_require( 0 < $id || 0 === $revision );
+			if ( 0 < $id ) {
+				$payload['id']       = $id;
+				$payload['revision'] = $revision;
+			}
 			self::tqh_result( self::$tqh_plugin->tqh_commands()->tqh_execute( 'bookings.policy.save', $payload, $actor, self::$tqh_key ) );
 			return;
 		}
@@ -670,7 +675,7 @@ final class TQH_Booking_Admin {
 				self::tqh_hidden( 'tqh_preferred_contact', self::tqh_input( 'tqh_preferred_contact', INPUT_POST ) );
 				echo '<fieldset><legend>' . esc_html__( 'Choose a returned time', 'torqueharbor' ) . '</legend>';
 				foreach ( $page['slots'] as $slot ) {
-					echo '<label class="tqh-booking-slot"><input type="radio" required name="tqh_slot_start" value="' . esc_attr( $slot['start_at'] ) . '"> ' . esc_html( $slot['local_start'] . ' — ' . $slot['local_end'] . ' · ' . ( null === $slot['pricing'] ? __( 'Travel calculated at review', 'torqueharbor' ) : self::tqh_money( $slot['pricing']['known_charges']['gross_minor'], $slot['pricing']['currency'] ) ) ) . '</label>';
+					echo '<label class="tqh-booking-slot"><input type="radio" required name="tqh_slot_start" value="' . esc_attr( $slot['start_at'] ) . '"> ' . esc_html( $slot['display_start'] . ' — ' . $slot['display_end'] . ' · ' . ( null === $slot['pricing'] ? __( 'Travel calculated at review', 'torqueharbor' ) : self::tqh_money( $slot['pricing']['known_charges']['gross_minor'], $slot['pricing']['currency'] ) ) ) . '</label>';
 				}
 				echo '</fieldset>';
 				self::tqh_close( __( 'Review selected time', 'torqueharbor' ) );
@@ -747,7 +752,7 @@ final class TQH_Booking_Admin {
 				echo '<dt>' . esc_html( self::tqh_record_label( $type ) ) . '</dt><dd>' . esc_html( $record['label'] ) . '</dd>';
 			}
 		}
-		echo '<dt>' . esc_html__( 'Time', 'torqueharbor' ) . '</dt><dd>' . esc_html( '' === $selection['start_at'] ? __( 'Unscheduled diagnostic request', 'torqueharbor' ) : self::tqh_local( $selection['start_at'], $zone ) . ' — ' . self::tqh_local( $quote['end_at'], $zone ) . ' · ' . $zone ) . '</dd><dt>' . esc_html__( 'Quote valid until (UTC)', 'torqueharbor' ) . '</dt><dd>' . esc_html( $quote['expires_at'] ) . '</dd></dl>';
+		echo '<dt>' . esc_html__( 'Time', 'torqueharbor' ) . '</dt><dd>' . esc_html( '' === $selection['start_at'] ? __( 'Unscheduled diagnostic request', 'torqueharbor' ) : self::tqh_local( $selection['start_at'], $zone ) . ' — ' . self::tqh_local( $quote['end_at'], $zone ) . ' · ' . $zone ) . '</dd><dt>' . esc_html__( 'Quote valid until (UTC)', 'torqueharbor' ) . '</dt><dd>' . esc_html( TQH_Time::tqh_label( $quote['expires_at'], 'UTC' ) ) . '</dd></dl>';
 		echo '<table class="widefat striped"><caption>' . esc_html__( 'Current quoted charges', 'torqueharbor' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Charge', 'torqueharbor' ) . '</th><th scope="col">' . esc_html__( 'Amount', 'torqueharbor' ) . '</th></tr></thead><tbody>';
 		foreach ( $quote['pricing']['known_charges']['lines'] as $line ) {
 			echo '<tr><td>' . esc_html( $line['label'] ?? __( 'Service charge', 'torqueharbor' ) ) . '</td><td>' . esc_html( self::tqh_money( $line['gross_minor'], $currency ) ) . '</td></tr>';
@@ -803,7 +808,7 @@ final class TQH_Booking_Admin {
 	 * @return string Offset-bearing local time.
 	 */
 	private static function tqh_local( string $utc, string $zone ): string {
-		return TQH_Catalog_Selection::tqh_instant( $utc )->setTimezone( new DateTimeZone( $zone ) )->format( 'Y-m-d H:i:s P' );
+		return TQH_Time::tqh_label( $utc, $zone );
 	}
 
 	/**
@@ -946,7 +951,7 @@ final class TQH_Booking_Admin {
 			'tqh_offset'  => $page['offset'],
 		);
 		/* translators: 1: Current page count, 2: Total matching bookings. */
-		echo '<p>' . esc_html( $page['days'][0] . ' — ' . $page['days'][ count( $page['days'] ) - 1 ] . ' · ' . $page['filters']['timezone'] ) . '</p><p>' . esc_html( sprintf( __( 'Showing %1$d of %2$d matching bookings.', 'torqueharbor' ), count( $page['items'] ), $page['total'] ) ) . '</p>';
+		echo '<p>' . esc_html( TQH_Time::tqh_day( $page['days'][0] ) . ' — ' . TQH_Time::tqh_day( $page['days'][ count( $page['days'] ) - 1 ] ) . ' · ' . $page['filters']['timezone'] ) . '</p><p>' . esc_html( sprintf( __( 'Showing %1$d of %2$d matching bookings.', 'torqueharbor' ), count( $page['items'] ), $page['total'] ) ) . '</p>';
 		self::tqh_table( $page, true );
 		$args = array( 'tqh_filters' => $page['filters'] );
 		if ( 0 < $offset ) {
@@ -989,7 +994,7 @@ final class TQH_Booking_Admin {
 		$groups = 'list' === $page['filters']['view'] ? array( '' ) : $page['days'];
 		foreach ( $groups as $day ) {
 			if ( '' !== $day ) {
-				echo '<tr class="tqh-booking-day"><th colspan="8" scope="rowgroup">' . esc_html( $day ) . '</th></tr>';
+				echo '<tr class="tqh-booking-day"><th colspan="8" scope="rowgroup">' . esc_html( TQH_Time::tqh_day( $day ) ) . '</th></tr>';
 			}
 			$shown = false;
 			foreach ( $page['items'] as $item ) {
@@ -998,7 +1003,7 @@ final class TQH_Booking_Admin {
 					continue;
 				}
 				$shown = true;
-				echo '<tr><td>' . esc_html( $item['local_start'] . ' — ' . $item['local_end'] ) . '</td><td>';
+				echo '<tr><td>' . esc_html( $item['display_start'] . ' — ' . $item['display_end'] ) . '</td><td>';
 				if ( $links ) {
 					echo '<a href="' . esc_url(
 						self::tqh_url(
@@ -1062,8 +1067,8 @@ final class TQH_Booking_Admin {
 		foreach ( array(
 			__( 'Customer', 'torqueharbor' )             => $current['customer']['label'] ?? __( 'Unavailable customer', 'torqueharbor' ),
 			__( 'Vehicle', 'torqueharbor' )              => $current['vehicle']['label'] ?? __( 'Unavailable vehicle', 'torqueharbor' ),
-			__( 'Starts at (UTC)', 'torqueharbor' )      => $record['start_at'] ?? __( 'Unscheduled', 'torqueharbor' ),
-			__( 'Ends at (UTC)', 'torqueharbor' )        => $record['end_at'] ?? __( 'Unscheduled', 'torqueharbor' ),
+			__( 'Starts at (UTC)', 'torqueharbor' )      => null === $record['start_at'] ? __( 'Unscheduled', 'torqueharbor' ) : TQH_Time::tqh_label( $record['start_at'], 'UTC' ),
+			__( 'Ends at (UTC)', 'torqueharbor' )        => null === $record['end_at'] ? __( 'Unscheduled', 'torqueharbor' ) : TQH_Time::tqh_label( $record['end_at'], 'UTC' ),
 			__( 'Operation', 'torqueharbor' )            => self::tqh_state_label( $item['status'] ),
 			__( 'Approval', 'torqueharbor' )             => self::tqh_state_label( $item['approval'] ),
 			__( 'Occupancy', 'torqueharbor' )            => self::tqh_state_label( $item['occupancy'] ),
@@ -1079,7 +1084,7 @@ final class TQH_Booking_Admin {
 			echo '<h3>' . esc_html__( 'Reported symptoms or assessment notes', 'torqueharbor' ) . '</h3><p>' . nl2br( esc_html( $record['data']['symptoms'] ) ) . '</p>';
 		}
 		if ( null !== $item['hold_expires_at'] ) {
-			echo '<p>' . esc_html__( 'Temporary hold expires at (UTC)', 'torqueharbor' ) . ': ' . esc_html( $item['hold_expires_at'] ) . '</p>';
+			echo '<p>' . esc_html__( 'Temporary hold expires at (UTC)', 'torqueharbor' ) . ': ' . esc_html( TQH_Time::tqh_label( $item['hold_expires_at'], 'UTC' ) ) . '</p>';
 		}
 		$actions = array();
 		if ( in_array( $record['status'], array( 'requested', 'scheduled' ), true ) ) {
@@ -1131,7 +1136,7 @@ final class TQH_Booking_Admin {
 		}
 		echo '<p>' . esc_html__( 'Canceling does not create a refund. Completing an appointment does not record a completed repair or maintenance history.', 'torqueharbor' ) . '</p><h3>' . esc_html__( 'Latest operational history', 'torqueharbor' ) . '</h3><ol>';
 		foreach ( $current['events'] as $event ) {
-			echo '<li>' . esc_html( $event['start_at'] . ' UTC · ' . str_replace( '_', ' ', $event['code'] ) . ' · ' . ( $event['data']['details']['reason'] ?? '' ) ) . '</li>';
+			echo '<li>' . esc_html( TQH_Time::tqh_label( $event['start_at'], 'UTC' ) . ' UTC · ' . str_replace( '_', ' ', $event['code'] ) . ' · ' . ( $event['data']['details']['reason'] ?? '' ) ) . '</li>';
 		}
 		echo '</ol></section>';
 	}
@@ -1169,7 +1174,7 @@ final class TQH_Booking_Admin {
 						'tqh_type'    => 'assessment_request',
 					)
 				)
-			) . '">' . esc_html( $record['label'] . ' · ' . ( is_array( $customer ) ? $customer['label'] : __( 'Unavailable customer', 'torqueharbor' ) ) . ' · ' . $record['created_at'] . ' UTC' ) . '</a></li>';
+			) . '">' . esc_html( $record['label'] . ' · ' . ( is_array( $customer ) ? $customer['label'] : __( 'Unavailable customer', 'torqueharbor' ) ) . ' · ' . TQH_Time::tqh_label( $record['created_at'], 'UTC' ) . ' UTC' ) . '</a></li>';
 		}
 		/* translators: %d: Total current unscheduled requests. */
 		echo '</ul><p>' . esc_html( sprintf( __( '%d unscheduled requests match this queue.', 'torqueharbor' ), $page['total'] ) ) . '</p>';
@@ -1238,7 +1243,7 @@ final class TQH_Booking_Admin {
 				echo '><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>' . esc_html__( 'TorqueHarbor booking calendar', 'torqueharbor' ) . '</title>';
 				wp_print_styles( 'tqh-booking-print' );
 				/* translators: %d: Total bookings in this complete filtered export. */
-				echo '</head><body class="tqh-booking-print"><main><h1>' . esc_html__( 'Booking calendar — all matching bookings', 'torqueharbor' ) . '</h1><p>' . esc_html( $page['days'][0] . ' — ' . $page['days'][ count( $page['days'] ) - 1 ] . ' · ' . $page['filters']['timezone'] ) . '</p><p>' . esc_html( sprintf( __( '%d matching bookings. Use your browser Print command.', 'torqueharbor' ), $page['total'] ) ) . '</p>';
+				echo '</head><body class="tqh-booking-print"><main><h1>' . esc_html__( 'Booking calendar — all matching bookings', 'torqueharbor' ) . '</h1><p>' . esc_html( TQH_Time::tqh_day( $page['days'][0] ) . ' — ' . TQH_Time::tqh_day( $page['days'][ count( $page['days'] ) - 1 ] ) . ' · ' . $page['filters']['timezone'] ) . '</p><p>' . esc_html( sprintf( __( '%d matching bookings. Use your browser Print command.', 'torqueharbor' ), $page['total'] ) ) . '</p>';
 				self::tqh_table( $page, false );
 				echo '</main></body></html>';
 				exit;
@@ -1249,10 +1254,10 @@ final class TQH_Booking_Admin {
 			if ( false === $stream ) {
 				wp_die( esc_html__( 'The CSV output could not be opened.', 'torqueharbor' ) );
 			}
-			fputcsv( $stream, array( 'Scope', 'All matching bookings', 'Rows', count( $page['items'] ), 'Total matching', $page['total'], 'Time zone', $page['filters']['timezone'], 'From date', $page['days'][0], 'Through date', $page['days'][ count( $page['days'] ) - 1 ] ), ',', '"', '' );
+			fputcsv( $stream, array_map( array( __CLASS__, 'tqh_csv_cell' ), array( 'Scope', 'All matching bookings', 'Rows', count( $page['items'] ), 'Total matching', $page['total'], 'Time zone', $page['filters']['timezone'], 'From date', TQH_Time::tqh_day( $page['days'][0] ), 'Through date', TQH_Time::tqh_day( $page['days'][ count( $page['days'] ) - 1 ] ) ) ), ',', '"', '' );
 			fputcsv( $stream, array( 'Start local', 'End local', 'Service', 'Customer', 'Vehicle', 'Operation', 'Approval', 'Occupancy', 'Currency', 'Due' ), ',', '"', '' );
 			foreach ( $page['items'] as $item ) {
-				$values = array( $item['local_start'], $item['local_end'], $item['label'], $item['customer_label'], $item['vehicle_label'], self::tqh_state_label( $item['status'] ), self::tqh_state_label( $item['approval'] ), self::tqh_state_label( $item['occupancy'] ), $item['balance']['currency'], TQH_Money::tqh_to_decimal( $item['balance']['due_minor'], $item['balance']['exponent'] ) );
+				$values = array( $item['display_start'], $item['display_end'], $item['label'], $item['customer_label'], $item['vehicle_label'], self::tqh_state_label( $item['status'] ), self::tqh_state_label( $item['approval'] ), self::tqh_state_label( $item['occupancy'] ), $item['balance']['currency'], TQH_Money::tqh_to_decimal( $item['balance']['due_minor'], $item['balance']['exponent'] ) );
 				fputcsv( $stream, array_map( array( __CLASS__, 'tqh_csv_cell' ), $values ), ',', '"', '' );
 			}
 			// This response exits immediately; PHP closes its output stream at exit.

@@ -25,9 +25,13 @@ final class TQH_Booking_Calendar {
 	 * @return array|WP_Error Same-snapshot matches and exact current page.
 	 */
 	public static function tqh_query( array $filters, TQH_Actor $actor, int $limit = 50, int $offset = 0 ): array|WP_Error {
-		return tqh_plugin()->tqh_records()->tqh_snapshot(
+		$result = tqh_plugin()->tqh_records()->tqh_snapshot(
 			static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_query_in_unit( $unit, $filters, $actor, $limit, $offset )
 		);
+		if ( is_array( $result ) ) {
+			$result['items'] = TQH_Time::tqh_labels( $result['items'], $result['filters']['timezone'] );
+		}
+		return $result;
 	}
 
 	/**
@@ -39,9 +43,13 @@ final class TQH_Booking_Calendar {
 	 * @return array|WP_Error All exact matches from one consistent snapshot.
 	 */
 	public static function tqh_query_all( array $filters, TQH_Actor $actor ): array|WP_Error {
-		return tqh_plugin()->tqh_records()->tqh_snapshot(
+		$result = tqh_plugin()->tqh_records()->tqh_snapshot(
 			static fn( TQH_Unit_Of_Work $unit ): array => self::tqh_query_in_unit( $unit, $filters, $actor, 500, 0, true )
 		);
+		if ( is_array( $result ) ) {
+			$result['items'] = TQH_Time::tqh_labels( $result['items'], $result['filters']['timezone'] );
+		}
+		return $result;
 	}
 
 	/**

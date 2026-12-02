@@ -36,7 +36,7 @@
 		dialog.addEventListener( 'close', function () { if ( ! dialog.open ) { tqhReset(); open.focus(); } } );
 	}
 	function tqhMount( root ) {
-		var content, feedback, summary, config, state, intents = {}, proofs = {}, active = false, fieldSequence = 0, slotSequence = 0, mapsHandle = null, mapsSequence = 0, preparedMobile = {}, visits = null;
+		var content, feedback, summary, config, state, intents = {}, proofs = {}, active = false, sessionExpired = false, fieldSequence = 0, slotSequence = 0, mapsHandle = null, mapsSequence = 0, preparedMobile = {}, visits = null;
 		if ( root.getAttribute( 'data-tqh-mounted' ) ) { return; }
 		try { config = JSON.parse( root.getAttribute( 'data-tqh-config' ) ); } catch ( failure ) { return; }
 		root.setAttribute( 'data-tqh-mounted', 'true' );
@@ -113,11 +113,53 @@
 			return prepared.then( function ( proof ) { proofs[ key ] = proof; return tqhRequest( action, Object.assign( {}, payload, { challenge_proof: proof.proof } ), key ); } )
 				.finally( function () { if ( window.tqhAntiSpam ) { window.tqhAntiSpam.reset( root ); } } );
 		}
+		function tqhExpiredSession( message ) {
+			var button = document.createElement( 'button' );
+			tqhMessage( message || wp.i18n.__( 'Your booking session expired. Refresh your session to keep the details on this page, then continue.', 'torqueharbor' ) );
+			button.type = 'button'; button.setAttribute( 'data-tqh-refresh-session', 'true' );
+			button.textContent = wp.i18n.__( 'Refresh booking session', 'torqueharbor' );
+			feedback.appendChild( document.createTextNode( ' ' ) ); feedback.appendChild( button );
+		}
+		function tqhRefreshSession() {
+			var changed = false, previousService = state.service;
+			function tqhPermitChoice( name, items ) {
+				var selected = Number( state.values[ name ] || 0 );
+				if ( selected && ! items.some( function ( item ) { return item.id === selected; } ) ) { state.values[ name ] = '0'; changed = true; }
+			}
+			tqhKeep();
+			return window.tqhPublicSession.tqh_refresh( config.endpoint + 'session', function () { return tqhRequest( 'session', {} ); } ).then( function ( session ) {
+				state.csrf = session.csrf; if ( session.rest_nonce ) { config.rest_nonce = session.rest_nonce; }
+				return tqhRequest( 'model', { attributes: config.attributes } );
+			} ).then( function ( model ) {
+				state.model = model;
+				state.service = model.services.find( function ( service ) { return service.id === Number( state.values.service_id || config.attributes.service_id ); } ) || null;
+				tqhPermitChoice( 'customer_id', model.customers );
+				if ( ! state.service ) { state.values.service_id = '0'; changed = true; }
+				if ( state.service ) {
+					if ( previousService && previousService.revision !== state.service.revision ) { changed = true; }
+					var locations = model.locations.filter( function ( item ) { return ( ! config.attributes.location_id || config.attributes.location_id === item.id ) && ( ! state.service.data.location_restricted || state.service.data.location_ids.indexOf( item.id ) !== -1 ); } );
+					var categories = model.vehicle_categories.filter( function ( item ) { return ( ! config.attributes.vehicle_category_id || config.attributes.vehicle_category_id === item.id ) && ( ! state.service.data.vehicle_category_ids.length || state.service.data.vehicle_category_ids.indexOf( item.id ) !== -1 ); } );
+					tqhPermitChoice( 'location_id', locations ); tqhPermitChoice( 'category_id', categories );
+					if ( state.service.data.mode === 'rental' ) {
+						tqhPermitChoice( 'vehicle_id', model.rental_vehicles.filter( function ( item ) { return ( ! config.attributes.rental_vehicle_id || config.attributes.rental_vehicle_id === item.id ) && categories.some( function ( category ) { return category.id === item.category_id; } ) && item.service_ids.indexOf( state.service.id ) !== -1 && ( ! Number( state.values.location_id || config.attributes.location_id ) || item.location_id === Number( state.values.location_id || config.attributes.location_id ) ); } ) );
+					} else {
+						tqhPermitChoice( 'staff_id', model.staff.filter( function ( item ) { return ( ! config.attributes.staff_id || config.attributes.staff_id === item.id ) && ( ! item.service_ids.length || item.service_ids.indexOf( state.service.id ) !== -1 ) && ( ! item.location_id || item.location_id === Number( state.values.location_id ) ); } ) );
+						tqhPermitChoice( 'vehicle_id', model.vehicles.filter( function ( item ) { return item.customer_id === Number( state.values.customer_id || 0 ) && categories.some( function ( category ) { return category.id === item.category_id; } ); } ) );
+					}
+					if ( state.values.fulfillment && state.service.data.fulfillment.indexOf( state.values.fulfillment ) === -1 ) { delete state.values.fulfillment; changed = true; }
+				}
+				state.intake = null; state.quote = null; state.selection = {}; state.slot = null; state.slots = []; state.nextCursor = null;
+				proofs = {}; preparedMobile = {}; state.values.verification_code = ''; state.values.agreement_accepted = false; ++slotSequence; ++fieldSequence;
+				state.step = 0; state.catalog = false; sessionExpired = false;
+				return tqhRender();
+			} ).then( function () { tqhMessage( changed ? wp.i18n.__( 'Your booking session is refreshed. Available choices have changed. Your entered details are kept; review the current choices before continuing.', 'torqueharbor' ) : wp.i18n.__( 'Your booking session is refreshed. Review your details and continue.', 'torqueharbor' ) ); } );
+		}
 		function tqhRun( work ) {
 			if ( active ) { return; }
+			if ( sessionExpired && work !== tqhRefreshSession ) { tqhExpiredSession(); return; }
 			active = true; tqhMessage( '' ); content.setAttribute( 'aria-busy', 'true' );
 			content.querySelectorAll( 'button' ).forEach( function ( button ) { button.disabled = true; } );
-			return Promise.resolve().then( work ).catch( function ( error ) { tqhMessage( error.message ); } ).finally( function () {
+			return Promise.resolve().then( work ).catch( function ( error ) { if ( error.code === 'tqh_session_expired' ) { sessionExpired = true; } if ( sessionExpired ) { tqhExpiredSession( error.code === 'tqh_session_expired' ? '' : error.message ); } else { tqhMessage( error.message ); } } ).finally( function () {
 				active = false; content.setAttribute( 'aria-busy', 'false' );
 				content.querySelectorAll( 'button' ).forEach( function ( button ) { button.disabled = false; } );
 			} );
@@ -141,7 +183,7 @@
 			var html = '<h3>' + tqhEscape( wp.i18n.__( 'Your selection', 'torqueharbor' ) ) + '</h3>', location;
 			if ( state.service ) { html += '<p><strong>' + tqhEscape( state.service.label ) + '</strong></p>'; }
 			if ( state.model ) { location = state.model.locations.find( function ( item ) { return item.id === state.selection.location_id; } ); if ( location ) { html += '<p>' + tqhEscape( location.label ) + '<br>' + tqhEscape( location.timezone ) + '</p>'; } }
-			if ( state.slot ) { html += '<p>' + tqhEscape( state.slot.local_start ) + '<br>' + tqhEscape( state.slot.local_end ) + '</p>'; }
+			if ( state.slot ) { html += '<p>' + tqhEscape( state.slot.display_start ) + '<br>' + tqhEscape( state.slot.display_end ) + '</p>'; }
 			if ( state.quote ) { html += '<p><strong>' + tqhEscape( tqhMoney( state.quote.pricing.known_charges.gross_minor, state.quote.pricing ) ) + '</strong></p>'; }
 			if ( ! state.service ) { html += '<p>' + tqhEscape( wp.i18n.__( 'Choose a service to see its current options.', 'torqueharbor' ) ) + '</p>'; }
 			summary.innerHTML = html; if ( visits ) { visits.update(); }
@@ -243,7 +285,7 @@
 		function tqhDrawSlots() {
 			var box = content.querySelector( '[data-tqh-slots]' ), more = content.querySelector( '[data-tqh-more-slots]' );
 			if ( ! box ) { return; }
-			box.innerHTML = state.slots.map( function ( slot, index ) { return '<button type="button" data-tqh-slot="' + index + '" aria-pressed="' + ( state.slot && state.slot.start_at === slot.start_at && state.slot.staff_id === slot.staff_id ? 'true' : 'false' ) + '">' + tqhEscape( slot.local_start.slice( 11 ) ) + '<br>' + tqhEscape( slot.pricing ? tqhMoney( slot.pricing.known_charges.gross_minor, slot.pricing ) : wp.i18n.__( 'Travel calculated at review', 'torqueharbor' ) ) + '</button>'; } ).join( '' );
+			box.innerHTML = state.slots.map( function ( slot, index ) { return '<button type="button" data-tqh-slot="' + index + '" aria-pressed="' + ( state.slot && state.slot.start_at === slot.start_at && state.slot.staff_id === slot.staff_id ? 'true' : 'false' ) + '">' + tqhEscape( slot.display_time_start ) + '<br>' + tqhEscape( slot.pricing ? tqhMoney( slot.pricing.known_charges.gross_minor, slot.pricing ) : wp.i18n.__( 'Travel calculated at review', 'torqueharbor' ) ) + '</button>'; } ).join( '' );
 			more.hidden = ! state.nextCursor;
 		}
 		function tqhFindSlots( more ) {
@@ -335,7 +377,7 @@
 		}
 		function tqhResult() {
 			var result = state.result, balance = result.balance, pricing = { currency: balance.currency, exponent: balance.exponent };
-			content.innerHTML = '<h3 tabindex="-1">' + tqhEscape( wp.i18n.__( 'Your request is saved', 'torqueharbor' ) ) + '</h3><p>' + tqhEscape( wp.i18n.__( 'Reference', 'torqueharbor' ) ) + ': <strong>' + result.id + '</strong></p><dl><div><dt>' + tqhEscape( wp.i18n.__( 'Status', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.status ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Approval', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.approval ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Reservation', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.occupancy ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Paid', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( tqhMoney( balance.paid_minor, pricing ) ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Balance due', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( tqhMoney( balance.due_minor, pricing ) ) + '</dd></div></dl>' + ( result.hold_expires_at ? '<p>' + tqhEscape( wp.i18n.__( 'Temporary reservation expires at', 'torqueharbor' ) ) + ' ' + tqhEscape( result.hold_expires_at ) + ' UTC</p>' : '' );
+			content.innerHTML = '<h3 tabindex="-1">' + tqhEscape( wp.i18n.__( 'Your request is saved', 'torqueharbor' ) ) + '</h3><p>' + tqhEscape( wp.i18n.__( 'Reference', 'torqueharbor' ) ) + ': <strong>' + result.id + '</strong></p><dl><div><dt>' + tqhEscape( wp.i18n.__( 'Status', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.status ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Approval', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.approval ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Reservation', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( result.occupancy ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Paid', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( tqhMoney( balance.paid_minor, pricing ) ) + '</dd></div><div><dt>' + tqhEscape( wp.i18n.__( 'Balance due', 'torqueharbor' ) ) + '</dt><dd>' + tqhEscape( tqhMoney( balance.due_minor, pricing ) ) + '</dd></div></dl>' + ( result.hold_expires_at ? '<p>' + tqhEscape( wp.i18n.__( 'Temporary reservation expires at', 'torqueharbor' ) ) + ' ' + tqhEscape( result.display_hold_expires_at ) + ' UTC</p>' : '' );
 			var payment = document.createElement( 'div' ); payment.setAttribute( 'data-tqh-account-payment', String( result.financial_account_id ) ); content.appendChild( payment ); document.dispatchEvent( new CustomEvent( 'tqh:embed-rendered', { detail: { root: payment } } ) );
 			content.querySelector( 'h3' ).focus(); if ( window.tqhAnalytics ) { window.tqhAnalytics.event( 'booking_complete' ); }
 		}
@@ -358,6 +400,7 @@
 		root.addEventListener( 'click', function ( event ) {
 			var button = event.target.closest( 'button' ), data, scope, input, key, file;
 			if ( ! button || active ) { return; }
+			if ( button.hasAttribute( 'data-tqh-refresh-session' ) ) { tqhRun( tqhRefreshSession ); return; }
 			if ( button.hasAttribute( 'data-tqh-service' ) ) { state.service = state.model.services.find( function ( service ) { return service.id === Number( button.getAttribute( 'data-tqh-service' ) ); } ); if ( ! state.service ) { return; } state.values.service_id = String( state.service.id ); if ( state.catalogFilters.location ) { state.values.location_id = String( state.catalogFilters.location ); } state.catalog = false; state.step = 0; state.quote = null; state.slot = null; state.slots = []; state.selection = {}; tqhRun( tqhRender ); }
 			if ( button.hasAttribute( 'data-tqh-catalog-back' ) ) { tqhKeep(); state.catalog = true; tqhRun( tqhRender ); }
 			if ( button.hasAttribute( 'data-tqh-catalog-more' ) ) { state.catalogLimit += 12; tqhRun( tqhRender ); }

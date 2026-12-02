@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T23:15:00-03:00\n"
+"POT-Creation-Date: 2026-12-02T15:00:32-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: torqueharbor\n"
@@ -145,15 +145,15 @@ msgid "Close confirmation"
 msgstr ""
 
 #: admin/views/shell.php:48
-#: includes/Bookings/class-tqh-booking-admin.php:1086
+#: includes/Bookings/class-tqh-booking-admin.php:1091
 #: assets/js/portal/portal.js:211
 msgid "Cancel"
 msgstr ""
 
 #: admin/views/shell.php:48
 #: assets/js/portal/portal.js:212
-#: assets/js/public/booking.js:212
-#: assets/js/public/booking.js:240
+#: assets/js/public/booking.js:254
+#: assets/js/public/booking.js:282
 msgid "Continue"
 msgstr ""
 
@@ -310,7 +310,7 @@ msgstr ""
 #: includes/Discounts/class-tqh-discount-admin.php:428
 #: includes/Feedback/class-tqh-feedback-admin.php:143
 #: includes/Reports/class-tqh-report-labels.php:118
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 msgid "Status"
 msgstr ""
 
@@ -358,7 +358,7 @@ msgstr ""
 #: includes/API/class-tqh-protocol-tools.php:206
 #: includes/Customers/Fields/class-tqh-fields-admin.php:340
 #: includes/Finance/class-tqh-finance-admin.php:313
-#: includes/Finance/class-tqh-finance-admin.php:517
+#: includes/Finance/class-tqh-finance-admin.php:518
 msgid "Action"
 msgstr ""
 
@@ -671,12 +671,12 @@ msgid "Activity date"
 msgstr ""
 
 #: includes/Admin/class-tqh-operational-overview.php:367
-#: includes/Bookings/class-tqh-booking-admin.php:843
-#: includes/Bookings/class-tqh-booking-admin.php:892
+#: includes/Bookings/class-tqh-booking-admin.php:848
+#: includes/Bookings/class-tqh-booking-admin.php:897
 #: includes/Core/guarded-message-catalog.php:926
 #: includes/Integrations/Builders/class-tqh-embed.php:64
-#: assets/js/public/booking.js:154
-#: assets/js/public/booking.js:189
+#: assets/js/public/booking.js:196
+#: assets/js/public/booking.js:231
 #: assets/js/public/visits.js:55
 msgid "Location"
 msgstr ""
@@ -684,7 +684,7 @@ msgstr ""
 #: includes/Admin/class-tqh-operational-overview.php:367
 #: includes/Admin/class-tqh-operational-overview.php:371
 #: includes/Admin/class-tqh-operational-overview.php:379
-#: assets/js/public/booking.js:154
+#: assets/js/public/booking.js:196
 msgid "All locations"
 msgstr ""
 
@@ -713,13 +713,13 @@ msgid "Operational record pages"
 msgstr ""
 
 #: includes/Admin/class-tqh-operational-overview.php:427
-#: includes/Bookings/class-tqh-booking-admin.php:953
+#: includes/Bookings/class-tqh-booking-admin.php:958
 #: assets/js/public/visits.js:92
 msgid "Previous page"
 msgstr ""
 
 #: includes/Admin/class-tqh-operational-overview.php:430
-#: includes/Bookings/class-tqh-booking-admin.php:956
+#: includes/Bookings/class-tqh-booking-admin.php:961
 #: assets/js/public/visits.js:92
 msgid "Next page"
 msgstr ""
@@ -926,7 +926,7 @@ msgid "Upload a local ICS file up to 1 MiB. Choose the floating/all-day timezone
 msgstr ""
 
 #: includes/API/class-tqh-protocol-tools.php:230
-#: includes/Bookings/class-tqh-booking-admin.php:899
+#: includes/Bookings/class-tqh-booking-admin.php:904
 #: includes/Core/guarded-message-catalog.php:1426
 #: includes/Reports/class-tqh-report-labels.php:105
 msgid "Resource"
@@ -1087,13 +1087,13 @@ msgid "Review the action below. It applies only to this booking revision. Cancel
 msgstr ""
 
 #: includes/Bookings/class-tqh-booking-action-links.php:605
-#: includes/Bookings/class-tqh-booking-admin.php:1065
+#: includes/Bookings/class-tqh-booking-admin.php:1070
 msgid "Starts at (UTC)"
 msgstr ""
 
 #: includes/Bookings/class-tqh-booking-action-links.php:605
-#: includes/Bookings/class-tqh-booking-admin.php:1065
-#: includes/Bookings/class-tqh-booking-admin.php:1066
+#: includes/Bookings/class-tqh-booking-admin.php:1070
+#: includes/Bookings/class-tqh-booking-admin.php:1071
 msgid "Unscheduled"
 msgstr ""
 
@@ -1137,201 +1137,201 @@ msgstr ""
 msgid "You cannot change booking policy."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:393
+#: includes/Bookings/class-tqh-booking-admin.php:398
 msgid "Your approval and rejection links are queued for your current account email. Delivery remains subject to the current notification setup. Opening a link does not change the booking."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:415
+#: includes/Bookings/class-tqh-booking-admin.php:420
 msgid "Choose a supported booking operation."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:429
+#: includes/Bookings/class-tqh-booking-admin.php:434
 msgid "Booking policy saved. Existing bookings keep their saved policy."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:429
+#: includes/Bookings/class-tqh-booking-admin.php:434
 msgid "The operation was recorded. Current booking details are shown below. Financial settlement and occupancy remain separate."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:494
+#: includes/Bookings/class-tqh-booking-admin.php:499
 msgid "Your entered values remain below. Retry unchanged after an uncertain result; changing a committed request requires its current details and a new operation."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:588
+#: includes/Bookings/class-tqh-booking-admin.php:593
 #: includes/Portal/class-tqh-portal-view.php:65
 msgid "Unsupported currency"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:617
+#: includes/Bookings/class-tqh-booking-admin.php:622
 msgid "Schedule a service"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:617
+#: includes/Bookings/class-tqh-booking-admin.php:622
 msgid "Choose the actual customer, vehicle, service and location. Load service details after changing the service. Available times are previews; confirmation rechecks current prices and capacity. Reviewing configured mobile travel sends the entered address to Google to check the service area and travel charge."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:619
+#: includes/Bookings/class-tqh-booking-admin.php:624
 msgid "Scheduling this diagnostic request creates a separate service booking. Its original assessment fee remains on the request account."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:637
+#: includes/Bookings/class-tqh-booking-admin.php:642
 msgid "Configured service duration"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:639
+#: includes/Bookings/class-tqh-booking-admin.php:644
 msgid "No scheduled duration"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:649
+#: includes/Bookings/class-tqh-booking-admin.php:654
 msgid "Find times on this location-local date"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:651
+#: includes/Bookings/class-tqh-booking-admin.php:656
 msgid "Optional preferred contact time with offset (YYYY-MM-DDTHH:MM:SS±HH:MM)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:654
+#: includes/Bookings/class-tqh-booking-admin.php:659
 msgid "Load service details"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:656
+#: includes/Bookings/class-tqh-booking-admin.php:661
 msgid "Review diagnostic request"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:656
+#: includes/Bookings/class-tqh-booking-admin.php:661
 msgid "No appointment time or occupied slot is created for this request."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:658
-#: assets/js/public/booking.js:239
+#: includes/Bookings/class-tqh-booking-admin.php:663
+#: assets/js/public/booking.js:281
 msgid "Find available times"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:663
+#: includes/Bookings/class-tqh-booking-admin.php:668
 msgid "Available times"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:665
+#: includes/Bookings/class-tqh-booking-admin.php:670
 msgid "No available times in this checked page. Continue when another page is available, or choose another date."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:671
+#: includes/Bookings/class-tqh-booking-admin.php:676
 msgid "Choose a returned time"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:673
-#: assets/js/public/booking.js:246
+#: includes/Bookings/class-tqh-booking-admin.php:678
+#: assets/js/public/booking.js:288
 msgid "Travel calculated at review"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:676
+#: includes/Bookings/class-tqh-booking-admin.php:681
 msgid "Review selected time"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:685
+#: includes/Bookings/class-tqh-booking-admin.php:690
 msgid "Check more times"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:737
+#: includes/Bookings/class-tqh-booking-admin.php:742
 msgid "Review before confirming"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:750
+#: includes/Bookings/class-tqh-booking-admin.php:755
 #: includes/Core/guarded-message-catalog.php:2259
 msgid "Time"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:750
+#: includes/Bookings/class-tqh-booking-admin.php:755
 msgid "Unscheduled diagnostic request"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:750
+#: includes/Bookings/class-tqh-booking-admin.php:755
 msgid "Quote valid until (UTC)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:751
+#: includes/Bookings/class-tqh-booking-admin.php:756
 msgid "Current quoted charges"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:751
+#: includes/Bookings/class-tqh-booking-admin.php:756
 #: includes/Finance/class-tqh-finance-admin.php:315
 msgid "Charge"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:751
+#: includes/Bookings/class-tqh-booking-admin.php:756
 #: includes/Finance/class-tqh-finance-admin.php:313
 #: includes/Finance/class-tqh-finance-admin.php:428
 #: assets/js/public/payments.js:60
 msgid "Amount"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:753
+#: includes/Bookings/class-tqh-booking-admin.php:758
 msgid "Service charge"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:755
+#: includes/Bookings/class-tqh-booking-admin.php:760
 msgid "Known total"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:755
+#: includes/Bookings/class-tqh-booking-admin.php:760
 msgid "For diagnostic requests this is the assessment charge, not the completed repair price. Availability is rechecked when confirming."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:758
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1068
+#: includes/Bookings/class-tqh-booking-admin.php:763
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1073
 #: includes/Rentals/class-tqh-rental-panels.php:37
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:34
 msgid "Approval"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:758
+#: includes/Bookings/class-tqh-booking-admin.php:763
 #: includes/Cart/class-tqh-visit-admin.php:167
 #: includes/Cart/class-tqh-visit-admin.php:290
 #: assets/js/public/payments.js:57
 msgid "Payment method"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:758
+#: includes/Bookings/class-tqh-booking-admin.php:763
 #: includes/Core/guarded-message-catalog.php:1414
 #: includes/Rentals/class-tqh-rental-admin.php:474
-#: assets/js/public/booking.js:286
+#: assets/js/public/booking.js:328
 #: assets/js/public/visits.js:71
 msgid "Required prepayment"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:762
+#: includes/Bookings/class-tqh-booking-admin.php:767
 msgid "This quote is not currently available for confirmation. Choose new service details or another time."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:769
-#: includes/Portal/class-tqh-portal-view.php:510
+#: includes/Bookings/class-tqh-booking-admin.php:774
+#: includes/Portal/class-tqh-portal-view.php:509
 msgid "Reason for rescheduling"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:772
+#: includes/Bookings/class-tqh-booking-admin.php:777
 #: includes/Cart/class-tqh-visit-admin.php:118
 #: includes/Rentals/class-tqh-rental-admin.php:479
-#: assets/js/public/booking.js:305
+#: assets/js/public/booking.js:347
 msgid "Optional tip"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:774
-#: includes/Bookings/class-tqh-booking-admin.php:1079
+#: includes/Bookings/class-tqh-booking-admin.php:779
+#: includes/Bookings/class-tqh-booking-admin.php:1084
 msgid "Reported symptoms or assessment notes"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:793
+#: includes/Bookings/class-tqh-booking-admin.php:798
 msgid "Confirm this quote"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:794
+#: includes/Bookings/class-tqh-booking-admin.php:799
 msgid "A policy, price, contact, service or capacity change may require a fresh quote. Payment is not collected by this confirmation form."
 msgstr ""
 
 #. translators: %d: Configured number of hours.
-#: includes/Bookings/class-tqh-booking-admin.php:820
+#: includes/Bookings/class-tqh-booking-admin.php:825
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -1339,7 +1339,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Configured number of minutes.
-#: includes/Bookings/class-tqh-booking-admin.php:825
+#: includes/Bookings/class-tqh-booking-admin.php:830
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -1347,16 +1347,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Configured number of seconds.
-#: includes/Bookings/class-tqh-booking-admin.php:828
+#: includes/Bookings/class-tqh-booking-admin.php:833
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:840
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1063
+#: includes/Bookings/class-tqh-booking-admin.php:845
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1068
 #: includes/Cart/class-tqh-visit-admin.php:111
 #: includes/Core/guarded-message-catalog.php:603
 #: includes/Discounts/class-tqh-discount-admin.php:115
@@ -1365,60 +1365,60 @@ msgstr[1] ""
 msgid "Customer"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:841
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1064
+#: includes/Bookings/class-tqh-booking-admin.php:846
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1069
 #: includes/Core/guarded-message-catalog.php:2335
 #: includes/Inspections/class-tqh-condition-pdf.php:79
 #: includes/Rentals/class-tqh-rental-panels.php:34
 #: includes/Reports/class-tqh-report-labels.php:129
-#: assets/js/public/booking.js:200
+#: assets/js/public/booking.js:242
 #: assets/js/public/visits.js:55
 msgid "Vehicle"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:842
-#: includes/Bookings/class-tqh-booking-admin.php:985
+#: includes/Bookings/class-tqh-booking-admin.php:847
+#: includes/Bookings/class-tqh-booking-admin.php:990
 #: includes/Core/guarded-message-catalog.php:1589
 #: includes/Integrations/Builders/class-tqh-embed.php:52
 #: includes/Reports/class-tqh-report-labels.php:112
 #: includes/WorkOrders/class-tqh-work-order-admin.php:231
-#: assets/js/public/booking.js:183
+#: assets/js/public/booking.js:225
 msgid "Service"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:844
+#: includes/Bookings/class-tqh-booking-admin.php:849
 msgid "Staff or resource"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:846
+#: includes/Bookings/class-tqh-booking-admin.php:851
 #: includes/Discounts/class-tqh-discount-admin.php:355
 msgid "Record"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:858
+#: includes/Bookings/class-tqh-booking-admin.php:863
 msgid "Requested"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:859
+#: includes/Bookings/class-tqh-booking-admin.php:864
 #: includes/Core/guarded-message-catalog.php:1531
 #: includes/Rentals/class-tqh-rental-admin.php:597
 msgid "Scheduled"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:860
+#: includes/Bookings/class-tqh-booking-admin.php:865
 #: includes/WorkOrders/class-tqh-work-order-admin.php:565
 msgid "In progress"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:861
+#: includes/Bookings/class-tqh-booking-admin.php:866
 #: includes/Core/guarded-message-catalog.php:533
 #: includes/WorkOrders/class-tqh-work-order-admin.php:285
 #: includes/WorkOrders/class-tqh-work-order-admin.php:315
 msgid "Completed"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:862
+#: includes/Bookings/class-tqh-booking-admin.php:867
 #: includes/Core/guarded-message-catalog.php:333
 #: includes/Integrations/WooCommerce/class-tqh-woocommerce-ui.php:220
 #: includes/Rentals/class-tqh-rental-admin.php:600
@@ -1426,7 +1426,7 @@ msgstr ""
 msgid "Canceled"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:863
+#: includes/Bookings/class-tqh-booking-admin.php:868
 #: includes/Core/guarded-message-catalog.php:1345
 #: includes/Documents/class-tqh-document-renderer.php:74
 #: includes/Finance/class-tqh-finance-admin.php:337
@@ -1435,317 +1435,317 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:864
+#: includes/Bookings/class-tqh-booking-admin.php:869
 #: includes/Core/guarded-message-catalog.php:805
 #: includes/Notifications/settings.php:226
 #: includes/Rentals/class-tqh-rental-admin.php:601
 msgid "Expired"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:865
+#: includes/Bookings/class-tqh-booking-admin.php:870
 #: includes/Rentals/class-tqh-rental-admin.php:602
 msgid "No-show"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:866
+#: includes/Bookings/class-tqh-booking-admin.php:871
 #: includes/Core/guarded-message-catalog.php:224
 #: includes/Documents/class-tqh-document-renderer.php:73
 #: includes/Rentals/class-tqh-rental-admin.php:604
 msgid "Approved"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:867
+#: includes/Bookings/class-tqh-booking-admin.php:872
 #: includes/Rentals/class-tqh-rental-admin.php:603
 msgid "Pending approval"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:868
+#: includes/Bookings/class-tqh-booking-admin.php:873
 #: includes/Rentals/class-tqh-rental-admin.php:606
 msgid "Temporary hold"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:869
+#: includes/Bookings/class-tqh-booking-admin.php:874
 #: includes/Finance/class-tqh-finance-admin.php:336
 #: includes/Rentals/class-tqh-rental-admin.php:607
 msgid "Confirmed"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:870
+#: includes/Bookings/class-tqh-booking-admin.php:875
 msgid "Started"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:871
+#: includes/Bookings/class-tqh-booking-admin.php:876
 #: includes/Rentals/class-tqh-rental-admin.php:608
 msgid "Released"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:872
+#: includes/Bookings/class-tqh-booking-admin.php:877
 msgid "No capacity reserved"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:873
+#: includes/Bookings/class-tqh-booking-admin.php:878
 msgid "Pay offline"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:874
+#: includes/Bookings/class-tqh-booking-admin.php:879
 msgid "Pay online"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:876
+#: includes/Bookings/class-tqh-booking-admin.php:881
 msgid "Unknown state; review required"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:888
+#: includes/Bookings/class-tqh-booking-admin.php:893
 msgid "Calendar view"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:889
+#: includes/Bookings/class-tqh-booking-admin.php:894
 msgid "Starting date (YYYY-MM-DD)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:890
+#: includes/Bookings/class-tqh-booking-admin.php:895
 msgid "Calendar time zone; a selected location uses its own time zone"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:906
+#: includes/Bookings/class-tqh-booking-admin.php:911
 #: includes/Core/guarded-message-catalog.php:1663
 msgid "Staff resource"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:912
+#: includes/Bookings/class-tqh-booking-admin.php:917
 msgid "Operational status"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:913
+#: includes/Bookings/class-tqh-booking-admin.php:918
 msgid "Search service, customer, vehicle, plate or VIN"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:935
+#: includes/Bookings/class-tqh-booking-admin.php:940
 msgid "Operational calendar"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:938
-#: assets/js/public/booking.js:155
+#: includes/Bookings/class-tqh-booking-admin.php:943
+#: assets/js/public/booking.js:197
 msgid "Apply filters"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:938
+#: includes/Bookings/class-tqh-booking-admin.php:943
 msgid "Reset filters"
 msgstr ""
 
 #. translators: 1: Current page count, 2: Total matching bookings.
-#: includes/Bookings/class-tqh-booking-admin.php:949
+#: includes/Bookings/class-tqh-booking-admin.php:954
 #, php-format
 msgid "Showing %1$d of %2$d matching bookings."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:959
+#: includes/Bookings/class-tqh-booking-admin.php:964
 msgid "Print all matching bookings"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:960
+#: includes/Bookings/class-tqh-booking-admin.php:965
 msgid "CSV all matching bookings"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:985
+#: includes/Bookings/class-tqh-booking-admin.php:990
 msgid "Local time"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1067
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1072
 #: includes/Rentals/class-tqh-rental-panels.php:36
 msgid "Operation"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1069
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1074
 msgid "Occupancy"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:985
-#: includes/Bookings/class-tqh-booking-admin.php:1072
+#: includes/Bookings/class-tqh-booking-admin.php:990
+#: includes/Bookings/class-tqh-booking-admin.php:1077
 #: includes/Documents/class-tqh-document-renderer.php:96
 #: includes/Finance/class-tqh-finance-admin.php:305
 msgid "Amount due"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1017
+#: includes/Bookings/class-tqh-booking-admin.php:1022
 msgid "No matching bookings on this result page."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1063
-#: includes/Bookings/class-tqh-booking-admin.php:1172
+#: includes/Bookings/class-tqh-booking-admin.php:1068
+#: includes/Bookings/class-tqh-booking-admin.php:1177
 msgid "Unavailable customer"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1064
+#: includes/Bookings/class-tqh-booking-admin.php:1069
 msgid "Unavailable vehicle"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1066
+#: includes/Bookings/class-tqh-booking-admin.php:1071
 msgid "Ends at (UTC)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1070
+#: includes/Bookings/class-tqh-booking-admin.php:1075
 #: includes/Documents/class-tqh-document-renderer.php:78
 #: includes/Documents/class-tqh-document-renderer.php:94
 #: includes/Estimates/functions.php:33
 #: includes/Reports/class-tqh-report-labels.php:54
 #: includes/WorkOrders/class-tqh-work-order-admin.php:618
-#: assets/js/public/booking.js:285
+#: assets/js/public/booking.js:327
 msgid "Total"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1071
+#: includes/Bookings/class-tqh-booking-admin.php:1076
 #: includes/Portal/class-tqh-portal-view.php:350
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:34
 msgid "Paid"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1073
+#: includes/Bookings/class-tqh-booking-admin.php:1078
 #: includes/Documents/class-tqh-document-renderer.php:98
 #: includes/Finance/class-tqh-finance-admin.php:307
 msgid "Prepayment still due"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1082
+#: includes/Bookings/class-tqh-booking-admin.php:1087
 msgid "Temporary hold expires at (UTC)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1089
+#: includes/Bookings/class-tqh-booking-admin.php:1094
 #: includes/WorkOrders/class-tqh-work-order-admin.php:649
 msgid "Approve"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1090
+#: includes/Bookings/class-tqh-booking-admin.php:1095
 #: includes/WorkOrders/class-tqh-work-order-admin.php:649
 msgid "Reject"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1096
+#: includes/Bookings/class-tqh-booking-admin.php:1101
 msgid "Start appointment"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1099
+#: includes/Bookings/class-tqh-booking-admin.php:1104
 #: includes/Portal/class-tqh-portal-view.php:383
 msgid "Record no-show"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1103
+#: includes/Bookings/class-tqh-booking-admin.php:1108
 msgid "Complete appointment"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1110
+#: includes/Bookings/class-tqh-booking-admin.php:1115
 msgid "Reason or operational note"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1118
+#: includes/Bookings/class-tqh-booking-admin.php:1123
 msgid "Email approval and rejection links to me"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1130
+#: includes/Bookings/class-tqh-booking-admin.php:1135
 msgid "Schedule this request"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1130
+#: includes/Bookings/class-tqh-booking-admin.php:1135
 msgid "Choose a new time and quote"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1132
+#: includes/Bookings/class-tqh-booking-admin.php:1137
 msgid "Canceling does not create a refund. Completing an appointment does not record a completed repair or maintenance history."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1132
+#: includes/Bookings/class-tqh-booking-admin.php:1137
 msgid "Latest operational history"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1157
+#: includes/Bookings/class-tqh-booking-admin.php:1162
 msgid "Unscheduled diagnostic requests"
 msgstr ""
 
 #. translators: %d: Total current unscheduled requests.
-#: includes/Bookings/class-tqh-booking-admin.php:1175
+#: includes/Bookings/class-tqh-booking-admin.php:1180
 #, php-format
 msgid "%d unscheduled requests match this queue."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1177
+#: includes/Bookings/class-tqh-booking-admin.php:1182
 #: includes/Customers/Privacy/class-tqh-privacy-admin.php:209
 msgid "Previous requests"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1180
+#: includes/Bookings/class-tqh-booking-admin.php:1185
 #: includes/Customers/Privacy/class-tqh-privacy-admin.php:212
 msgid "Next requests"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1202
+#: includes/Bookings/class-tqh-booking-admin.php:1207
 msgid "Booking policy"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1202
+#: includes/Bookings/class-tqh-booking-admin.php:1207
 msgid "Defaults apply to new quotes and bookings. Existing bookings retain their saved policy. Changed contact details require verification; Always requires a fresh verification for each customer booking. Authorized staff can create bookings manually."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1208
+#: includes/Bookings/class-tqh-booking-admin.php:1213
 msgid "Fixed prepayment amount in the selected currency"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1210
+#: includes/Bookings/class-tqh-booking-admin.php:1215
 #: includes/Rentals/class-tqh-rental-panels.php:304
 msgid "Prepayment percentage (0–100)"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1211
+#: includes/Bookings/class-tqh-booking-admin.php:1216
 msgid "Fixed prepayment is not converted between currencies. It must match the actual quote currency. A zero customer limit is unlimited. Duration controls use the selected unit; the hold must remain between 1 and 30 minutes."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1212
+#: includes/Bookings/class-tqh-booking-admin.php:1217
 msgid "Save booking policy"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1223
+#: includes/Bookings/class-tqh-booking-admin.php:1228
 msgid "You cannot export bookings."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1230
+#: includes/Bookings/class-tqh-booking-admin.php:1235
 msgid "The filtered booking page could not be exported."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1238
+#: includes/Bookings/class-tqh-booking-admin.php:1243
 msgid "TorqueHarbor booking calendar"
 msgstr ""
 
 #. translators: %d: Total bookings in this complete filtered export.
-#: includes/Bookings/class-tqh-booking-admin.php:1241
+#: includes/Bookings/class-tqh-booking-admin.php:1246
 msgid "Booking calendar — all matching bookings"
 msgstr ""
 
 #. translators: %d: Total bookings in this complete filtered export.
-#: includes/Bookings/class-tqh-booking-admin.php:1241
+#: includes/Bookings/class-tqh-booking-admin.php:1246
 #, php-format
 msgid "%d matching bookings. Use your browser Print command."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1250
+#: includes/Bookings/class-tqh-booking-admin.php:1255
 msgid "The CSV output could not be opened."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1285
+#: includes/Bookings/class-tqh-booking-admin.php:1290
 #: includes/Rentals/class-tqh-rental-admin.php:627
 msgid "Review mobile travel"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1285
+#: includes/Bookings/class-tqh-booking-admin.php:1290
 msgid "The address review is prepared. Request the current quote below. Retry this same form after an uncertain response; start a new review if the address or service choices change."
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1292
+#: includes/Bookings/class-tqh-booking-admin.php:1297
 msgid "Show current quote"
 msgstr ""
 
-#: includes/Bookings/class-tqh-booking-admin.php:1293
+#: includes/Bookings/class-tqh-booking-admin.php:1298
 #: includes/Rentals/class-tqh-rental-admin.php:641
 msgid "Start a new review"
 msgstr ""
@@ -1802,7 +1802,7 @@ msgstr ""
 
 #: includes/Cart/class-tqh-visit-admin.php:125
 #: includes/Core/guarded-message-catalog.php:1738
-#: includes/Portal/class-tqh-portal-view.php:494
+#: includes/Portal/class-tqh-portal-view.php:493
 msgid "Taxes"
 msgstr ""
 
@@ -2765,7 +2765,7 @@ msgid "Ask once during booking (profile fields)"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:246
-#: assets/js/public/booking.js:206
+#: assets/js/public/booking.js:248
 msgid "At the shop"
 msgstr ""
 
@@ -2855,7 +2855,7 @@ msgid "Base location"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:294
-#: assets/js/public/booking.js:169
+#: assets/js/public/booking.js:211
 msgid "Base price"
 msgstr ""
 
@@ -3406,7 +3406,7 @@ msgid "Count bookings by"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:577
-#: assets/js/public/booking.js:274
+#: assets/js/public/booking.js:316
 msgid "Coupon code"
 msgstr ""
 
@@ -3490,7 +3490,7 @@ msgid "Customer portal"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:619
-#: assets/js/public/booking.js:191
+#: assets/js/public/booking.js:233
 msgid "Customer profile"
 msgstr ""
 
@@ -3604,7 +3604,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:673
 #: includes/Reports/class-tqh-report-labels.php:47
-#: assets/js/public/booking.js:285
+#: assets/js/public/booking.js:327
 msgid "Discount"
 msgstr ""
 
@@ -3720,7 +3720,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:729
 #: includes/Portal/class-tqh-portal-view.php:204
-#: assets/js/public/booking.js:193
+#: assets/js/public/booking.js:235
 msgid "Email"
 msgstr ""
 
@@ -4162,7 +4162,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:953
 #: includes/Rentals/class-tqh-rental-form.php:87
-#: assets/js/public/booking.js:203
+#: assets/js/public/booking.js:245
 msgid "Make"
 msgstr ""
 
@@ -4316,7 +4316,7 @@ msgid "Missed appointment"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1031
-#: assets/js/public/booking.js:206
+#: assets/js/public/booking.js:248
 msgid "Mobile service"
 msgstr ""
 
@@ -4343,7 +4343,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1043
 #: includes/Rentals/class-tqh-rental-form.php:88
-#: assets/js/public/booking.js:203
+#: assets/js/public/booking.js:245
 msgid "Model"
 msgstr ""
 
@@ -4580,7 +4580,7 @@ msgid "Page %1$d · %2$d records"
 msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1166
-#: assets/js/public/booking.js:207
+#: assets/js/public/booking.js:249
 msgid "Participants"
 msgstr ""
 
@@ -4642,7 +4642,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1196
 #: includes/Portal/class-tqh-portal-view.php:205
-#: assets/js/public/booking.js:193
+#: assets/js/public/booking.js:235
 msgid "Phone"
 msgstr ""
 
@@ -5164,7 +5164,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1470
 #: includes/Rentals/class-tqh-rental-documents.php:113
-#: assets/js/public/booking.js:233
+#: assets/js/public/booking.js:275
 msgid "Return location"
 msgstr ""
 
@@ -5408,7 +5408,7 @@ msgstr ""
 
 #: includes/Core/guarded-message-catalog.php:1597
 #: includes/Integrations/Builders/class-tqh-embed.php:58
-#: assets/js/public/booking.js:153
+#: assets/js/public/booking.js:195
 msgid "Service category"
 msgstr ""
 
@@ -6817,7 +6817,7 @@ msgstr ""
 #: includes/Core/guarded-message-catalog.php:2341
 #: includes/Integrations/Builders/class-tqh-embed.php:70
 #: includes/Rentals/class-tqh-rental-form.php:89
-#: assets/js/public/booking.js:202
+#: assets/js/public/booking.js:244
 msgid "Vehicle category"
 msgstr ""
 
@@ -7714,7 +7714,7 @@ msgstr ""
 #: includes/Estimates/functions.php:33
 #: includes/Reports/class-tqh-report-labels.php:122
 #: includes/WorkOrders/class-tqh-work-order-admin.php:618
-#: assets/js/public/booking.js:285
+#: assets/js/public/booking.js:327
 msgid "Tax"
 msgstr ""
 
@@ -7765,7 +7765,7 @@ msgstr ""
 #: includes/Inspections/class-tqh-condition-pdf.php:92
 #: includes/Inspections/class-tqh-inspection-admin.php:45
 #: includes/Integrations/Builders/class-tqh-wpbakery-embed.php:38
-#: includes/Portal/class-tqh-portal-view.php:566
+#: includes/Portal/class-tqh-portal-view.php:565
 #: includes/Rentals/class-tqh-rental-documents.php:103
 msgid "Yes"
 msgstr ""
@@ -7775,7 +7775,7 @@ msgstr ""
 #: includes/Inspections/class-tqh-condition-pdf.php:92
 #: includes/Inspections/class-tqh-inspection-admin.php:46
 #: includes/Integrations/Builders/class-tqh-wpbakery-embed.php:39
-#: includes/Portal/class-tqh-portal-view.php:566
+#: includes/Portal/class-tqh-portal-view.php:565
 #: includes/Rentals/class-tqh-rental-documents.php:103
 msgid "No"
 msgstr ""
@@ -7907,7 +7907,7 @@ msgid "These are additional repair charges. Existing booking or assessment charg
 msgstr ""
 
 #: includes/Estimates/functions.php:39
-#: assets/js/public/booking.js:280
+#: assets/js/public/booking.js:322
 #: assets/js/public/visits.js:46
 #: assets/js/public/visits.js:131
 msgid "Send verification code"
@@ -8174,7 +8174,7 @@ msgstr ""
 
 #: includes/Finance/class-tqh-finance-admin.php:335
 #: includes/Finance/class-tqh-finance-admin.php:343
-#: includes/Finance/class-tqh-finance-admin.php:510
+#: includes/Finance/class-tqh-finance-admin.php:511
 #: includes/Integrations/WooCommerce/class-tqh-woocommerce-ui.php:222
 msgid "Needs review"
 msgstr ""
@@ -8353,55 +8353,59 @@ msgstr ""
 msgid "Authorize security only"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:513
+#: includes/Finance/class-tqh-finance-admin.php:506
+msgid "If security authorization is unavailable or definitively rejected, choose another configured provider or use Collect now for refundable security. Use Record refundable security received only after receiving it outside this checkout. Reconcile an unconfirmed request before starting a replacement."
+msgstr ""
+
+#: includes/Finance/class-tqh-finance-admin.php:514
 msgid "Existing online transaction"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:519
+#: includes/Finance/class-tqh-finance-admin.php:520
 msgid "Reconcile current status"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:520
+#: includes/Finance/class-tqh-finance-admin.php:521
 msgid "Authorize approved PayPal order"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:521
+#: includes/Finance/class-tqh-finance-admin.php:522
 msgid "Capture existing authorization"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:522
+#: includes/Finance/class-tqh-finance-admin.php:523
 msgid "Cancel authorization"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:523
+#: includes/Finance/class-tqh-finance-admin.php:524
 msgid "Refund captured funds"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:527
+#: includes/Finance/class-tqh-finance-admin.php:528
 msgid "Enter 0 for reconciliation or cancellation. An uncertain dispatched request remains reserved until its existing transaction is reconciled."
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:573
+#: includes/Finance/class-tqh-finance-admin.php:574
 msgid "Issued documents"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:597
+#: includes/Finance/class-tqh-finance-admin.php:598
 msgid "No documents have been issued for this account."
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:599
+#: includes/Finance/class-tqh-finance-admin.php:600
 msgid "Selected download format"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:599
+#: includes/Finance/class-tqh-finance-admin.php:600
 msgid "Download selected documents"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:603
+#: includes/Finance/class-tqh-finance-admin.php:604
 msgid "Previous documents"
 msgstr ""
 
-#: includes/Finance/class-tqh-finance-admin.php:606
+#: includes/Finance/class-tqh-finance-admin.php:607
 msgid "Next documents"
 msgstr ""
 
@@ -8482,7 +8486,7 @@ msgid "Rental / inspection"
 msgstr ""
 
 #: includes/Inspections/class-tqh-condition-pdf.php:80
-#: assets/js/public/booking.js:203
+#: assets/js/public/booking.js:245
 msgid "VIN"
 msgstr ""
 
@@ -8516,7 +8520,7 @@ msgid "Recorded checklist"
 msgstr ""
 
 #: includes/Inspections/class-tqh-condition-pdf.php:92
-#: includes/Portal/class-tqh-portal-view.php:566
+#: includes/Portal/class-tqh-portal-view.php:565
 #: includes/WorkOrders/class-tqh-work-order-admin.php:589
 msgid "Not recorded"
 msgstr ""
@@ -8694,13 +8698,13 @@ msgid "Service catalog"
 msgstr ""
 
 #: includes/Integrations/Builders/class-tqh-embed.php:76
-#: assets/js/public/booking.js:190
+#: assets/js/public/booking.js:232
 #: assets/js/public/visits.js:109
 msgid "Staff member"
 msgstr ""
 
 #: includes/Integrations/Builders/class-tqh-embed.php:82
-#: assets/js/public/booking.js:197
+#: assets/js/public/booking.js:239
 msgid "Rental vehicle"
 msgstr ""
 
@@ -9189,7 +9193,7 @@ msgstr ""
 
 #: includes/Maintenance/class-tqh-maintenance-admin.php:485
 #: includes/Maintenance/class-tqh-maintenance-admin.php:486
-#: assets/js/public/booking.js:152
+#: assets/js/public/booking.js:194
 msgid "Search services"
 msgstr ""
 
@@ -10092,59 +10096,59 @@ msgstr ""
 msgid "Download protected XML"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:490
+#: includes/Portal/class-tqh-portal-view.php:489
 msgid "Review this exact replacement quote"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:493
+#: includes/Portal/class-tqh-portal-view.php:492
 msgid "Net charges"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:495
+#: includes/Portal/class-tqh-portal-view.php:494
 msgid "Total charges"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:499
+#: includes/Portal/class-tqh-portal-view.php:498
 msgid "The quote expires at"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:541
+#: includes/Portal/class-tqh-portal-view.php:540
 msgid "I accept this exact replacement quote and its displayed agreement."
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:542
+#: includes/Portal/class-tqh-portal-view.php:541
 msgid "Confirm this exact replacement quote"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:544
+#: includes/Portal/class-tqh-portal-view.php:543
 msgid "This replacement is unavailable. Choose another current time before confirming."
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:558
+#: includes/Portal/class-tqh-portal-view.php:557
 msgid "No agreement text was configured for this reservation."
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:559
+#: includes/Portal/class-tqh-portal-view.php:558
 msgid "Rental agreement and recorded conditions"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:561
+#: includes/Portal/class-tqh-portal-view.php:560
 msgid "No pickup or return inspection has been recorded."
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:564
+#: includes/Portal/class-tqh-portal-view.php:563
 msgid "Recorded odometer"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:564
+#: includes/Portal/class-tqh-portal-view.php:563
 msgid "Recorded fuel"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:570
+#: includes/Portal/class-tqh-portal-view.php:569
 msgid "Area position X/Y"
 msgstr ""
 
-#: includes/Portal/class-tqh-portal-view.php:585
+#: includes/Portal/class-tqh-portal-view.php:584
 msgid "Download protected condition PDF"
 msgstr ""
 
@@ -10297,17 +10301,17 @@ msgid "Booking progress"
 msgstr ""
 
 #: includes/Public/class-tqh-public.php:140
-#: assets/js/public/booking.js:182
+#: assets/js/public/booking.js:224
 msgid "Service & vehicle"
 msgstr ""
 
 #: includes/Public/class-tqh-public.php:140
-#: assets/js/public/booking.js:228
+#: assets/js/public/booking.js:270
 msgid "Date & time"
 msgstr ""
 
 #: includes/Public/class-tqh-public.php:140
-#: assets/js/public/booking.js:326
+#: assets/js/public/booking.js:368
 msgid "Review & payment"
 msgstr ""
 
@@ -10320,7 +10324,7 @@ msgid "Loading current services…"
 msgstr ""
 
 #: includes/Public/class-tqh-public.php:153
-#: assets/js/public/booking.js:141
+#: assets/js/public/booking.js:183
 msgid "Your selection"
 msgstr ""
 
@@ -12025,300 +12029,316 @@ msgstr ""
 msgid "The private file is unavailable."
 msgstr ""
 
-#: assets/js/public/booking.js:131
-msgid "Choose an option"
+#: assets/js/public/booking.js:118
+msgid "Your booking session expired. Refresh your session to keep the details on this page, then continue."
 msgstr ""
 
-#: assets/js/public/booking.js:139
-msgid "Back"
+#: assets/js/public/booking.js:120
+msgid "Refresh booking session"
 msgstr ""
 
-#: assets/js/public/booking.js:146
-msgid "Choose a service to see its current options."
+#: assets/js/public/booking.js:155
+msgid "Your booking session is refreshed. Available choices have changed. Your entered details are kept; review the current choices before continuing."
 msgstr ""
 
-#: assets/js/public/booking.js:150
-msgid "Find your service"
-msgstr ""
-
-#: assets/js/public/booking.js:153
-msgid "All categories"
-msgstr ""
-
-#: assets/js/public/booking.js:162
-msgid "matching services"
-msgstr ""
-
-#: assets/js/public/booking.js:169
-msgid "Assessment base price"
-msgstr ""
-
-#: assets/js/public/booking.js:169
-msgid "Your quote confirms the current total."
-msgstr ""
-
-#: assets/js/public/booking.js:171
-#: assets/js/public/booking.js:208
-msgid "minutes"
+#: assets/js/public/booking.js:155
+msgid "Your booking session is refreshed. Review your details and continue."
 msgstr ""
 
 #: assets/js/public/booking.js:173
+msgid "Choose an option"
+msgstr ""
+
+#: assets/js/public/booking.js:181
+msgid "Back"
+msgstr ""
+
+#: assets/js/public/booking.js:188
+msgid "Choose a service to see its current options."
+msgstr ""
+
+#: assets/js/public/booking.js:192
+msgid "Find your service"
+msgstr ""
+
+#: assets/js/public/booking.js:195
+msgid "All categories"
+msgstr ""
+
+#: assets/js/public/booking.js:204
+msgid "matching services"
+msgstr ""
+
+#: assets/js/public/booking.js:211
+msgid "Assessment base price"
+msgstr ""
+
+#: assets/js/public/booking.js:211
+msgid "Your quote confirms the current total."
+msgstr ""
+
+#: assets/js/public/booking.js:213
+#: assets/js/public/booking.js:250
+msgid "minutes"
+msgstr ""
+
+#: assets/js/public/booking.js:215
 msgid "Choose service"
 msgstr ""
 
-#: assets/js/public/booking.js:176
+#: assets/js/public/booking.js:218
 msgid "No services match these filters. Try a different search or location."
 msgstr ""
 
-#: assets/js/public/booking.js:177
+#: assets/js/public/booking.js:219
 msgid "Show more services"
 msgstr ""
 
-#: assets/js/public/booking.js:182
+#: assets/js/public/booking.js:224
 msgid "Back to services"
 msgstr ""
 
-#: assets/js/public/booking.js:190
+#: assets/js/public/booking.js:232
 #: assets/js/public/visits.js:109
 msgid "Assign an available staff member"
 msgstr ""
 
-#: assets/js/public/booking.js:191
+#: assets/js/public/booking.js:233
 msgid "Enter a new profile"
 msgstr ""
 
-#: assets/js/public/booking.js:193
+#: assets/js/public/booking.js:235
 msgid "Full name"
 msgstr ""
 
-#: assets/js/public/booking.js:200
+#: assets/js/public/booking.js:242
 msgid "Add another vehicle"
 msgstr ""
 
-#: assets/js/public/booking.js:203
+#: assets/js/public/booking.js:245
 msgid "Registration plate"
 msgstr ""
 
-#: assets/js/public/booking.js:203
+#: assets/js/public/booking.js:245
 msgid "Enter a registration plate or VIN to identify this individual vehicle."
 msgstr ""
 
-#: assets/js/public/booking.js:206
+#: assets/js/public/booking.js:248
 msgid "Service delivery"
 msgstr ""
 
-#: assets/js/public/booking.js:208
+#: assets/js/public/booking.js:250
 msgid "Service duration"
 msgstr ""
 
-#: assets/js/public/booking.js:229
+#: assets/js/public/booking.js:271
 msgid "This is a diagnostic request. The business will review the symptoms and arrange the next step. No appointment time is reserved."
 msgstr ""
 
-#: assets/js/public/booking.js:232
+#: assets/js/public/booking.js:274
 msgid "Pickup times use the pickup location time zone. Return times use the return location time zone."
 msgstr ""
 
-#: assets/js/public/booking.js:233
+#: assets/js/public/booking.js:275
 msgid "Pickup date and time"
 msgstr ""
 
-#: assets/js/public/booking.js:233
+#: assets/js/public/booking.js:275
 msgid "Return date and time"
 msgstr ""
 
-#: assets/js/public/booking.js:234
+#: assets/js/public/booking.js:276
 msgid "Driver age at pickup"
 msgstr ""
 
-#: assets/js/public/booking.js:235
+#: assets/js/public/booking.js:277
 msgid "Required insurance is included in your quote."
 msgstr ""
 
-#: assets/js/public/booking.js:235
+#: assets/js/public/booking.js:277
 msgid "Include optional insurance"
 msgstr ""
 
-#: assets/js/public/booking.js:236
+#: assets/js/public/booking.js:278
 #: assets/js/public/visits.js:80
 msgid "First occurrence"
 msgstr ""
 
-#: assets/js/public/booking.js:236
+#: assets/js/public/booking.js:278
 #: assets/js/public/visits.js:80
 msgid "Second occurrence"
 msgstr ""
 
-#: assets/js/public/booking.js:237
+#: assets/js/public/booking.js:279
 #: assets/js/public/visits.js:80
 msgid "Repeated daylight saving time"
 msgstr ""
 
-#: assets/js/public/booking.js:237
+#: assets/js/public/booking.js:279
 msgid "When clocks move back, a local time can occur twice. Choose the occurrence for each location. This choice has no effect at other times."
 msgstr ""
 
-#: assets/js/public/booking.js:237
+#: assets/js/public/booking.js:279
 msgid "Pickup occurrence"
 msgstr ""
 
-#: assets/js/public/booking.js:237
+#: assets/js/public/booking.js:279
 msgid "Return occurrence"
 msgstr ""
 
-#: assets/js/public/booking.js:239
+#: assets/js/public/booking.js:281
 msgid "Appointment date"
 msgstr ""
 
-#: assets/js/public/booking.js:239
+#: assets/js/public/booking.js:281
 msgid "More times"
 msgstr ""
 
-#: assets/js/public/booking.js:256
+#: assets/js/public/booking.js:298
 msgid "No available times in this page. Try another date or continue checking more times."
 msgstr ""
 
-#: assets/js/public/booking.js:272
+#: assets/js/public/booking.js:314
 msgid "Your details"
 msgstr ""
 
-#: assets/js/public/booking.js:273
+#: assets/js/public/booking.js:315
 msgid "Symptoms or service notes"
 msgstr ""
 
-#: assets/js/public/booking.js:275
+#: assets/js/public/booking.js:317
 msgid "I have reviewed and accept these service terms."
 msgstr ""
 
-#: assets/js/public/booking.js:276
+#: assets/js/public/booking.js:318
 msgid "Review booking"
 msgstr ""
 
-#: assets/js/public/booking.js:280
+#: assets/js/public/booking.js:322
 msgid "Verify your email"
 msgstr ""
 
-#: assets/js/public/booking.js:280
+#: assets/js/public/booking.js:322
 msgid "Confirm your current contact details before booking. The code expires after ten minutes."
 msgstr ""
 
-#: assets/js/public/booking.js:280
+#: assets/js/public/booking.js:322
 #: assets/js/public/visits.js:46
 #: assets/js/public/visits.js:131
 msgid "Six-digit code"
 msgstr ""
 
-#: assets/js/public/booking.js:280
+#: assets/js/public/booking.js:322
 msgid "Verify and review"
 msgstr ""
 
-#: assets/js/public/booking.js:287
+#: assets/js/public/booking.js:329
 msgid "Separate refundable security"
 msgstr ""
 
-#: assets/js/public/booking.js:293
+#: assets/js/public/booking.js:335
 msgid "Enter a nonnegative tip using the displayed currency precision."
 msgstr ""
 
-#: assets/js/public/booking.js:295
+#: assets/js/public/booking.js:337
 msgid "Enter a valid tip amount."
 msgstr ""
 
-#: assets/js/public/booking.js:305
+#: assets/js/public/booking.js:347
 msgid "Tip amount"
 msgstr ""
 
-#: assets/js/public/booking.js:305
+#: assets/js/public/booking.js:347
 msgid "Leave blank for no tip. The tip is separate from service charges, taxes and refundable security."
 msgstr ""
 
-#: assets/js/public/booking.js:310
-#: assets/js/public/booking.js:316
+#: assets/js/public/booking.js:352
+#: assets/js/public/booking.js:358
 msgid "This service is no longer available. Remove the visit or contact the business."
 msgstr ""
 
-#: assets/js/public/booking.js:326
+#: assets/js/public/booking.js:368
 msgid "Online payment follows the saved booking. Approval, funds and reservation status are shown separately."
 msgstr ""
 
-#: assets/js/public/booking.js:326
+#: assets/js/public/booking.js:368
 msgid "Pay the business using its offline payment instructions. No payment is recorded by submitting this form."
 msgstr ""
 
-#: assets/js/public/booking.js:326
+#: assets/js/public/booking.js:368
 msgid "This is the assessment fee. Repair work requires a separate estimate and approval."
 msgstr ""
 
-#: assets/js/public/booking.js:326
+#: assets/js/public/booking.js:368
 msgid "Submit booking"
 msgstr ""
 
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 msgid "Your request is saved"
 msgstr ""
 
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:33
 msgid "Reference"
 msgstr ""
 
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:34
 msgid "Reservation"
 msgstr ""
 
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:34
 msgid "Balance due"
 msgstr ""
 
-#: assets/js/public/booking.js:338
+#: assets/js/public/booking.js:380
 #: assets/js/public/visits.js:34
 msgid "Temporary reservation expires at"
 msgstr ""
 
-#: assets/js/public/booking.js:345
+#: assets/js/public/booking.js:387
 msgid "Total including optional tip:"
 msgstr ""
 
-#: assets/js/public/booking.js:367
+#: assets/js/public/booking.js:410
 #: assets/js/public/visits.js:159
 msgid "The verification email is queued. Check your inbox shortly."
 msgstr ""
 
-#: assets/js/public/booking.js:367
+#: assets/js/public/booking.js:410
 msgid "Your current details are already verified."
 msgstr ""
 
-#: assets/js/public/booking.js:372
+#: assets/js/public/booking.js:415
 msgid "Choose one private evidence file no larger than 4 MiB."
 msgstr ""
 
-#: assets/js/public/booking.js:373
+#: assets/js/public/booking.js:416
 msgid "A secure browser connection is required for private evidence files."
 msgstr ""
 
-#: assets/js/public/booking.js:380
+#: assets/js/public/booking.js:423
 msgid "Private file saved."
 msgstr ""
 
-#: assets/js/public/booking.js:389
+#: assets/js/public/booking.js:432
 msgid "Choose a service and location."
 msgstr ""
 
-#: assets/js/public/booking.js:394
+#: assets/js/public/booking.js:437
 msgid "Enter a registration plate or VIN."
 msgstr ""
 
-#: assets/js/public/booking.js:397
+#: assets/js/public/booking.js:440
 msgid "Choose an available appointment time."
 msgstr ""
 
-#: assets/js/public/booking.js:410
+#: assets/js/public/booking.js:453
 msgid "Customer account controls are temporarily unavailable."
 msgstr ""
 
-#: assets/js/public/booking.js:411
+#: assets/js/public/booking.js:454
 msgid "No services are currently available for these selections."
 msgstr ""
 
