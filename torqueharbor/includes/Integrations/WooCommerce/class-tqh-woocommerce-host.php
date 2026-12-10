@@ -177,8 +177,10 @@ final class TQH_WooCommerce_Host {
 		}
 		$actual_tax = array();
 		foreach ( $order->get_items( 'tax' ) as $tax ) {
-			$rate = $tax->get_rate_id( 'edit' );
-			if ( isset( $actual_tax[ $rate ] ) || $tax->get_compound( 'edit' ) || 0 !== TQH_WooCommerce_Map::tqh_minor( $tax->get_shipping_tax_total( 'edit' ), $exponent ) ) {
+			$rate         = $tax->get_rate_id( 'edit' );
+			$shipping_tax = $tax->get_shipping_tax_total( 'edit' );
+			// WooCommerce returns an integer zero when reading back a saved zero shipping tax.
+			if ( isset( $actual_tax[ $rate ] ) || $tax->get_compound( 'edit' ) || 0 !== TQH_WooCommerce_Map::tqh_minor( 0 === $shipping_tax ? '0' : $shipping_tax, $exponent ) ) {
 				throw new RuntimeException( 'The original WooCommerce tax rows changed.' );
 			}
 			$actual_tax[ $rate ] = TQH_WooCommerce_Map::tqh_minor( $tax->get_tax_total( 'edit' ), $exponent );
