@@ -29,4 +29,5 @@ defined( 'ABSPATH' ) || exit;
 	</dl>
 	<h3><?php esc_html_e( 'Continue after an interruption', 'torqueharbor' ); ?></h3>
 	<p><?php esc_html_e( 'Reopen the affected record and review its current status before submitting the action again. A pending or unresolved result does not prove success or failure. Keep the operation reference when requesting help; do not create a new payment merely because a response was interrupted.', 'torqueharbor' ); ?></p>
+	<p><a href="https://www.flaticon.com/free-icon/car-repair_226308"><?php esc_html_e( 'Car repair icon created by Smashicons - Flaticon', 'torqueharbor' ); ?></a></p>
 </section>
