@@ -1,0 +1,141 @@
+/* TorqueHarbor customer guide. All styles are scoped to this document. */
+body.tqh-docs {
+  margin: 0;
+  background: #f5f7fa;
+  color: #213043;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.tqh-docs *, .tqh-docs *::before, .tqh-docs *::after { box-sizing: border-box; }
+.tqh-docs [hidden] { display: none !important; }
+.tqh-docs a { background-color: transparent; color: #075c69; text-decoration: underline; text-underline-offset: 3px; }
+.tqh-docs a:hover { background-color: transparent; color: #063f49; }
+.tqh-docs a:focus, .tqh-docs button:focus, .tqh-docs input:focus, .tqh-docs [tabindex="-1"]:focus {
+  outline: 3px solid #008c95;
+  outline-offset: 4px;
+}
+.tqh-docs button, .tqh-docs input { font: inherit; }
+.tqh-docs button { cursor: pointer; }
+.tqh-doc-skip {
+  position: absolute;
+  z-index: 20;
+  top: -90px;
+  left: 24px;
+  padding: 10px 18px;
+  background: #fff;
+  color: #075c69;
+}
+.tqh-doc-skip:focus { top: 14px; }
+.tqh-doc-header { background: #102e57; color: #fff; border-top: 5px solid #168a91; }
+.tqh-doc-header-inner, .tqh-doc-layout, .tqh-doc-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-right: 40px;
+  padding-left: 40px;
+}
+.tqh-doc-masthead { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 25px; }
+.tqh-docs .tqh-doc-brand { background-color: transparent; color: #fff; font-size: 21px; font-weight: 700; letter-spacing: -0.4px; text-decoration: none; }
+.tqh-doc-brand-mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  border-width: 5px 10px 5px 5px;
+  border-style: solid;
+  border-color: #70d2cc;
+  border-radius: 3px;
+  vertical-align: -5px;
+}
+.tqh-doc-header-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+.tqh-docs .tqh-doc-header-links a { background-color: transparent; color: #fff; }
+.tqh-doc-hero { max-width: 850px; padding-top: 30px; padding-bottom: 36px; }
+.tqh-doc-eyebrow { margin: 0 0 8px; background-color: transparent; color: #9de1dc; font-size: 12px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; }
+.tqh-doc-hero h1 { margin: 0 0 9px; background-color: transparent; color: #fff; font-size: 38px; line-height: 1.2; letter-spacing: -1px; }
+.tqh-doc-hero > p { margin-top: 12px; margin-bottom: 0; background-color: transparent; color: #d5e1ef; font-size: 17px; }
+.tqh-doc-search { max-width: 700px; margin-top: 24px; }
+.tqh-doc-search-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.tqh-doc-search-row { display: flex; gap: 8px; }
+.tqh-docs .tqh-doc-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #d6e1eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #213043;
+}
+.tqh-docs .tqh-doc-search button {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 1px solid #83d3ce;
+  border-radius: 4px;
+  background: #c4eee9;
+  color: #103e46;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tqh-docs .tqh-doc-search button:hover { background: #e2f7f4; color: #103e46; }
+.tqh-docs .tqh-doc-search .tqh-doc-clear { background: transparent; color: #fff; border-color: #8da5c0; }
+.tqh-docs .tqh-doc-search .tqh-doc-clear:hover { background: #e2f7f4; color: #103e46; }
+.tqh-doc-search-hint { margin: 7px 0 0; background-color: transparent; color: #d5e1ef; font-size: 12px; }
+.tqh-doc-menu-toggle { display: none; }
+.tqh-doc-layout { display: flex; align-items: flex-start; gap: 48px; padding-top: 40px; padding-bottom: 72px; }
+.tqh-doc-sidebar { position: sticky; top: 24px; flex: 0 0 238px; width: 238px; }
+.tqh-doc-nav-scroll { max-height: calc(100vh - 64px); overflow: auto; }
+.tqh-doc-nav { padding-right: 15px; padding-bottom: 10px; }
+.tqh-doc-nav-group { margin: 22px 0 6px; padding-left: 13px; background-color: transparent; color: #657589; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.tqh-doc-nav-group:first-child { margin-top: 0; }
+.tqh-doc-nav ul { margin: 0; padding: 0; list-style: none; }
+.tqh-docs .tqh-doc-nav a {
+  display: block;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 3px 3px 0;
+  background-color: transparent;
+  color: #42556a;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.tqh-docs .tqh-doc-nav a:hover { background: #e8eef3; color: #183d55; }
+.tqh-docs .tqh-doc-nav a[aria-current="location"] { border-left-color: #0b7b7c; background: #e0f1ef; color: #075c61; font-weight: 700; }
+.tqh-doc-main { min-width: 0; flex: 1 1 auto; max-width: 870px; }
+.tqh-doc-chapter { margin-bottom: 44px; padding: 32px 38px 38px; border-width: 3px 1px 1px; border-style: solid; border-color: #c2d8e1 #dfe6ec #dfe6ec; border-radius: 4px; background: #fff; color: inherit; }
+.tqh-doc-chapter h2 { margin: 0 0 20px; background-color: transparent; color: #173656; font-size: 28px; line-height: 1.3; letter-spacing: -0.5px; }
+.tqh-doc-chapter h3 { margin: 30px 0 12px; background-color: transparent; color: #1c4559; font-size: 21px; line-height: 1.4; }
+.tqh-doc-chapter h4 { margin: 24px 0 10px; background-color: transparent; color: #344b60; font-size: 17px; line-height: 1.4; }
+.tqh-doc-chapter h2, .tqh-doc-chapter h3, .tqh-doc-chapter h4 { scroll-margin-top: 24px; }
+.tqh-doc-chapter p { margin: 0 0 16px; }
+.tqh-doc-chapter ul, .tqh-doc-chapter ol { margin: 0 0 20px; padding-left: 24px; }
+.tqh-doc-chapter li { margin: 7px 0; padding-left: 3px; }
+.tqh-doc-chapter dl { margin: 0 0 20px; }
+.tqh-doc-chapter dt { margin-top: 14px; font-weight: 700; }
+.tqh-doc-chapter dd { margin: 4px 0 14px 20px; }
+.tqh-doc-chapter pre, .tqh-doc-chapter code { font-family: Consolas, "Liberation Mono", monospace; font-size: 0.9em; }
+.tqh-doc-chapter code { padding: 2px 5px; border-radius: 3px; background: #eef3f6; color: #2b4358; overflow-wrap: break-word; }
+.tqh-doc-chapter pre { max-width: 100%; overflow: auto; padding: 16px; border: 1px solid #dfe6ec; border-radius: 4px; background: #f4f7f9; color: inherit; line-height: 1.65; }
+.tqh-doc-chapter pre code { padding: 0; background: transparent; color: #2b4358; }
+.tqh-doc-chapter table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 14px; }
+.tqh-doc-chapter caption { margin-bottom: 8px; text-align: left; font-weight: 700; }
+.tqh-doc-chapter th, .tqh-doc-chapter td { padding: 10px 12px; border: 1px solid #d9e3e9; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.tqh-doc-chapter th { background: #edf3f7; color: #253f58; }
+.tqh-doc-table-scroll { overflow-x: auto; }
+.tqh-doc-chapter img { display: block; max-width: 100%; height: auto; border: 1px solid #dfe6ec; border-radius: 4px; }
+.tqh-doc-chapter figure { margin: 25px 0; }
+.tqh-doc-chapter figcaption { margin-top: 8px; background-color: transparent; color: #566b7c; font-size: 13px; line-height: 1.6; }
+.tqh-doc-notice, .tqh-doc-callout { padding: 14px 18px; border-left: 3px solid #168a91; border-radius: 0 3px 3px 0; background: #eaf5f3; color: #244a50; }
+.tqh-doc-results { margin-bottom: 32px; padding: 26px 30px; border: 1px solid #a9ceca; border-radius: 4px; background: #fff; color: inherit; }
+.tqh-doc-results h2 { margin: 0; background-color: transparent; color: #173656; font-size: 24px; line-height: 1.4; }
+.tqh-doc-search-status { margin: 8px 0 20px; background-color: transparent; color: #51677b; font-size: 14px; }
+.tqh-doc-result-list { margin: 0; padding-left: 24px; }
+.tqh-doc-result-list > li { margin: 0 0 22px; padding-left: 4px; }
+.tqh-doc-result-list > li:last-child { margin-bottom: 0; }
+.tqh-doc-result-list h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.5; }
+.tqh-doc-result-list p { margin: 0; background-color: transparent; color: #51677b; font-size: 14px; line-height: 1.65; }
+.tqh-docs mark { padding: 0 2px; background: #fff0ae; color: #263548; }
+.tqh-doc-footer { border-top: 1px solid #d8e1e9; background: #edf2f6; color: #53687a; font-size: 13px; }
+.tqh-doc-footer-inner { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+.tqh-doc-footer p { margin: 0; }

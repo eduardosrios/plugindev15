@@ -1,0 +1,26 @@
+/* TorqueHarbor guide: additive layout for widths through 420px. */
+.tqh-doc-header-inner, .tqh-doc-layout, .tqh-doc-footer-inner { padding-right: 20px; padding-left: 20px; }
+.tqh-doc-layout { gap: 28px; display: block; padding-top: 24px; padding-bottom: 32px; }
+.tqh-doc-sidebar { flex-basis: 210px; width: auto; position: static; margin-bottom: 24px; padding: 18px; border: 1px solid #d8e1e9; border-radius: 4px; background: #fff; color: inherit; }
+.tqh-doc-chapter { padding: 23px 20px; margin-bottom: 24px; }
+.tqh-doc-masthead { gap: 12px; padding-top: 20px; }
+.tqh-doc-brand { white-space: nowrap; }
+.tqh-doc-header-links { gap: 16px; }
+.tqh-doc-header-links .tqh-doc-quick-link { display: none; }
+.tqh-doc-hero { padding-top: 26px; padding-bottom: 28px; }
+.tqh-doc-hero h1 { font-size: 30px; }
+.tqh-doc-hero > p { font-size: 15px; }
+.tqh-doc-nav-scroll { max-height: 380px; }
+.tqh-docs-ready .tqh-doc-sidebar { display: none; }
+.tqh-docs-ready.tqh-doc-menu-open .tqh-doc-sidebar { display: block; }
+.tqh-docs-ready .tqh-doc-menu-toggle { display: inline-block; padding: 8px 12px; border: 1px solid #8ba4bf; border-radius: 4px; background: transparent; color: #fff; font-size: 13px; font-weight: 600; }
+.tqh-doc-chapter h2 { font-size: 25px; }
+.tqh-doc-chapter h3 { font-size: 20px; }
+.tqh-doc-results { padding: 22px 20px; }
+.tqh-doc-footer-inner { display: block; }
+.tqh-doc-footer-inner p + p { margin-top: 6px; }
+.tqh-doc-search-row { flex-wrap: wrap; }
+.tqh-docs .tqh-doc-search input { flex-basis: 100%; }
+.tqh-docs .tqh-doc-search button { min-height: 42px; }
+.tqh-doc-brand-mark { display: none; }
+.tqh-doc-header-links > a { display: none; }

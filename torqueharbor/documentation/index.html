@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The TorqueHarbor user guide: installation, daily workflows, settings, integrations, and troubleshooting.">
+  <title>TorqueHarbor | User guide</title>
+  <link rel="stylesheet" href="assets/vendor/simplebar/simplebar.css">
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/guide-small.css" media="(max-width: 420px)">
+  <link rel="stylesheet" href="assets/guide-medium.css" media="(420px &lt; width) and (max-width: 780px)">
+  <link rel="stylesheet" href="assets/guide-compact.css" media="(780px &lt; width) and (max-width: 1000px)">
+  <script src="assets/vendor/simplebar/simplebar.js" defer></script>
+  <script src="assets/guide.js" defer></script>
+</head>
+<body class="tqh-docs" id="tqh-guide">
+  <a class="tqh-doc-skip" href="#tqh-guide-main">Skip to guide content</a>
+  <header class="tqh-doc-header" id="tqh-guide-top">
+    <div class="tqh-doc-header-inner">
+      <div class="tqh-doc-masthead">
+        <a class="tqh-doc-brand" href="#introduction"><span class="tqh-doc-brand-mark" aria-hidden="true"></span>TorqueHarbor</a>
+        <div class="tqh-doc-header-links">
+          <a class="tqh-doc-quick-link" href="#getting-started">Quick start</a>
+          <a href="#support">Get support</a>
+          <button class="tqh-doc-menu-toggle" id="tqh-guide-menu" type="button" aria-expanded="false" aria-controls="tqh-guide-sidebar">Chapters</button>
+        </div>
+      </div>
+      <div class="tqh-doc-hero">
+        <p class="tqh-doc-eyebrow">The user guide</p>
+        <h1>Your guide to TorqueHarbor</h1>
+        <p>Set up your workspace, follow everyday workflows, and find the right setting. Keep this guide nearby, even when you are offline.</p>
+        <form class="tqh-doc-search" id="tqh-guide-search" role="search" hidden>
+          <label class="tqh-doc-search-label" for="tqh-guide-query">Search the guide</label>
+          <div class="tqh-doc-search-row">
+            <input id="tqh-guide-query" type="search" name="q" maxlength="160" autocomplete="off" placeholder="Try rentals, Advanced, or notifications" aria-controls="tqh-guide-results" aria-describedby="tqh-guide-search-hint">
+            <button type="submit">Search</button>
+            <button class="tqh-doc-clear" id="tqh-guide-clear" type="button" hidden>Clear</button>
+          </div>
+          <p class="tqh-doc-search-hint" id="tqh-guide-search-hint">Search headings and chapter text. Press Ctrl+K or Command+K to search; Escape clears your search.</p>
+        </form>
+        <noscript><p class="tqh-doc-notice">Every chapter is available below. Enable JavaScript to search the guide; chapter links work without it.</p></noscript>
+      </div>
+    </div>
+  </header>
+  <div class="tqh-doc-layout">
+    <aside class="tqh-doc-sidebar" id="tqh-guide-sidebar" aria-label="Guide navigation">
+      <div class="tqh-doc-nav-scroll" id="tqh-guide-nav-scroll">
+        <nav class="tqh-doc-nav" id="tqh-guide-nav" aria-label="Chapters">
+            <p class="tqh-doc-nav-group">Start here</p>
+            <ul>
+              <li><a href="#introduction">Introduction</a></li>
+              <li><a href="#installation">Installation</a></li>
+              <li><a href="#getting-started">Getting started</a></li>
+            </ul>
+            <p class="tqh-doc-nav-group">Daily work</p>
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#appointments">Appointments</a></li>
+              <li><a href="#vehicles">Vehicles</a></li>
+              <li><a href="#work-orders">Work orders</a></li>
+              <li><a href="#rentals">Rentals</a></li>
+              <li><a href="#finance">Finance</a></li>
+            </ul>
+            <p class="tqh-doc-nav-group">Configure &amp; connect</p>
+            <ul>
+              <li><a href="#settings">Settings</a></li>
+              <li><a href="#notifications">Notifications</a></li>
+              <li><a href="#roles-privacy">Roles &amp; privacy</a></li>
+              <li><a href="#portability">Export &amp; import</a></li>
+              <li><a href="#integrations">Integrations</a></li>
+            </ul>
+            <p class="tqh-doc-nav-group">Help &amp; reference</p>
+            <ul>
+              <li><a href="#demos">Demos</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#support">Support</a></li>
+            </ul>
+        </nav>
+      </div>
+    </aside>
+    <main class="tqh-doc-main" id="tqh-guide-main" tabindex="-1">
+      <section class="tqh-doc-results" id="tqh-guide-results" aria-labelledby="tqh-guide-results-title" hidden>
+        <h2 id="tqh-guide-results-title" tabindex="-1">Search results</h2>
+        <p class="tqh-doc-search-status" id="tqh-guide-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <ol class="tqh-doc-result-list" id="tqh-guide-result-list"></ol>
+      </section>
+      <div id="tqh-guide-chapters">
+<section class="tqh-doc-chapter" id="introduction" aria-labelledby="introduction-title">
+  <h2 id="introduction-title">Introduction</h2>
+  <p>TorqueHarbor connects vehicle maintenance, service reservations, work orders and individual-vehicle rentals in WordPress. Keep customers and vehicles linked, offer services against real availability, record authorized work, and review the resulting financial account and history.</p>
+  <p>This guide covers TorqueHarbor 1.0.0 by Eduardo Silveira Rios. Start with <a href="#installation">installation</a>, follow <a href="#getting-started">first configuration</a>, or explore the <a href="#demos">functional demonstrations</a> before entering live business data.</p>
+  <h3 id="introduction-workflows">Choose the right workflow</h3>
+  <dl>
+    <dt>Appointments</dt><dd>Reserve a service interval against the required location and resources.</dd>
+    <dt>Sessions</dt><dd>Offer scheduled services with participant capacity.</dd>
+    <dt>Diagnostic requests</dt><dd>Collect an assessment request before promising an occupied repair appointment or approved repair scope.</dd>
+    <dt>Work orders</dt><dd>Track diagnosis, estimates, authorized work, checklists and recorded completion.</dd>
+    <dt>Individual-vehicle rentals</dt><dd>Reserve an eligible company vehicle and record approval, pickup, return and the applicable security and financial outcomes.</dd>
+  </dl>
+  <h3 id="introduction-statuses">Read each status in its own context</h3>
+  <p>A quote is a time-limited proposal. A reservation describes scheduling and occupancy. A work order describes work. A financial account describes charges, payments and balances. Approval, completion and payment are separate outcomes: completing work does not establish that money was received, and returning from a payment provider does not establish a verified payment.</p>
+  <h3 id="introduction-navigation">Find your workspace</h3>
+  <p>The TorqueHarbor administration menu and horizontal navigation provide Overview, Calendar, Work Orders, Vehicles, Customers, Rentals, Catalog, Reports, Settings, Advanced, Tools, Export/Import, Instructions and Support. Your account sees the destinations and actions it is authorized to use. Restricted menus are not a substitute for assigning the correct role and record ownership.</p>
+  <p>Detailed procedures are grouped under <a href="#services">services</a>, <a href="#appointments">appointments</a>, <a href="#vehicles">vehicles</a>, <a href="#work-orders">work orders</a>, <a href="#rentals">rentals</a> and <a href="#finance">finance</a>. See <a href="#roles-privacy">roles and privacy</a> before granting staff or customer access.</p>
+  <h3 id="introduction-service-boundaries">Local workflows and connected services</h3>
+  <p>Core record management and scheduling do not require enabling every integration. Choose only the connections your business needs. A saved key, an enabled switch or a successful local test does not establish live provider connectivity, delivered email or settled funds. External accounts, permissions, endpoints and credentials must be configured and verified for your installation. See <a href="#integrations">integrations</a> and <a href="#notifications">notifications</a> for those boundaries.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="installation" aria-labelledby="installation-title">
+  <h2 id="installation-title">Installation and updates</h2>
+  <h3 id="installation-requirements">Check the environment</h3>
+  <ul>
+    <li>Use standard single-site WordPress with a left-to-right interface. The plugin requires WordPress 7.1 or newer.</li>
+    <li>Use PHP 8.3. This release is supported and validated on that PHP branch; validation used PHP 8.3.35.</li>
+    <li>Use an administrator account authorized to install and activate plugins. The database account must be able to create the plugin tables during activation.</li>
+    <li>Keep the WordPress installation, protected file storage and backups available to the web server. Use HTTPS for a live customer site.</li>
+  </ul>
+  <p>Release checks used WordPress 7.1.4. Optional host checks used WooCommerce 11.2.1, Elementor 4.3.6 and WPBakery Page Builder 8.5. These are tested versions, not a promise that every later host release or every third-party extension has been validated. See <a href="#integrations">host-specific setup</a> before enabling a connection.</p>
+  <h3 id="installation-install">Install the plugin</h3>
+  <ol>
+    <li>Back up your WordPress database and files. Try the installation on a staging copy before using it for customer work.</li>
+    <li>Locate the installable TorqueHarbor plugin ZIP in your download. If your download also contains documentation or other files, select the plugin ZIP rather than uploading the complete download archive.</li>
+    <li>In WordPress, open <strong>Plugins → Add New Plugin → Upload Plugin</strong>. Choose the installable ZIP and select <strong>Install Now</strong>.</li>
+    <li>Select <strong>Activate Plugin</strong>. Activation creates the required plugin tables and assigns the plugin capabilities. It does not load training examples.</li>
+    <li>Open <strong>TorqueHarbor → Overview</strong>, then <strong>Instructions</strong> for the quick reference. Continue with <a href="#getting-started">first configuration</a>.</li>
+  </ol>
+  <p>For a manual transfer, place the <code>torqueharbor</code> folder directly in your WordPress <code>wp-content/plugins</code> directory, then activate TorqueHarbor from <strong>Plugins → Installed Plugins</strong>. Avoid a second enclosing plugin folder.</p>
+  <h3 id="installation-activation-check">Verify activation</h3>
+  <p>Confirm that TorqueHarbor appears as active and that its administration menu opens without an activation or schema error. If activation reports a problem, retain the displayed message, check the PHP version and database permissions with your host, and follow <a href="#troubleshooting-activation">activation troubleshooting</a>. Do not repeatedly activate a failing installation without addressing the reported cause.</p>
+  <h3 id="installation-update">Update an existing installation</h3>
+  <ol>
+    <li>Read the supplied changelog and confirm that your WordPress, PHP and optional integration versions are suitable.</li>
+    <li>Back up the complete database, WordPress files and protected uploaded files. Preserve the configuration and key material needed to read encrypted evidence. A settings export is not a complete business-data backup.</li>
+    <li>Apply the update on a staging copy first. Check a current customer, vehicle, reservation, work order and financial account, plus the integrations you use.</li>
+    <li>Schedule the live update outside active booking, payment or staff work. Use the normal WordPress plugin update or upload-and-replace flow; keep only one installed TorqueHarbor copy.</li>
+    <li>Reopen the plugin, review any notices and check the relevant workflows before returning the site to normal use. If rollback is needed, restore a matching code-and-database backup rather than mixing an old plugin with an unverified database state.</li>
+  </ol>
+  <h3 id="installation-deactivate">Deactivate or remove</h3>
+  <p>Deactivation preserves stored business records and stops the plugin's scheduled jobs. It does not cancel real reservations, refund money, release provider-held security or erase customer data. Resolve outstanding operations before taking the plugin out of service.</p>
+  <p>This release does not provide an automatic uninstall data-erasure routine. Use the authorized privacy and retention workflows described in <a href="#roles-privacy">roles and privacy</a>, keep records you must retain, and take a complete backup before removing plugin files.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="getting-started" aria-labelledby="getting-started-title">
+  <h2 id="getting-started-title">First configuration</h2>
+  <p>Configure one simple service from end to end before publishing a larger catalog. Use training data on staging when learning the workflow. Keep optional provider connections off until their accounts and settings are ready.</p>
+  <h3 id="getting-started-settings">1. Review the installation settings</h3>
+  <ol>
+    <li>Open WordPress <strong>Settings → General</strong> and verify the site time zone, date format and time format.</li>
+    <li>Open <strong>TorqueHarbor → Settings</strong>. Review the applicable categories and save each settings section separately. For financial documents, complete <strong>Billing and documents</strong>, including the seller name and billing address before issuing a document.</li>
+    <li>Open <strong>Advanced</strong> for the customer/staff portal, notification and other workflow controls. Switching a category tab preserves unsaved input; it does not save it.</li>
+    <li>In an integration's <strong>Connection settings</strong>, save the required connection values with <strong>Save Changes</strong>. Its On/Off switch saves immediately using the already saved values; it does not save other edits in the form.</li>
+  </ol>
+  <p>Do not place keys or passwords in page content. A blank saved password field keeps the existing secret; use the explicit clear control when you intend to remove it. Review <a href="#settings">settings</a> and <a href="#integrations">integration setup</a> for each option you enable.</p>
+  <h3 id="getting-started-catalog">2. Prepare one service and real capacity</h3>
+  <ol>
+    <li>Open <strong>Catalog</strong>. Create the needed service category and location. Check the location time zone and working hours.</li>
+    <li>Create the service with the correct appointment, session, request or rental mode, duration, price, visibility and eligible selections.</li>
+    <li>Create the required resources and their availability. Link the resources to the service and configure the service's resource requirements. A service without the required real capacity cannot offer an occupied slot.</li>
+    <li>Review <strong>Booking policy</strong> on <strong>Calendar</strong>. For rentals, review <strong>Rental policy and event checklists</strong> on <strong>Rentals</strong>. New records use the current policy; existing records retain their saved terms.</li>
+  </ol>
+  <p>See <a href="#services">service configuration</a> for schedules, exceptions, resource roles and visibility. A diagnostic request can collect an assessment without promising a timed repair slot.</p>
+  <h3 id="getting-started-people">3. Link the customer and vehicle</h3>
+  <p>Create or review the customer under <strong>Customers</strong>, then the vehicle under <strong>Vehicles</strong>. Choose the correct customer and ownership when saving the vehicle. Linking a WordPress account is an explicit authorized choice; a matching email address does not automatically establish ownership. Company rental vehicles have their own eligibility requirements. See <a href="#vehicles">vehicles</a> and <a href="#roles-privacy">customer access</a>.</p>
+  <h3 id="getting-started-public">4. Add the customer interface</h3>
+  <ol>
+    <li>Create or edit the WordPress page where customers will use the interface.</li>
+    <li>In the standard editor, insert a Shortcode block and use one of the examples below. You can instead use the plugin's native block or a supported builder element; all use the same booking choices.</li>
+    <li>Preview the page as the intended visitor or signed-in customer. Check visibility, location, eligible vehicle and real availability before publishing.</li>
+    <li>Publish the page and keep it linked from your site's normal navigation. Avoid public caching that reuses personalized or time-sensitive API responses between visitors.</li>
+  </ol>
+  <pre><code>[torqueharbor_booking]
+[torqueharbor_catalog]
+[torqueharbor_portal]</code></pre>
+  <p>Use the booking view for the service selection flow, the catalog view to browse services, and the portal view for authorized customer or staff access. To open a booking view from a button, use <code>[torqueharbor_booking popup="true" trigger_label="Book a service"]</code>. The button opens the actual dialog; its content is not meant to remain visible before opening.</p>
+  <p>A preselection can use an existing eligible record, such as <code>service_id</code> or <code>location_id</code>. Take the actual ID from your installation. Archived, private or incompatible selections can be refused. See <a href="#integrations">editor and builder options</a> for the supported controls.</p>
+  <h3 id="getting-started-check">5. Verify the first workflow</h3>
+  <p>Use <a href="#demos">the functional demonstrations</a> for zero-price training. For your configured service, check that the intended user can see it, obtain a current quote, choose an eligible slot and review the displayed terms and totals. Complete only the operation you intend to record. Reopen the resulting reservation and account to confirm their actual status. A quote or a booking with an amount due is not a paid transaction.</p>
+  <p>Before relying on reminders or provider messages, finish the provider setup and verify delivery separately. Before using a live payment account, verify its mode, callbacks and settlement behavior. Local workflow checks do not certify a live external account.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="services" aria-labelledby="services-title">
+  <h2 id="services-title">Services, pricing and availability</h2>
+  <p>Use <strong>TorqueHarbor → Catalog</strong> to define what customers can request, book or rent. The service controls eligibility, duration and price. Location, staff and resource schedules determine whether the selected time can actually be offered.</p>
+  <h3 id="services-create">Create a service</h3>
+  <ol>
+    <li>Set up active locations, service categories and any vehicle categories needed for the work. For each location, choose its time zone and regular hours. Create shared resources such as lifts or bays before adding them to a service.</li>
+    <li>Open <strong>Catalog → Services</strong>, select <strong>Add record</strong>, and enter a recognizable service name. Choose the <strong>Service mode</strong> from the table below.</li>
+    <li>Set <strong>Visibility</strong>, <strong>Eligible vehicle categories</strong> and <strong>Eligible locations</strong>. An empty eligibility list allows all active records of that kind. For a private service, use <strong>Customers allowed to book private services</strong> to choose its customers. Select shop or mobile fulfillment as appropriate and check which payment methods the service allows.</li>
+    <li>Set the duration, preparation and cleanup time, the interval between offered start times, minimum notice, and how far ahead customers may book. Add selectable durations only if you offer them. Use workload-based staff assignment when staff workload should guide selection, or price-based assignment when price should guide it.</li>
+    <li>Set price, currency, tax, extras and any customer agreement. Select <strong>Save changes</strong>. Before publishing a booking page, check one real service, vehicle and location combination from the intended customer view.</li>
+  </ol>
+  <table>
+    <caption>Service modes</caption>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Use it for</th><th scope="col">What it reserves</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Appointment</th><td>Scheduled work on a vehicle, such as a brake inspection.</td><td>The selected time and required staff or resources.</td></tr>
+      <tr><th scope="row">Session</th><td>A time shared by several participants.</td><td>The configured <strong>Capacity units per participant</strong> for each participant.</td></tr>
+      <tr><th scope="row">Request</th><td>An unscheduled diagnostic request that needs an estimate. Use the estimate pricing mode and, if applicable, a separate <strong>Diagnostic assessment fee</strong>.</td><td>No appointment capacity. Staff can schedule a separate appointment after reviewing the request.</td></tr>
+      <tr><th scope="row">Rental</th><td>Pickup and return of a company vehicle. Set <strong>Rental terms and rates</strong> and link actual fleet vehicles.</td><td>One specific eligible vehicle for the reviewed range.</td></tr>
+    </tbody>
+  </table>
+  <h3 id="services-prices">Set prices and extras</h3>
+  <p>Under <strong>Pricing mode</strong>, set a fixed price or configure the duration, calendar, staff, rental or estimate option that matches your business. Use <strong>Pricing rules</strong> for the applicable adjustments. Check the currency and <strong>Tax treatment</strong>. Inclusive prices already contain tax. Exclusive prices have tax added. Review a representative quote with an extra, and one without, before making the service public.</p>
+  <p>Use <strong>Extras</strong> for add-ons and <strong>Available and included extras</strong> on the service to set what is required, what is included and what quantities customers may select. Check stock for any managed extra. Use <strong>Coupons</strong> for discounts on eligible charges. Refundable security is excluded. Use <strong>Corporate and fleet terms</strong> for the intended customer scope and <strong>Loyalty</strong> for the configured rewards. <a href="#vehicles-packages">Packages and stored-value vouchers</a> serve different purposes.</p>
+  <h3 id="services-resources">Set hours and protect capacity</h3>
+  <ol>
+    <li>In <strong>Catalog</strong>, open <strong>Resources</strong>, create the actual resource and set its location and capacity. Edit the service to add its resource requirements. Set the resource role, eligible resources, required units, offset and duration. A zero resource duration uses the service duration.</li>
+    <li>Maintain <strong>Service schedules</strong> and <strong>Location schedules</strong> where additional limits are needed. Maintain staff availability for the people who perform the work. The <strong>New staff schedule default</strong> applies when a staff record is created. Edit existing staff schedules directly.</li>
+    <li>Use <strong>Resource downtime</strong> to block actual closures or maintenance. Enter the UTC interval shown by the form. For regular hours and date exceptions, use the location’s time zone. Closed hours, required resources, and preparation and cleanup can make an otherwise open time unavailable.</li>
+  </ol>
+  <p>If a service is missing or has no openings, check active status and visibility first, then the vehicle and location eligibility, hours, staff, downtime, capacity and booking notice. Try another eligible time after correcting the actual constraint. A previously displayed quote or time can expire or become unavailable.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="appointments" aria-labelledby="appointments-title">
+  <h2 id="appointments-title">Appointments, visits and waitlists</h2>
+  <h3 id="appointments-schedule">Book an appointment at the desk</h3>
+  <ol>
+    <li>In <strong>TorqueHarbor → Calendar</strong>, open <strong>Schedule a service</strong>. Choose the customer, vehicle and service. Select <strong>Load service details</strong> after changing the service. Choose the location and either eligible staff or automatic assignment.</li>
+    <li>Select <strong>Find available times</strong>. Read the time in the displayed time zone and use <strong>Check more times</strong> if necessary. Select a time and choose <strong>Review selected time</strong>.</li>
+    <li>Check the price, tax, agreement, approval requirement, payment method and required prepayment. Choose <strong>Confirm this quote</strong> while it is current. Calendar shows the outcome. Confirmation itself collects no payment.</li>
+  </ol>
+  <p>For a diagnostic service, enter the symptoms and any optional preferred contact time and select <strong>Review diagnostic request</strong>. Follow the review to submit it without choosing an appointment slot. In <strong>Unscheduled diagnostic requests</strong>, use <strong>Schedule this request</strong> when a time is agreed. The newly scheduled appointment is separate and the original assessment stays on its own financial account.</p>
+  <h3 id="appointments-customer">Book as a guest or through the portal</h3>
+  <ol>
+    <li>On the Booking page, choose the service and eligible vehicle and location under <strong>Service &amp; vehicle</strong>. The page can select a sole eligible option for you. Signed-in customers can use the vehicles available to their own account.</li>
+    <li>For a scheduled service, choose a time under <strong>Date &amp; time</strong>. Complete the prompted intake under <strong>Details</strong>. A guest enters the requested contact and vehicle information, including a plate or individual identifier when prompted. Complete any contact verification requested by the site.</li>
+    <li>Check <strong>Review &amp; payment</strong>, accept the displayed agreement if required, then submit. Read <strong>Result</strong> for the booking and payment outcome. If an online payment is offered, follow the payment instructions and check the resulting payment state in the portal.</li>
+  </ol>
+  <p>In the Customer Portal, open your booking to review its status and the actions available under its saved policy. When <strong>Choose a new appointment time</strong> is available, check the details in <strong>Review this exact replacement quote</strong> before accepting. If the replacement expires or can no longer be reserved, the original appointment is retained. Use Cancel only when you intend to release the booking. If an action is unavailable after its cutoff, contact the shop.</p>
+  <h3 id="appointments-operations">Handle approvals, changes and attendance</h3>
+  <p>In <strong>Calendar</strong>, filter to the correct booking and open it. Booking status, approval, reserved capacity and payment are shown separately. Use <strong>Approve</strong> or <strong>Reject</strong> for pending requests, then use the applicable actions as the appointment progresses. <strong>Start appointment</strong>, <strong>Complete appointment</strong> and <strong>Record no-show</strong> describe what actually happened. For a new time, use <strong>Choose a new time and quote</strong>. Open a fresh quote if the price changed or the hold expired.</p>
+  <p>When available, <strong>Email approval and rejection links to me</strong> sends the controls to your address. Opening a link displays the decision. An authorized user still has to confirm it. Cancellations and no-shows do not themselves refund money. Use the relevant account when a refund is due. To retain actual repair or maintenance history, use the <a href="#work-orders">Work Orders</a> workflow.</p>
+  <h3 id="appointments-multiple">Independent visits and compound services</h3>
+  <ul>
+    <li><strong>Independent service visits.</strong> Build each visit through the ordinary quote review, then select <strong>Add current reviewed visit</strong> on the public Booking page. Review the complete cart, including each visit’s vehicle, time, intake, tax, tip and prepayment. Edit or replace a visit from its fresh review. Staff can use <strong>Calendar → Packages, recurring visits, carts and waitlists</strong> to create, review and accept a complete cart. Capacity is checked for the visits together and reserved on acceptance. If anything has expired, conflicts, or has no compatible payment choice, review the affected visits before submitting again. A failed submission does not reserve the remaining subset.</li>
+    <li><strong>Compound service.</strong> Use <strong>Catalog → Packages and compound visits</strong> and <strong>Save a compound service visit</strong> for a defined sequence of work. Add the ordered service components and their timing. Specify any processing gaps and the resources that must stay occupied during each gap. Use <strong>Review a complete compound visit</strong> in Calendar or <strong>Review the complete combined visit</strong> on Booking. Confirm the entire sequence only after reviewing all component times and prices. A change calls for a fresh review of all affected components.</li>
+  </ul>
+  <h3 id="appointments-recurring">Plan a finite series</h3>
+  <ol>
+    <li>Start from a real quote and use <strong>Preview finite recurring visits</strong> in Calendar. Set a first local time, location time zone and daily, weekly or monthly interval. End by count or an inclusive local date. A series may contain up to 100 calendar positions, including skipped positions.</li>
+    <li>Review every occurrence. For repeated clock times, choose the first or second occurrence. Keep the default rejection of missing times or dates unless skipping those positions is intentional. For an unavailable visit, enter its exact alternative UTC time and run the review again. Check <strong>Collection scope</strong> so you know which payments the review calls for.</li>
+    <li>Use <strong>Accept every prepared recurring visit together</strong> after all desired occurrences are available. To change the future plan later, open <strong>Cancel recurring visits</strong> and choose the intended occurrence or the remainder of the series, subject to the saved policy. Completed history remains available.</li>
+  </ol>
+  <h3 id="appointments-waitlist">Offer an opening from the waitlist</h3>
+  <p>Enable the independent service waitlist only where staff can manage actual offers. A customer joins for a desired time window. In Calendar, review <strong>Waiting entries</strong>, then use <strong>Offer an actual available time</strong> and set an acceptance period. The customer reviews the offered time and price before accepting. Joining does not reserve capacity. An expired offer or time taken in the meantime requires another available offer and a fresh review.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="vehicles" aria-labelledby="vehicles-title">
+  <h2 id="vehicles-title">Vehicles, maintenance, packages and vouchers</h2>
+  <h3 id="vehicles-records">Create a vehicle and record readings</h3>
+  <ol>
+    <li>In <strong>TorqueHarbor → Customers</strong>, locate or create the intended customer. Set up any needed categories under <strong>Vehicles → Vehicle categories</strong>.</li>
+    <li>Under <strong>Vehicle records</strong>, create the vehicle or use <strong>View / edit</strong> on an existing record. Enter its registration and <strong>VIN / individual identifier</strong> where available. Set its vehicle category, ownership and odometer unit. Use the correct customer for a customer-owned vehicle. Create a company-owned vehicle for your rental fleet. The ownership choice is fixed after creation.</li>
+    <li>Use <strong>Add reading</strong> to record an actual odometer or engine-hours measurement. Use the vehicle’s saved unit and enter when it was measured in UTC. Leave unknown readings unrecorded. If a reading is refused, check its unit, measured time and consistency with the vehicle’s existing readings.</li>
+  </ol>
+  <p>Use the vehicle’s record to review the readings, maintenance schedules and retained service history. Archive records that should no longer be offered for new work. Use <strong>Restore record</strong> if the same vehicle returns to use.</p>
+  <h3 id="vehicles-maintenance">Set a maintenance schedule and review reminders</h3>
+  <ol>
+    <li>Open the vehicle’s <strong>Vehicle maintenance</strong> panel. Under <strong>Add a maintenance schedule</strong>, choose an active service that matches the maintenance work and select <strong>Configure selected service</strong>.</li>
+    <li>Set the calendar, elapsed-time, odometer or engine-hours thresholds that apply. For multiple thresholds, the earliest reached is due. Set the maintenance time zone and repeat intervals only for thresholds that should repeat.</li>
+    <li>For a rental safety requirement, enable <strong>Block rentals while this safety threshold is due or its required reading is unknown</strong>. For a reminder to the owner, enable <strong>Send configured maintenance reminders to the vehicle owner</strong> and set the required lead time. Select <strong>Save maintenance schedule</strong>.</li>
+    <li>Review due maintenance and reminder history. Use <strong>Mark handled</strong> or <strong>Dismiss reminder</strong> according to what happened. Record actual service completion through <a href="#work-orders-completion">Work Orders</a> to advance a matching recurring schedule. Review any remaining fleet safety or physical hold separately before promising the vehicle again.</li>
+  </ol>
+  <p>If a safety threshold is due because a required reading is unknown, record the genuine reading and recheck the vehicle. Marking a reminder handled is an acknowledgement and does not record maintenance or clear a physical hold. See <a href="#notifications">Notifications</a> for delivery settings.</p>
+  <h3 id="vehicles-packages">Sell packages and redeem included visits</h3>
+  <ol>
+    <li>In <strong>Catalog → Packages and compound visits</strong>, use <strong>Save a package</strong>. Set currency, price, tax, validity and eligible payment methods. Under <strong>Shared entitlement pools</strong>, specify <strong>Included visits</strong> and <strong>Eligible services</strong>. Narrow eligible staff only when necessary. Enable <strong>Available for purchase</strong> when the terms are ready.</li>
+    <li>In Calendar, use <strong>Purchase a package</strong> for the intended customer. Complete the applicable payment flow and use <strong>Refresh package payment and remaining visits</strong> to verify that the purchase can be used.</li>
+    <li>Use <strong>Redeem one purchased visit</strong> with the correct purchase, pool and reviewed visit. Check the remaining visits after confirmation. To cancel an eligible future use, choose <strong>Cancel future package use</strong> and verify the resulting entitlement. Handle any financial refund separately.</li>
+  </ol>
+  <p>A package grants eligible visits within its terms. A <strong>Stored-value voucher</strong> applies a balance in its own currency. In Catalog, use <strong>Issue new stored value</strong> only for authorized credit and share the code securely. Keep it private and review the remaining balance after application. Use a coupon when you intend a discount. If a refund includes value paid by voucher, review the restored voucher balance separately from money returned by another payment method.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="work-orders" aria-labelledby="work-orders-title">
+  <h2 id="work-orders-title">Work orders, estimates and repair history</h2>
+  <h3 id="work-orders-intake">Open a work order from actual work</h3>
+  <ol>
+    <li>In <strong>TorqueHarbor → Work Orders</strong>, select <strong>Create from an appointment</strong> or <strong>Create from an assessment request</strong>. Select the <strong>Actual source</strong> and choose <strong>Create work order</strong>. Check the customer and vehicle on the new record before entering job details.</li>
+    <li>Under <strong>Repair plan and technician assignments</strong>, enter the diagnosis, planned services and assigned technicians. Choose <strong>Save repair plan</strong>. Keep shop-only observations in the internal fields.</li>
+    <li>If the assessment has since been scheduled, select <strong>Link the actual scheduled assessment appointment</strong>, choose the matching appointment and select <strong>Link appointment</strong>. Keep the actual assessment and follow-up consistent with the work order.</li>
+  </ol>
+  <h3 id="work-orders-estimate">Issue and approve an estimate</h3>
+  <ol>
+    <li>In the estimate panel, choose <strong>Issue revised repair estimate</strong> to prepare the current scope. Enter itemized labor, parts and customer prices. Check the tax treatment and use the separate internal cost fields for your own records. Review the agreement revision and the customer repair agreement, then choose <strong>Issue exact current estimate</strong>.</li>
+    <li>Have the customer review the issued estimate, including its agreement, and record their decision through the available Customer Portal controls. Where your role and procedure permit you to record it in Work Orders, open <strong>Permitted staff decision</strong>, enter the exact decision and supporting note, and choose <strong>Record exact estimate decision</strong>.</li>
+    <li>Before starting approved work, check the current estimate decision and work-order status. If the scope or amount changes, issue a revised estimate and obtain a decision on that revision. Keep the earlier estimate and decision for reference.</li>
+  </ol>
+  <p>An estimate records the offered scope and price. Approval records the decision on that version. A proposal document, a payable charge and a payment are separate actions. Open the linked financial account when issuing a proposal or recording an explicitly approved additional charge. See <a href="#finance">Payments, refunds and documents</a>.</p>
+  <h3 id="work-orders-execute">Carry out the job and keep evidence</h3>
+  <p>Open the correct work order, select the offered next status and choose <strong>Apply status transition</strong>. For example, use <strong>In progress</strong> for work actually underway, <strong>Waiting for parts</strong> when parts are holding up work, and <strong>Quality check</strong> when the job is ready for review. Follow the available transitions until the work is ready. Use <strong>Canceled</strong> for work actually canceled.</p>
+  <p>In <strong>Actual labor, parts and inspection</strong>, record the work and results and choose <strong>Save actual work</strong>. Use <strong>Upload protected job evidence</strong> and <strong>Attach protected evidence</strong> to associate an allowed PDF or image with this specific work order. Check each attachment and whether it is labeled before or after. Protect customer and vehicle information when sharing evidence.</p>
+  <h3 id="work-orders-completion">Complete and retain service history</h3>
+  <ol>
+    <li>Under <strong>Complete actual performed services</strong>, select the services actually performed. Review the completion report, actual labor and parts, any applicable warranty information, and the recorded odometer or engine-hours measurement.</li>
+    <li>Confirm the work is ready and the selected services belong to its approved scope. Use <strong>Complete and retain service history</strong> to finalize the record. Review the resulting vehicle service history and maintenance schedule where relevant.</li>
+  </ol>
+  <p>If completion refuses a transition, check the current status and outstanding requirements on that work order. Confirm the estimate revision and decision, required inspection details and valid measurements. If approved scope changed, obtain the correct revision before completing. Finalize only the services genuinely performed.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="rentals" aria-labelledby="rentals-title">
+  <h2 id="rentals-title">Rentals, pickup and return</h2>
+  <h3 id="rentals-fleet">Set up individual fleet vehicles</h3>
+  <ol>
+    <li>Add the company-owned vehicles in <a href="#vehicles">Vehicles</a> and create the rental service and terms in <a href="#services">Catalog</a>. Establish the locations and individual rental resources you will use.</li>
+    <li>In <strong>TorqueHarbor → Rentals</strong>, use <strong>Create or edit a model group</strong> to organize similar vehicles. Under <strong>Create or edit an individual fleet link</strong>, select the company rental vehicle, model group, promised pickup location, individual rental resource and fleet status. Choose <strong>Save fleet definition</strong>.</li>
+    <li>Review <strong>Rental policy and event checklists</strong>. Set the actual requirements for pickup, return and evidence before taking reservations. Check one eligible range in <strong>Rental calendar</strong>. Use <strong>Show ranges</strong> to review the UTC interval, downtime and vehicle availability.</li>
+  </ol>
+  <p>A model group helps customers find a match. The reservation uses a specific vehicle. Review its active status, promised location, maintenance safety status and any physical hold before offering it.</p>
+  <h3 id="rentals-quote">Quote and confirm a rental</h3>
+  <ol>
+    <li>Under <strong>Create a manual rental</strong>, select the customer and service, choose the pickup and return range, and use <strong>Load service terms</strong>. Enter the UTC date and time in the form’s stated format. On the public form, use the displayed local times and resolve a repeated clock time if prompted.</li>
+    <li>Choose <strong>Review this rental quote</strong>. Check the exact vehicle, location, range, charges and refundable security. Select <strong>Confirm this rental</strong> while the quote is current. Check whether approval, payment or security still needs action.</li>
+    <li>Use <strong>Issue immutable rental contract</strong> when the exact terms are ready to issue. Use <strong>Download issued rental contract</strong> to obtain the retained version. To modify a reservation, select <strong>Change this rental range</strong> and review a new quote. Check for an actual overlap before accepting it.</li>
+  </ol>
+  <p>When appropriate, use the rental’s <strong>Approve rental</strong>, <strong>Reject rental</strong>, <strong>Cancel rental</strong> or <strong>Record missed pickup</strong> controls. Review payments and refundable security separately. Resolve any amount that needs to be collected, released or returned through the actual financial account.</p>
+  <h3 id="rentals-custody">Record pickup, custody and physical return</h3>
+  <ol>
+    <li>At handover, open <strong>Record actual pickup</strong>. Enter the actual time, odometer in the saved unit, fuel level and required checklist answers. Add condition marks and permitted images. Choose <strong>Record pickup and begin custody</strong> only once the vehicle has been handed over.</li>
+    <li>When the vehicle comes back, use <strong>Record physical return</strong>. Record the actual return time even if it is late, together with the measurements, condition and required evidence. If the vehicle is unsafe or must stay out of service, add a physical hold and record why.</li>
+    <li>Review any return charges before using <strong>Apply reviewed return charges</strong>. This records the approved charges and does not collect funds. If the late return affects another promise, review the conflict and arrange a new eligible vehicle or time with the affected customer.</li>
+    <li>Use <strong>Clear this physical hold</strong> only once you have the required maintenance evidence and reason. Use <strong>Reconcile actual fleet location</strong> when the selected location reflects where the vehicle actually is and moving its availability will not conflict with existing promises.</li>
+  </ol>
+  <p>Open <strong>Review payments and refundable security</strong> for this rental. A security authorization, received refundable security, and a rental charge have different effects. Follow the applicable <a href="#finance-security">security workflow</a> before closing out the account.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="finance" aria-labelledby="finance-title">
+  <h2 id="finance-title">Payments, refunds and documents</h2>
+  <h3 id="finance-account">Review the correct account</h3>
+  <p>Open <strong>Payments and documents</strong> from <strong>Work Orders</strong> or <strong>Rentals</strong>. Follow the booking, assessment, repair or rental link to the actual financial account when available. Check the customer, linked work, currency and payment history before making changes.</p>
+  <ul>
+    <li><strong>Charges including taxes</strong> and <strong>Separate tip</strong> explain the charges and any optional tip.</li>
+    <li><strong>Paid after refunds</strong>, <strong>Amount due</strong>, <strong>Customer credit</strong> and <strong>Prepayment still due</strong> show different parts of the payment position. Read the account’s payment and adjustment history if the totals are unexpected.</li>
+    <li><strong>Refundable security held</strong> is money received as security. <strong>Security authorized, not cash</strong> shows a provider authorization for which funds have not been received.</li>
+  </ul>
+  <h3 id="finance-payments">Record payments, adjustments and refunds</h3>
+  <ol>
+    <li>For money actually received outside a hosted payment flow, choose <strong>Record payment received</strong>. Enter the amount in the account currency and the actual receipt or bank reference. Check the history and balance after recording it.</li>
+    <li>For an authorized change to what the customer owes, use <strong>Adjust authorized charges</strong>. Choose <strong>Increase charges</strong> or <strong>Decrease charges</strong> and select the appropriate source under <strong>Use tax treatment from</strong>. Enter an inclusive amount with tax included and an exclusive amount before tax. Preserve the applicable treatment from the agreed charges.</li>
+    <li>For money already returned outside the hosted payment flow, choose <strong>Record an outside refund</strong>, select the <strong>Original payment</strong>, enter the refunded amount and provide the required reason. If the original funds were collected online, manage the corresponding online payment for a provider refund. Check the current state before recording another action.</li>
+  </ol>
+  <p>For repairs, use <strong>Record approved additional repairs as charges</strong> once the exact additional repairs are approved. If the booking or work order is canceled or an invoice is corrected, review any refund owed separately. Do not enter money received or returned until it actually occurred.</p>
+  <h3 id="finance-online">Manage a hosted payment</h3>
+  <p>Where a supported payment service is configured, select <strong>Start hosted payment</strong>. Check the account, currency and <strong>Collect for</strong> selection. Use <strong>Charges and optional tip</strong> for the amounts payable or <strong>Refundable security</strong> for the separate security amount. Use <strong>Authorize security only</strong> when the service and rental support it and you intend to place a hold.</p>
+  <p>If a customer returns from payment without a clear result, open <strong>Manage existing online payment</strong> and use <strong>Reconcile current status</strong>. Check the provider-confirmed outcome and the account before trying again. Available actions may include <strong>Capture existing authorization</strong>, <strong>Cancel authorization</strong> and <strong>Refund captured funds</strong>. A return page alone does not confirm that funds were collected. See <a href="#integrations">Integrations</a> for setup and available providers.</p>
+  <h3 id="finance-security">Return or apply refundable security</h3>
+  <p>Use <strong>Record refundable security received</strong> for actual outside receipts, <strong>Record security returned</strong> for actual outside returns, and <strong>Apply held security to charges</strong> only when you have authority to use held funds for the selected charges. For an online authorization that was never captured, use the corresponding authorization action instead of recording a cash return. Verify held and authorized totals afterward.</p>
+  <h3 id="finance-documents">Issue, correct and download documents</h3>
+  <ol>
+    <li>Open the actual account. Use <strong>Issue a financial document</strong> and select the appropriate invoice or contract. For a repair estimate, use <strong>Issue a repair proposal document</strong> on the applicable work order. Check the exact details before issuing. Document issuance does not itself collect money.</li>
+    <li>If an issued document needs correction, use <strong>Correct an issued document</strong>, choose the <strong>Original document</strong> and provide the required reason. Keep the original for reference. Download the new issued document after verifying it refers to the correct original.</li>
+    <li>Under <strong>Issued documents</strong>, use the PDF or XML link on the document. To download several items, select them, choose <strong>Selected download format</strong> and select <strong>Download selected documents</strong>.</li>
+  </ol>
+  <p>If the intended action is unavailable, check the selected account, permissions, current payment or document state, and the configured service if it is an online operation. Where a payment is marked <strong>Needs review</strong>, resolve the existing entry before starting a duplicate payment or refund.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <p>Open <strong>TorqueHarbor → Settings</strong> to configure the public catalog, payments, notifications, locations, marketing, and access. The blue header includes <strong>Docs</strong> and <strong>Support</strong>. Use the links beneath it or the TorqueHarbor menu in the WordPress sidebar to reach the same pages.</p>
+  <h3 id="settings-main">Find and save a setting</h3>
+  <dl>
+    <dt>General</dt><dd>Review connection statuses and open <strong>Public presentation</strong>. Enter a <strong>Catalog heading</strong>, <strong>Portal heading</strong>, and six-digit <strong>Accent color</strong> such as <code>#1047DC</code>. These values style the public catalog and portal. The WordPress administration header stays blue.</dd>
+    <dt>Payments</dt><dd>Review payment integrations, <strong>Billing and documents</strong>, and pricing options. See <a href="#finance">Finance</a> before changing how customers pay.</dd>
+    <dt>Notifications</dt><dd>Set the delivery rules for individual services and configure optional providers. See <a href="#notifications">Notifications</a> for sender settings and delivery history.</dd>
+    <dt>Locations</dt><dd>Review location behavior and the optional Google Maps connection.</dd>
+    <dt>Marketing</dt><dd>Review optional marketing and measurement connections and their consent requirements.</dd>
+    <dt>Access and protection</dt><dd>Review optional sign-in and public form protection. Follow the <a href="#integrations">integration setup instructions</a> for a provider before switching it on.</dd>
+  </dl>
+  <p>Edit one section and choose <strong>Save Changes</strong> for that section. Read the result before moving to another form. Leave a saved secret field blank to keep its value. Use <strong>Clear the stored value</strong> only to remove that secret. Keep the displayed value in ordinary fields, such as a CAPTCHA site key, unless you intend to replace it. Saved connection details and live connection results are separate. Leave unused integrations off. Switching a payment provider off prevents new checkout with that provider. Existing payments can still receive authenticated reconciliation, cancellation, refunds, and signed receipts.</p>
+  <h3 id="settings-advanced">Advanced tabs</h3>
+  <p>Open <strong>TorqueHarbor → Advanced</strong>. You can switch tabs without reloading the page. Choose <strong>Save Changes</strong> in the affected section to save its edits.</p>
+  <dl>
+    <dt>Notifications</dt><dd>Set <strong>Notification email</strong> sender, transport and retention. Use <strong>Delivery history and selected retry</strong> to review current attempts.</dd>
+    <dt>Customer access</dt><dd>In <strong>Customer and staff portal</strong>, choose which account sections appear: <strong>My vehicles</strong>, <strong>Appointments</strong>, <strong>Work orders</strong>, <strong>Maintenance</strong>, <strong>Rentals</strong>, <strong>Packages and memberships</strong>, <strong>Invoices and documents</strong>, <strong>Balances</strong>, and <strong>My staff workspace</strong>. These sections start on. Turning one off hides that area and keeps its records. Sign-in and profile controls remain available. Ownership and staff permissions still govern access.</dd>
+    <dt>Integrations</dt><dd>In <strong>Calendars and local automation</strong>, review individual ICS downloads and subscriptions, notification attachments, appointment QR downloads, scoped local REST API credentials, and Claude Desktop / MCP tools. These switches start off. For private subscriptions, scoped credentials, and local calendar import, continue to <strong>Tools → Calendars and local automation</strong>.</dd>
+  </dl>
+  <h3 id="settings-custom-fields">Custom fields for customers, bookings, and drivers</h3>
+  <ol>
+    <li>Open <strong>TorqueHarbor → Customers → Custom fields</strong>. Choose <strong>Customer profile</strong> for details you keep on file, <strong>Booking answers</strong> for a particular booking, or <strong>Driver intake</strong> for rental drivers.</li>
+    <li>Choose <strong>Add field</strong>. Enter a <strong>Field label</strong> and choose a <strong>Field type</strong>, such as <strong>Short text</strong>, <strong>Dropdown</strong>, <strong>Instructions / notice</strong>, or <strong>Private attachment</strong>. You can relabel an existing field. Its original answer type is fixed after its first save.</li>
+    <li>Set <strong>Help or notice text</strong> and <strong>Display order</strong> as needed. Use <strong>Require an answer when visible</strong> for information essential to the workflow. Use <strong>Managers only</strong> for internal fields. <strong>Ask once during booking (profile fields)</strong> applies to profile fields.</li>
+    <li>For choice fields, use <strong>Add choice</strong>. To make a field conditional, use <strong>Show only when all conditions match</strong> and choose another visible choice field. A hidden required field allows the form to submit. For a service-specific field, add <strong>Selected services</strong>. Leaving the selection empty applies it to every service.</li>
+    <li>Choose <strong>Save field</strong>. Check the resulting form as the intended user. To retire a field, remove any conditions that depend on it, then choose <strong>Archive field</strong>. Previously saved answers stay available.</li>
+  </ol>
+  <h3 id="settings-tools">Tools, Instructions, and Support</h3>
+  <ul>
+    <li>In <strong>Tools</strong>, read <strong>Temporary reservation hold preview</strong> before using <strong>Reconcile expired temporary holds</strong>. The action rechecks up to 500 due allocations and can expire linked booking or rental holds. It preserves confirmed bookings, active rentals, future holds, and financial history. Review any unresolved reservations before running it again.</li>
+    <li>Use <strong>Test Mailgun connection</strong>, <strong>Test SendGrid SMTP connection</strong>, or <strong>Test Amazon SES SMTP connection</strong> after saving that provider. Mailgun submits one test-mode request. The SMTP checks authenticate over TLS and disconnect. Recipient delivery requires a separate check.</li>
+    <li>Use <strong>Retry eligible failed notifications</strong> for a limited group of known failures, or review individual attempts in <strong>Advanced</strong>. See <a href="#notifications-history">Delivery history and retries</a>.</li>
+    <li><strong>Calendars and local automation</strong> includes <strong>Local API credentials</strong>, <strong>Private calendar subscriptions</strong>, and <strong>Import calendar availability</strong>. Scope private URLs and credentials to the intended access. If a credential creation response is lost, check the list and revoke an uncertain entry before issuing another. See <a href="#integrations">Integrations</a> for setup and <a href="#demos">Demos</a> for the separate demo tools.</li>
+    <li>Open <strong>Export/Import</strong> to preview or move selected business data. Open <strong>Instructions</strong> for the <strong>Quick reference</strong> and the full documentation link. Open <strong>Support</strong> and choose <strong>Open Support (opens in a new tab)</strong> for <a href="#support">help</a>.</li>
+  </ul>
+</section>
+
+<section class="tqh-doc-chapter" id="notifications" aria-labelledby="notifications-title">
+  <h2 id="notifications-title">Notifications</h2>
+  <p>Choose which operational notices each service sends, then set a site-wide email transport. Confirm the recipient and current reservation or maintenance status when reviewing a missed notice.</p>
+  <h3 id="notifications-service">Configure service notices</h3>
+  <ol>
+    <li>Open <strong>TorqueHarbor → Settings → Notifications → Service notifications</strong>. Select an active service.</li>
+    <li>Set <strong>Immediate customer email</strong>, <strong>Timed appointment, pickup and return email</strong>, and <strong>Maintenance owner email</strong> as needed. These start on. Maintenance notices follow the vehicle's date, odometer, or engine-hour schedule.</li>
+    <li>Set <strong>Send timed reminders for</strong> to <strong>Approved live reservations</strong> to keep the default. <strong>Any live reservation, showing its actual approval status</strong> includes other live reservations. Set <strong>Reminder lead time (minutes)</strong> from 5 to 10,080. The default is 1,440 minutes, or one day.</li>
+    <li>Enable <strong>Customer SMS provider</strong>, <strong>Customer WhatsApp templates</strong>, or <strong>Administrator-authorized Telegram staff alerts</strong> only after the relevant provider is ready. These start off. SMS supports Twilio or Vonage. Customer SMS and WhatsApp also require current transactional consent. Telegram uses the administrator-authorized staff destination.</li>
+    <li><strong>Attach calendar event when Calendar attachments are enabled</strong> starts on for the service. Turn on <strong>Attach authorized appointment ICS to supported notifications</strong> in <strong>Advanced → Integrations → Calendars and local automation</strong> as well. Choose <strong>Save Changes</strong>. Saving the policy sends no message.</li>
+  </ol>
+  <h3 id="notifications-sender">Configure the sender and email transport</h3>
+  <p>In <strong>TorqueHarbor → Advanced → Notifications → Notification email</strong>, set <strong>Authorized From address</strong> and <strong>Sender name</strong>. Use an address your mail service authorizes. Use a customer address only as the Reply-To where applicable. Under <strong>Email transport</strong>, choose <strong>WordPress email</strong> (the default), <strong>Mailgun API</strong>, <strong>SendGrid SMTP</strong>, or <strong>Amazon SES SMTP</strong>. A provider transport requires the corresponding enabled account settings. Save, then use the provider's check under <strong>Tools</strong>. Review the <a href="#integrations">provider setup</a> when connection details are missing or a test fails.</p>
+  <p>Service email uses built-in wording and current details such as service, vehicle, time, location, total, and status. Configure the sender, channels, and timing through the controls above. WhatsApp uses a provider-approved template with four parameter groups in order: service and vehicle, customer and time, location and total, and current status.</p>
+  <h3 id="notifications-history">Delivery history and retries</h3>
+  <ol>
+    <li>Open <strong>Advanced → Notifications → Delivery history and selected retry</strong>. Review <strong>Event</strong>, <strong>State</strong>, <strong>Attempts</strong>, and <strong>Updated (UTC)</strong>. <strong>Queued</strong> is pending processing. <strong>Transport accepted</strong> records the provider or mail system's acceptance. Confirm mailbox delivery separately.</li>
+    <li>For a failed attempt, correct the underlying setup or contact problem first. Select eligible rows under <strong>Retry</strong> and choose <strong>Save Changes</strong>. Retries are limited to five attempts within one day of the first attempt. Records that no longer qualify for the event can be suppressed under the current policy.</li>
+    <li>For <strong>Acceptance uncertain</strong>, first check whether the original message reached its destination. If retry is still appropriate, check <strong>I reviewed uncertain acceptance and accept that retry may send a duplicate.</strong> and save the selection.</li>
+    <li><strong>Tools → Retry eligible failed notifications</strong> queues up to 20 eligible known failures from the first 100 failed entries. Uncertain attempts require individual review. Check the new history after processing.</li>
+  </ol>
+  <p><strong>Terminal history retention (days)</strong> defaults to 30 and accepts 1 through 90. It removes sensitive details from old accepted or failed attempts while retaining duplicate prevention. Pending, processing, and uncertain attempts remain available for review.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="roles-privacy" aria-labelledby="roles-privacy-title">
+  <h2 id="roles-privacy-title">Roles and privacy</h2>
+  <h3 id="roles-privacy-access">Choose account access</h3>
+  <dl>
+    <dt>Administrator</dt><dd>Can configure TorqueHarbor and its connections, manage the catalog and staff, run imports, and use the operational screens.</dd>
+    <dt>Vehicle supervisor</dt><dd>Can manage appointments, customers, vehicles, work orders, rentals, and payments, and view reports. Settings, catalog management, imports, and staff permission management require separate access.</dd>
+    <dt>Vehicle technician</dt><dd>Starts with own-record access. Link the WordPress account to its staff resource, then grant the required staff workspace actions. Current assignment matters when opening appointments and customer contact details.</dd>
+    <dt>Vehicle customer</dt><dd>Starts with own-record access. Link the correct identity to the customer record so its vehicles, appointments, documents, and balances are available in enabled portal sections. Check access using the customer's own account.</dd>
+  </dl>
+  <p>WordPress <strong>Users</strong> manages account roles. A TorqueHarbor customer or staff assignment links the signed-in account to its work. Verify the actual identity before linking a customer. A profile email alone does not verify account ownership.</p>
+  <h3 id="roles-privacy-staff">Change an existing staff account's grants</h3>
+  <ol>
+    <li>Open <strong>TorqueHarbor → Catalog → Staff account permissions</strong>. Use <strong>Search staff accounts</strong>, select the correct account, and choose <strong>Review permissions</strong>.</li>
+    <li>Grant only the tasks the account needs: <strong>Edit own portal profile</strong>, <strong>Edit own weekly hours and breaks</strong>, <strong>Edit own special dates and breaks</strong>, <strong>Edit own days off and annual closures</strong>, <strong>Manage currently assigned appointments</strong>, or <strong>View currently assigned customer contact details</strong>.</li>
+    <li>Choose <strong>Prepare permission change</strong>, review the account and intended grants, then choose <strong>Apply prepared grants</strong>. This changes individual workspace grants. WordPress roles and global manager access are managed separately.</li>
+    <li>If application is unconfirmed, choose <strong>Read current account grants</strong>. Review the result before doing anything else. If abandoning the prepared change, use <strong>Close attempt without changing grants</strong> and enter the reason.</li>
+  </ol>
+  <h3 id="roles-privacy-requests">Handle a personal data request</h3>
+  <ol>
+    <li>In <strong>TorqueHarbor → Customers → Customer privacy</strong>, choose <strong>Open personal data exports</strong> or <strong>Open confirmed erasure requests</strong> to use WordPress's confirmation flow. Confirm the request and use the correct account identity. Share requested exports through an authorized channel.</li>
+    <li>For a deliberate customer erasure in TorqueHarbor, open the specific customer in <strong>Customers</strong>. Verify the identity and scope, acknowledge the irreversible anonymization, then choose <strong>Start personal data erasure</strong>.</li>
+    <li>Use <strong>Continue privacy request</strong> to process further batches. The customer identity stays locked during processing. Open <strong>Review retained records</strong> for items still needed for financial, agreement, operational or cleanup reasons. Preserve the original action if the result is unresolved and use its available retry control.</li>
+    <li>If protected file removal is unconfirmed, restore access to the private storage and choose <strong>Retry private file cleanup</strong>. An anonymized record and a physically removed file are separate outcomes. For a provider-side consent removal, confirm the provider's outcome before reconciling the retained record.</li>
+  </ol>
+  <p>Eligible personal details are removed in batches. Financial facts, issued documents, agreements, unresolved work, and staff-permission evidence may be retained. Confirmed WordPress account requests can include TorqueHarbor profiles and explicit external sign-in links. WordPress accounts, backups, and server logs require their own handling.</p>
+  <h3 id="roles-privacy-retention">Retention, deactivation, and removal</h3>
+  <p>Unconverted leads expire after 30 days. Lead intake does not store raw visitor IP addresses. Older non-financial response copies expire in batches. Notification history has a separate <a href="#notifications-history">retention setting</a>. Pending delivery and uncertain provider actions remain visible for review.</p>
+  <p>Deactivate through <strong>Plugins</strong> when taking TorqueHarbor offline. Deactivation stops its scheduled jobs and keeps business records. Reactivate the plugin to resume using those records. Back up the WordPress database and protected files before permanently removing the plugin. TorqueHarbor provides no automatic data purge on removal. Complete personal data requests and review retained records while the plugin is available. Handle backups, provider copies, and any required permanent data removal through your site's own retention process.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="portability" aria-labelledby="portability-title">
+  <h2 id="portability-title">Export/Import and portability</h2>
+  <p>Open <strong>TorqueHarbor → Export/Import</strong> to move selected contact and appointment data as CSV or business settings as JSON. Use the preview to see the expected changes before applying an import. Keep a separate WordPress backup for full-site recovery.</p>
+  <h3 id="portability-export">Download contacts or appointments as CSV</h3>
+  <ol>
+    <li>Open <strong>Export contacts</strong> or <strong>Export appointments</strong> and choose the <strong>Columns</strong> you need. Exported contact data can contain personal information. Keep the download private.</li>
+    <li>Set <strong>Maximum rows (1–5000)</strong> and <strong>Skip rows</strong>. The starting values are 500 and 0. For appointments, use <strong>Start from UTC (inclusive)</strong> and <strong>Start before UTC (exclusive)</strong> to define the window.</li>
+    <li>Choose <strong>Download selected CSV columns</strong>. If downloading multiple batches, keep the selected columns and filters consistent and advance <strong>Skip rows</strong> between batches.</li>
+  </ol>
+  <h3 id="portability-import">Preview and apply a CSV import</h3>
+  <ol>
+    <li>Prepare a UTF-8 file with a header row, up to 1 MiB, 200 data rows, and 64 columns. Under <strong>Import contacts or appointments</strong>, choose <strong>Contacts</strong> or <strong>Appointments and sessions</strong>. Set <strong>CSV delimiter</strong> to <strong>Comma</strong>, <strong>Semicolon</strong>, or <strong>Tab</strong>. Select the <strong>CSV file</strong> and choose <strong>Upload and map columns</strong>.</li>
+    <li>Under <strong>Map CSV columns</strong>, map each <strong>Destination field</strong> to the correct <strong>CSV column</strong>. Choose <strong>Do not import</strong> for optional data you want to leave out.</li>
+    <li>For contacts, <strong>Existing matching contact</strong> defaults to <strong>Skip</strong>. Select <strong>Overwrite mapped fields after review</strong> only when you intend to update the matching record. Matching uses the explicitly mapped email. A match neither links nor verifies a WordPress account. The first valid occurrence wins for duplicates within the file.</li>
+    <li>For appointments, use current local IDs for the service, customer, vehicle, location, and staff resource as applicable. Use <strong>Start in UTC: YYYY-MM-DD HH:MM:SS</strong>. Duration and pricing come from the current service. When an agreement or required custom field applies, use the ordinary <a href="#appointments">booking workflow</a>. Map <strong>Actually collected offline amount</strong> only for money already collected. Payment permission is required. Supply the appointment currency and the method <code>cash</code>, <code>bank</code>, or <code>outside</code>. The imported amount must be positive and within the current total. The import itself cannot collect funds.</li>
+    <li>Leave <strong>Reminders for imported appointments</strong> <strong>Off</strong> unless you intend to use <strong>Future reminders only, using current notification policy</strong>. Creation messages are off for imported records.</li>
+    <li>Choose <strong>Preview mapped rows</strong>. Check each preview result, then choose <strong>Apply valid rows / resume</strong>. Each row is handled individually. A partial result can include both committed and failed rows.</li>
+  </ol>
+  <p>Use <strong>Recent previews and results</strong> and <strong>Open current preview or results</strong> before retrying. Review <strong>Actual result</strong> and use <strong>Download failure rows</strong> to investigate failures. If you need to undo newly imported rows, <strong>Cancel and archive unchanged new rows</strong> applies only to eligible untouched records created by that batch. Changed, paid, progressed, document-linked, or job-linked rows are refused. Overwritten contact fields, existing links, ledger entries, and previously collected funds remain outside rollback.</p>
+  <h3 id="portability-json">Move business settings as JSON</h3>
+  <ol>
+    <li>Under <strong>Business settings JSON</strong>, choose <strong>Export settings JSON</strong>. Version 1 covers booking policy, rental policy, billing identity, and portal sections.</li>
+    <li>On the destination, select the <strong>Settings JSON file</strong> and choose <strong>Preview settings</strong>. The upload limit is 1 MiB. Check the destination site's current values and the posted sections. Each included section replaces its full saved values after validation. Omitted sections stay as they are.</li>
+    <li>Choose <strong>Apply these reviewed sections</strong>. Review the reported result and confirm the current values in the original settings screens. If another administrator changes those settings after preview, review a fresh preview before applying.</li>
+  </ol>
+  <p>Connection credentials, user accounts, sessions, database dumps, and financial migrations are outside the settings format. Configure each destination's connections through its own settings.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="integrations" aria-labelledby="integrations-title">
+  <h2 id="integrations-title">Integrations</h2>
+  <p>Connect the services you use for payments, messages, maps, sign-in or booking analytics. Calendar feeds and local automation run on your WordPress installation. Page builders and WooCommerce are optional WordPress plugins you install separately.</p>
+
+  <h3 id="integrations-connection-settings">Set up a connection</h3>
+  <ol>
+    <li>In WordPress, open <strong>TorqueHarbor → Settings</strong> and select the category named below. Open the service’s <strong>Connection settings</strong>.</li>
+    <li>Enter details from the account that belongs to your business, then select <strong>Save Changes</strong>. A stored secret can be left blank to retain it. Use <strong>Clear the stored value</strong> only when you intend to remove it.</li>
+    <li>Set the service to <strong>On</strong> when you are ready to use it. The <strong>On/Off</strong> switch makes an immediate change using the saved settings. Use <strong>Save Changes</strong> for edits inside the form.</li>
+    <li>Review <strong>Connection status</strong> and the TorqueHarbor notice on the WordPress Dashboard. <strong>Setup required</strong> identifies missing setup. <strong>Configured — not verified</strong> means the details are saved and the live check is still pending. When a connection is marked <strong>Needs attention</strong>, follow the guidance on its settings card before retrying.</li>
+  </ol>
+  <p>Local tests cover the installed workflows and how TorqueHarbor handles provider requests and responses. Live connectivity for external services still needs manual verification with your credentials, service permissions and public endpoints. Keep provider secrets and private links out of screenshots, shared exports and support messages.</p>
+
+  <h3 id="integrations-payment-providers">Online payment providers</h3>
+  <p>Open <strong>TorqueHarbor → Settings → Payments</strong>. Stripe, PayPal, Authorize.net and Square each have their own switch and <strong>Environment</strong>. Start in <strong>Sandbox</strong> with matching test details. Finish or reconcile outstanding Sandbox transactions before switching that provider to <strong>Live</strong> and saving the matching live credentials and webhook settings. Each provider stores one environment and credential set at a time.</p>
+  <dl>
+    <dt><strong>Stripe</strong></dt>
+    <dd>Enter <strong>Stripe account ID</strong>, <strong>Secret API key</strong> and <strong>Webhook signing secret</strong>. Configure a webhook for PaymentIntent, Checkout Session and refund events using Stripe API version <code>2026-09-30.endive</code>. Payment presentation is managed by Stripe. Wallet availability depends on its setup and the customer’s device and browser.</dd>
+    <dt><strong>PayPal</strong></dt>
+    <dd>Enter <strong>Client ID</strong>, <strong>Client secret</strong>, <strong>App webhook ID</strong> and <strong>Receiving merchant ID</strong> from the same PayPal app and receiving account. Subscribe to the applicable order, authorization, capture and refund events.</dd>
+    <dt><strong>Authorize.net</strong></dt>
+    <dd>Enter <strong>API Login ID</strong>, <strong>Transaction Key</strong>, <strong>Signature Key</strong>, <strong>Webhook ID</strong> and <strong>Merchant currency</strong>. Use the transaction webhook for the same merchant and environment.</dd>
+    <dt><strong>Square</strong></dt>
+    <dd>Enter <strong>Access token</strong>, <strong>Application ID</strong>, <strong>Location ID</strong>, <strong>Merchant ID</strong>, <strong>Location currency</strong> and <strong>Webhook signature key</strong>. Use the matching location and register payment and refund notifications. Use the exact callback URL in Square’s configuration because that URL is part of its signature check.</dd>
+  </dl>
+  <p>Register the provider’s POST callback under your site’s WordPress REST base URL. For standard REST URLs, append <code>/wp-json/torqueharbor/v1/payments/{provider}/webhook</code> to your WordPress site URL. Replace <code>{provider}</code> with <code>stripe</code>, <code>paypal</code>, <code>authorize_net</code> or <code>square</code>. Use the public HTTPS address for the exact installation and preserve the URL used by WordPress if your site has a different REST base.</p>
+  <ol>
+    <li>Use a controlled appointment or rental and a saved payment policy that allows online collection. Review the booking, account, amount and currency before continuing to payment.</li>
+    <li>Complete the provider’s sandbox payment. Check the provider’s event delivery and the corresponding record in TorqueHarbor. A return to your website alone leaves the payment unconfirmed. Authorization, capture, cancellation and refunds depend on the provider and current transaction status.</li>
+    <li>If the result is uncertain, inspect the original transaction and authenticated event before attempting another collection. If a payment arrives after a hold expires, check the booking separately because the released time may already belong to another customer.</li>
+  </ol>
+  <p>Switching a provider <strong>Off</strong> stops new checkout through that connection. Existing transactions can still need authenticated reconciliation, cancellation or refunds. Keep the original account and callback configuration available while you settle outstanding transactions. See <a href="#finance">Payments and financial records</a> for the business workflow.</p>
+
+  <h3 id="integrations-woocommerce">WooCommerce checkout</h3>
+  <p>Activate WooCommerce and configure an eligible WooCommerce gateway for the account currency. TorqueHarbor’s local bridge was tested with <strong>WooCommerce 11.2.1</strong> using the WordPress posts-based order store. Verify your own WooCommerce gateway in its test environment before taking payments.</p>
+  <ol>
+    <li>In <strong>TorqueHarbor → Settings → Payments → WooCommerce checkout</strong>, open <strong>Connection settings</strong>.</li>
+    <li>In <strong>Tax code mapping (JSON: source tax code to existing WooCommerce rate ID)</strong>, map each used TorqueHarbor tax code to a different existing WooCommerce rate. Each WooCommerce rate must be noncompound and match the percentage of the corresponding TorqueHarbor tax code. For example, <code>{"SERVICE_TAX":12,"EXTRA_TAX":13}</code> uses example codes and integer rate IDs. Substitute the codes and IDs actually configured on your site. A checkout with no assessed tax can use <code>{}</code>. WooCommerce’s price decimal setting must match the collection currency.</li>
+    <li>Save the settings and turn <strong>WooCommerce checkout</strong> on. Retain your intended payment policy. Activating WooCommerce or switching the bridge on leaves the saved offline or online policy in place.</li>
+    <li>On <strong>TorqueHarbor → Work Orders</strong> or <strong>TorqueHarbor → Rentals</strong>, find the <strong>WooCommerce checkout</strong> panel if your role permits it. Choose an <strong>Existing online account</strong>, verify the amount shown and enter the <strong>Amount to collect in the selected account currency</strong>. Choose <strong>Create WooCommerce checkout</strong>, then <strong>Open original checkout</strong> when a payment link appears.</li>
+    <li>Compare the original quote with the WooCommerce line amounts, discounts, taxes and total. The order starts pending. A supported payment confirmation can update the linked account and reservation once, subject to their current status and availability.</li>
+  </ol>
+  <p>Grouped visits use TorqueHarbor’s own review and booking flow. The WooCommerce bridge creates an order for an eligible existing account. Adding a visit to the group neither adds a product to the WooCommerce shopping cart nor pays the reservation. Review each appointment and its payment requirements before confirming the group.</p>
+  <p>TorqueHarbor preserves tax-inclusive, tax-exclusive and explicitly untaxed lines when building a mapped WooCommerce order. In a verified example, three product lines and two tax lines produced a net of USD 22.50 after discount, USD 2.70 tax and USD 25.20 due. The order was pending with USD 0.00 paid.</p>
+  <p>If checkout is interrupted, go to <strong>Existing checkouts</strong> and choose <strong>Recover and reconcile original order</strong>. If WooCommerce is inactive, reactivate it to service an existing order. The bridge’s <strong>Off</strong> switch stops new WooCommerce checkout while keeping history and the standalone booking path available. If the original order cannot be found, retain it for review before creating another checkout.</p>
+
+  <h3 id="integrations-email">Email connections</h3>
+  <p><strong>WordPress email</strong> is the default. Set your <strong>Authorized From address</strong>, <strong>Sender name</strong> and <strong>Email transport</strong> in <strong>TorqueHarbor → Advanced → Notifications → Notification email</strong>. Use an address authorized by the selected sender account. To use an optional provider, configure and enable it in <strong>TorqueHarbor → Settings → Notifications</strong>, then choose it under <strong>Email transport</strong> and save.</p>
+  <dl>
+    <dt><strong>Mailgun</strong></dt>
+    <dd>Use the correct <strong>Mailgun region</strong>, verified <strong>Sending domain</strong> and <strong>Private API or domain sending key</strong>. Choose <strong>Mailgun API</strong> as the transport. In <strong>TorqueHarbor → Tools</strong>, use <strong>Test Mailgun connection</strong> to check API acceptance of a test-mode request.</dd>
+    <dt><strong>SendGrid SMTP</strong></dt>
+    <dd>Set up a verified sender and enter the <strong>SendGrid API key with Mail permission</strong>. Use <strong>Test SendGrid SMTP connection</strong> in <strong>Tools</strong> to check TLS and authentication.</dd>
+    <dt><strong>Amazon SES SMTP</strong></dt>
+    <dd>Choose the <strong>SES SMTP region</strong> and enter its <strong>Region-specific SMTP username</strong> and <strong>Region-specific SMTP password</strong>. Verify the sending identity in that region and check any account sending restrictions. Use <strong>Test Amazon SES SMTP connection</strong> in <strong>Tools</strong> to check TLS and authentication.</dd>
+  </dl>
+  <p>Connection tests send no recipient email. To verify mailbox delivery, generate one normal notification to a test address you control. Review <strong>Advanced → Notifications → Delivery history and selected retry</strong> and check the actual mailbox. If acceptance is uncertain, look for the original message or provider record before retrying. See <a href="#notifications">Notifications</a> for service rules and reminders.</p>
+
+  <h3 id="integrations-messaging">SMS, WhatsApp and staff alerts</h3>
+  <p>In <strong>TorqueHarbor → Settings → Notifications</strong>, configure the selected provider. Then open <strong>Service notifications</strong> on the same tab, select an active service and choose its <strong>Customer SMS provider</strong>, <strong>Customer WhatsApp templates</strong> or <strong>Administrator-authorized Telegram staff alerts</strong>. SMS and WhatsApp require the customer’s current consent for service messages. Telegram sends operational alerts to the approved staff chat.</p>
+  <dl>
+    <dt><strong>Twilio SMS</strong></dt>
+    <dd>Enter <strong>Account SID</strong>, <strong>Auth token</strong> and <strong>Authorized sending number (E.164)</strong>.</dd>
+    <dt><strong>Vonage SMS</strong></dt>
+    <dd>Enter <strong>API key</strong>, <strong>API secret</strong>, <strong>Authorized sender ID or number</strong> and the <strong>Webhook signature secret</strong> for SHA-256 HMAC delivery receipts.</dd>
+    <dt><strong>WhatsApp Business Platform</strong></dt>
+    <dd>Use your business account and phone number IDs, supported Graph API version, messaging access token, Meta app secret and webhook verification token. Enter the approved booking, maintenance, pickup and return templates and approved language. Enable the optional unmonitored-channel response only if you want that limited reply.</dd>
+    <dt><strong>Telegram staff alerts</strong></dt>
+    <dd>Use your installation’s bot token, authorized staff chat ID and webhook secret token. Select <strong>I authorize this chat for operational staff alerts</strong>.</dd>
+  </dl>
+  <p>For callbacks the service requires, use the WordPress REST path <code>/wp-json/torqueharbor/v1/messaging/{provider}</code>, substituting <code>twilio</code>, <code>vonage</code>, <code>whatsapp</code> or <code>telegram</code>. Keep the exact status callback URL TorqueHarbor sends with a Twilio message, including its query string. Verify one controlled test workflow against the provider’s status or authenticated delivery callback. Keep transport acceptance separate from a confirmed delivery status. Review the existing attempt before retrying a message with an uncertain result.</p>
+
+  <h3 id="integrations-maps">Maps and mobile travel fees</h3>
+  <ol>
+    <li>Open <strong>TorqueHarbor → Settings → Locations → Google Maps Platform</strong>. Use an account with billing and the required Maps, Places, Geocoding and Routes access. Enter the <strong>Restricted browser API key</strong>, <strong>Restricted server API key</strong>, <strong>Production map ID</strong>, <strong>Public Terms of Use URL</strong> and <strong>Public Privacy Policy URL</strong>. Restrict the browser key to your site and the relevant APIs. Restrict server access by IP and API. Confirm the restrictions, billing and privacy disclosures in the form.</li>
+    <li>For distance-based fees, open <strong>Mobile service areas and travel fees</strong> on the <strong>Locations</strong> tab. Select your location, enter its origin, service-area radius, route limits, included distance, fees and currency. Select <strong>Apply this location service area and travel fee</strong>. Use <strong>Charge both separately calculated route directions</strong> if you bill both legs. Save the location policy.</li>
+    <li>Open a mobile booking and use <strong>Find address with Google Maps</strong> for a test address. Review a quote for an eligible address and one outside your configured area. A failed or blocked route lookup cannot establish a travel fee. When maps and travel pricing are disabled, customers can still enter an address manually for a service that accepts it.</li>
+  </ol>
+
+  <h3 id="integrations-access">Facebook sign-in and form protection</h3>
+  <h4 id="integrations-facebook">Facebook login</h4>
+  <p>In <strong>TorqueHarbor → Settings → Access and protection → Facebook login</strong>, save <strong>App ID</strong>, <strong>App secret</strong> and a <strong>Supported Graph API version (vNN.0)</strong>. Register the installation’s exact OAuth callback ending in <code>/wp-admin/admin-post.php?action=tqh_facebook_callback</code> with the Facebook app. Configure the app for the people you intend to allow to link it.</p>
+  <p>In the <strong>Customer portal</strong>, have a test customer sign in with WordPress first. In <strong>Facebook access</strong>, choose <strong>Link a Facebook account</strong>. Then sign out and verify <strong>Sign in with a linked Facebook account</strong> reaches the same WordPress account. Matching email addresses do not link accounts. Use <strong>Unlink this account</strong> to remove access. WordPress sign-in remains available when the Facebook connection is off or unavailable.</p>
+  <h4 id="integrations-captcha">Cloudflare Turnstile and Google reCAPTCHA</h4>
+  <p>In <strong>TorqueHarbor → Settings → Access and protection</strong>, choose either <strong>Cloudflare Turnstile</strong> or <strong>Google reCAPTCHA v2 checkbox</strong>. Enter the provider’s site key, secret key and <strong>Exact registered website hostname</strong>. Save, then enable one of the two providers. Submit the public booking form with a valid challenge on the registered hostname, and verify it refuses a submission without a valid challenge. When the selected service is misconfigured, the protected form reports that setup is required. Correct the keys and hostname, and retry with a fresh challenge.</p>
+
+  <h3 id="integrations-marketing">Mailchimp, Meta Pixel and Google Analytics</h3>
+  <ul>
+    <li><strong>Mailchimp.</strong> In <strong>TorqueHarbor → Settings → Marketing</strong>, save the <strong>API key</strong> and <strong>Audience ID</strong>. Use a test customer with a verified current email to exercise opt-in and withdrawal in <strong>Promotion preferences</strong>. Check the audience for the corresponding contact update or removal and allow for any provider confirmation. Marketing consent is separate from routine service notifications.</li>
+    <li><strong>Meta Pixel.</strong> On the same tab, save the <strong>Pixel ID</strong> and <strong>Clean public booking page URL (HTTPS, no query or fragment)</strong>.</li>
+    <li><strong>Google Analytics.</strong> Set a dedicated <strong>GA4 measurement ID</strong> and the clean public booking page URL. Disable Enhanced Measurement and Google signals for that stream and confirm both in the settings card.</li>
+  </ul>
+  <p>On the configured public page, check <strong>Optional booking analytics</strong> with consent off and on. Confirm the selected service receives the intended aggregate booking-step events only after consent, without customer, vehicle or booking details. Unchecking the provider revokes consent for that page visit. Booking remains available without analytics.</p>
+
+  <h3 id="integrations-calendars">Calendar downloads, subscriptions and availability import</h3>
+  <ol>
+    <li>Go to <strong>TorqueHarbor → Advanced → Integrations → Calendars and local automation</strong>. Select <strong>Enable individual ICS downloads and local subscriptions</strong>. Turn on appointment QR or notification attachments separately if needed. To attach an event, also set <strong>Attach calendar event when Calendar attachments are enabled</strong> for the service in <strong>Settings → Notifications → Service notifications</strong>.</li>
+    <li>In <strong>TorqueHarbor → Tools → Calendars and local automation</strong>, use <strong>Download ICS</strong> for an individual appointment. If enabled, <strong>Download appointment QR</strong> contains that appointment’s calendar data.</li>
+    <li>To subscribe, use <strong>Private calendar subscriptions</strong>. Give the subscription a name, UTC expiry and the smallest appropriate <strong>Calendar scope</strong>. Choose <strong>Create private subscription</strong> and paste the private URL into your calendar client’s subscription field. Confirm the correct events and time zone. The client reads a feed from this site. Changes to the client’s calendar do not write back to TorqueHarbor.</li>
+    <li>To block availability from an exported calendar, open <strong>Import calendar availability</strong>. Choose a <strong>Resource</strong>, upload a <strong>Local iCalendar file</strong> up to 1 MiB, and set its floating/all-day time zone and UTC review window. Choose <strong>Preview busy times and conflicts</strong>, then <strong>Apply selected busy times</strong> for eligible entries. Existing reservations remain in place.</li>
+  </ol>
+  <p>Anyone with a subscription URL can see the feed’s limited details until expiry or revocation. Keep it private and revoke a lost or exposed URL in <strong>Private calendar subscriptions</strong>. Clients may keep previously downloaded events. If a preview expires or availability changes, preview the file again before applying it.</p>
+
+  <h3 id="integrations-api">Local REST API and Claude Desktop</h3>
+  <p>In <strong>TorqueHarbor → Advanced → Integrations → Calendars and local automation</strong>, turn on <strong>Enable scoped local REST API credentials</strong>. In <strong>TorqueHarbor → Tools → Calendars and local automation → Local API credentials</strong>, enter a name, UTC expiry and only the required operation scopes, then choose <strong>Create credential and show once</strong>. Keep the token private. The credential uses its issuing account’s permissions and ownership rules.</p>
+  <p>Send requests over HTTPS with <code>Content-Type: application/json</code> and <code>Authorization: Bearer &lt;TOKEN&gt;</code>. Read requests use POST at <code>/wp-json/torqueharbor/v1/local/read</code>. For example, with the appropriate booking read scope:</p>
+  <pre><code>{"operation":"bookings.list","input":{"type":"booking","limit":20,"offset":0}}</code></pre>
+  <p>Write requests use POST at <code>/wp-json/torqueharbor/v1/local/write</code> and require the current record revision where applicable and a <code>key</code> for the exact operation. Reuse that key only for the same input. After a lost response, review the current record before starting another operation. Revoke a misplaced credential in <strong>Local API credentials</strong> and create a replacement. Supported operation names and examples are in the installed plugin’s <code>includes/Integrations/MCP/SETUP.html</code>.</p>
+  <p>For Claude Desktop, also turn on <strong>Enable installation-owned Claude Desktop / MCP tools</strong>. In <strong>Tools → Calendars and local automation → Claude Desktop / MCP setup</strong>, get the installed script path and WordPress root. Use PHP 8.3 CLI as the local command and the plugin’s <code>stdio.php</code> as its only script argument. Set <code>TQH_WORDPRESS_ROOT</code> and <code>TQH_MCP_TOKEN</code> in the private client environment. The token needs <code>mcp</code> plus the specific operation scopes you intend to use. Restart the client and verify a permitted read from that installation before enabling writes. The local protocol was tested separately. An actual Claude Desktop session still needs verification on the installation owner’s computer.</p>
+
+  <h3 id="integrations-builders">WordPress blocks, Elementor and WPBakery</h3>
+  <p>Put the booking form, service catalog or customer portal on a WordPress page. Start with an active service, suitable locations and vehicles, and a test appointment. Then choose the page editor you use.</p>
+  <dl>
+    <dt><strong>WordPress block editor</strong></dt>
+    <dd>In the block inserter, search for <strong>TorqueHarbor booking</strong>, <strong>TorqueHarbor service catalog</strong> or <strong>TorqueHarbor customer portal</strong>. Add the block and configure <strong>View settings</strong>.</dd>
+    <dt><strong>Elementor 4.3.6</strong></dt>
+    <dd>With Elementor active, open <strong>Edit with Elementor</strong> and search for TorqueHarbor in the widgets panel. Insert the booking, service catalog or customer portal widget. Use <strong>View settings</strong> in the widget’s <strong>Content</strong> tab.</dd>
+    <dt><strong>WPBakery 8.5</strong></dt>
+    <dd>With WPBakery active, add <strong>TorqueHarbor view</strong> from the <strong>TorqueHarbor</strong> category. Choose <strong>Booking</strong>, <strong>Service catalog</strong> or <strong>Customer portal</strong> under <strong>View</strong>, set its options and save the element.</dd>
+  </dl>
+  <p>Where available, WordPress widget areas can use the <strong>TorqueHarbor view</strong> widget. You can also use the WordPress Shortcode block with <code>[torqueharbor_booking]</code>, <code>[torqueharbor_catalog]</code> or <code>[torqueharbor_portal]</code>.</p>
+  <p>Use the relevant <strong>Service</strong>, <strong>Service category</strong>, <strong>Location</strong> or <strong>Vehicle category</strong> filters, then save the page. Reopen the editor to verify saved settings and visit the published page as a customer. Open a catalog result and check that the eligible selection carries into booking. Test the portal with the intended customer account. If a view cannot find an item, check its active status, visibility and the embed’s selected filters before publishing.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="demos" aria-labelledby="demos-title">
+  <h2 id="demos-title">Functional demonstrations</h2>
+  <p>The demonstrations create actual linked training records through TorqueHarbor's normal rules. They are useful for learning the workflow on staging. They are not a public page import, a reset button or a claim that physical work or external payments occurred.</p>
+  <h3 id="demos-load">Load the eight examples</h3>
+  <ol>
+    <li>Sign in with an account authorized to import and manage the required customer, vehicle, catalog, booking, rental and work-order records.</li>
+    <li>Open <strong>TorqueHarbor → Tools → Functional demonstrations</strong>.</li>
+    <li>Read the scope, then select <strong>Create these eight training examples in this installation, with all messages off.</strong></li>
+    <li>Select <strong>Load functional demonstrations</strong>. Review the actual success or failure for each example and the current-state table.</li>
+  </ol>
+  <p>Each example receives its own clearly marked <strong>Demo –</strong> customer, vehicle, service, location and applicable capacity. Demonstration prices and refundable security are zero. Communications are off, and existing business data and policies remain intact.</p>
+  <table>
+    <caption>The eight training examples</caption>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Examples</th><th scope="col">What to inspect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Appointment</th><td>Demo – Oil service; Demo – Safety inspection</td><td>The linked reservation, work order, checklist and completion history. Safety inspection also demonstrates an explicitly approved zero-price labor scope.</td></tr>
+      <tr><th scope="row">Session</th><td>Demo – Vehicle care workshop; Demo – Fleet briefing</td><td>The participant-capacity reservation and its recorded training work.</td></tr>
+      <tr><th scope="row">Diagnostic request</th><td>Demo – Noise diagnosis; Demo – Warning light assessment</td><td>Noise diagnosis remains an assessment in progress. Warning light assessment demonstrates a linked follow-up booking and completed training work.</td></tr>
+      <tr><th scope="row">Rental</th><td>Demo – Compact day hire; Demo – Utility hire</td><td>The selected company vehicle, planned UTC range and explicit pickup/return observations.</td></tr>
+    </tbody>
+  </table>
+  <h3 id="demos-advance">Advance an example deliberately</h3>
+  <ol>
+    <li>Use its Calendar or Rentals link to inspect the current record. Return to the demonstration table.</li>
+    <li>Select <strong>Record the simulated training workflow</strong> for that example.</li>
+    <li>Select <strong>Advance demonstration</strong>. This records the indicated approvals, work or rental observations; it does not merely animate the screen.</li>
+    <li>Review the current outcome and linked work order where present. Recorded reports explicitly identify the work as training.</li>
+  </ol>
+  <p>Rental pickup is unavailable before the displayed UTC start. Wait until that real time, then reload the page to enable the action. A negative checklist answer does not invent a physical return or a charge.</p>
+  <h3 id="demos-reuse">Repeat loads and changed examples</h3>
+  <p>Loading again reuses the same eight examples and keeps their recorded progress. It does not reset completed work. Advancement checks the current linked record; if you have changed that record, review the reported refusal rather than trying to force it back to an earlier state. Treat demonstration records as real stored training data, and use the ordinary authorized record controls when managing them.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="troubleshooting" aria-labelledby="troubleshooting-title">
+  <h2 id="troubleshooting-title">Troubleshooting</h2>
+  <p>Start with the visible error and the current saved record. Preserve the operation reference and the time of the incident. If a response was interrupted, establish what was recorded before repeating an action, especially a booking, charge, refund or notification.</p>
+  <h3 id="troubleshooting-activation">Activation or missing administration pages</h3>
+  <p>Check that the plugin is active, the web server uses PHP 8.3 and WordPress meets the minimum version. An activation/schema error can require database permissions or a hosting correction. If activation succeeded but a menu or action is absent, verify the signed-in account's actual capabilities and assigned records. Do not grant broad administrator access simply to bypass an ownership restriction.</p>
+  <h3 id="troubleshooting-availability">No services or available slots</h3>
+  <p>Review the service's active state, visibility, mode and eligible customer, vehicle, category and location. Then check service resource requirements, resource links, schedules, exceptions and existing occupancy. Verify the location and display time zones before comparing dates. A diagnostic assessment is not automatically an occupied appointment. See <a href="#services">services</a> and <a href="#appointments">appointments</a>.</p>
+  <h3 id="troubleshooting-stale">Expired forms, quotes or changed totals</h3>
+  <p>Keep the values you entered and follow the interface's refresh/retry guidance. Reopen the current form or obtain a fresh quote, review the refreshed availability and authoritative totals, and submit only after confirming the current terms. An expired quote cannot be extended by changing the browser clock. Repeated rejection after refreshing needs investigation of the current record and policy, not repeated blind submission.</p>
+  <h3 id="troubleshooting-payments">Pending or unresolved payment</h3>
+  <p>Inspect the financial account and recorded provider reference. A redirect, missing response or provider connection error does not prove payment or failure. Do not start another payment merely because the first screen did not finish. Reconcile the existing attempt through the documented provider workflow. Turning a payment connection off stops new checkout; it does not erase existing attempts or remove the need to reconcile them. See <a href="#finance">finance</a> and <a href="#integrations">payments</a>.</p>
+  <h3 id="troubleshooting-notifications">Notification not received</h3>
+  <p>Check that the event is still eligible, its notification policy and recipient are correct, scheduled processing is operating, and the chosen transport is configured. Review <strong>Advanced → Notifications → Delivery history and selected retry</strong>. A queued or locally accepted message is not proof that it arrived in the recipient's inbox. Review provider delivery information and spam filtering before retrying. Uncertain, accepted or already processing messages must not be treated as ordinary retryable failures. See <a href="#notifications">notification status and retries</a>.</p>
+  <h3 id="troubleshooting-portal">Portal or popup appears empty</h3>
+  <p>Open the interface using its actual trigger if popup mode is enabled. Sign in as the intended account and check its explicit customer/staff link. A signed-in account with no owned customer record can legitimately have an empty profile. Do not attach another customer's records just to fill the screen. For a missing preselected choice, check that it remains active, visible and compatible with the page's filters.</p>
+  <h3 id="troubleshooting-files">Protected files or documents cannot be opened</h3>
+  <p>Use an authorized account and a fresh link from the record. Deleted files and another customer's files are not available through copied links. Check the allowed file type and size shown by the upload control. If previously stored evidence becomes unreadable after a move or restore, preserve the database, protected files and original configuration/key material and request help; do not replace encrypted files or keys experimentally. Before issuing a financial document, complete the required seller details. See <a href="#finance">documents</a> and <a href="#roles-privacy">file access</a>.</p>
+  <h3 id="troubleshooting-interface">Interface, cache or integration errors</h3>
+  <p>Confirm the problem on a staging copy with the relevant supported editor/host and current service configuration. Review browser errors and the site's private server log with your administrator. Keep diagnostics out of customer pages. Check caching rules for session, private portal and time-sensitive booking responses. If testing an extension conflict, change one item at a time on staging, keep a rollback, and preserve the original error. Never paste complete logs, credentials or customer records into a public support post.</p>
+  <p>If the cause remains unclear, use <a href="#support">the support checklist</a> instead of deleting records, changing timestamps or rerunning a financial action.</p>
+</section>
+
+<section class="tqh-doc-chapter" id="support" aria-labelledby="support-title">
+  <h2 id="support-title">Support</h2>
+  <p>TorqueHarbor is authored by <strong>Eduardo Silveira Rios</strong>. Use <strong>TorqueHarbor → Support</strong> or open <a href="https://codecanyon.net/user/webdesigntrade" target="_blank" rel="noopener noreferrer">the author's CodeCanyon profile</a> for the available support contact options.</p>
+  <h3 id="support-request">Prepare a useful request</h3>
+  <ul>
+    <li>Your TorqueHarbor version, WordPress version and actual web-server PHP version.</li>
+    <li>The affected workflow and page, the user's role, and the smallest steps that reproduce the problem.</li>
+    <li>The exact visible error, incident time and time zone, and a sanitized record or operation reference where relevant.</li>
+    <li>What you expected, what was actually saved, and whether the issue also occurs on staging.</li>
+    <li>Versions of relevant optional integrations, and whether the issue concerns a local workflow, a test account or a live provider.</li>
+  </ul>
+  <h3 id="support-privacy">Protect your information</h3>
+  <p>Do not send passwords, API secrets, cookies, payment-card information, complete database exports or unredacted customer files. Redact screenshots and diagnostic extracts. Keep original evidence privately so that your administrator can review it if needed. Share access only through a separately agreed secure process with the minimum permissions required.</p>
+  <h3 id="support-checklist">Before changing a live installation</h3>
+  <p>Take a recoverable backup, review the current record and follow the relevant chapter. Avoid duplicate payment, booking or delivery attempts while a result is unresolved. Support information and local validation do not replace confirmation from your bank, payment provider or message recipient when the outcome depends on that service.</p>
+</section>
+      </div>
+    </main>
+  </div>
+  <footer class="tqh-doc-footer">
+    <div class="tqh-doc-footer-inner">
+      <p>TorqueHarbor &middot; User guide</p>
+      <p><a href="#tqh-guide-top">Back to top</a> &middot; <a href="#support">Support</a></p>
+    </div>
+  </footer>
+</body>
+</html>

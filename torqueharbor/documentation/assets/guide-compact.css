@@ -1,0 +1,5 @@
+/* TorqueHarbor guide: additive layout for widths above 780px through 1000px. */
+.tqh-doc-header-inner, .tqh-doc-layout, .tqh-doc-footer-inner { padding-right: 28px; padding-left: 28px; }
+.tqh-doc-layout { gap: 28px; }
+.tqh-doc-sidebar { flex-basis: 210px; width: 210px; }
+.tqh-doc-chapter { padding: 26px; }
