@@ -1,9 +1,5 @@
 # Security policy
 
-## Current status
-
-TorqueHarbor is in development and has no published installable release. There is no released-version support range to list yet. This repository does not claim a completed security assessment, a bug bounty or a guaranteed response time.
-
 ## Reporting a vulnerability
 
 Contact [Eduardo Silveira Rios through the webdesigntrade author profile](https://codecanyon.net/user/webdesigntrade). Use an available private contact option. If no private option is available, request a private reporting channel with a high-level subject only; do not send vulnerability details in public comments or issues.

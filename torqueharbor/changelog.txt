@@ -1,0 +1,41 @@
+1.0.0
+
+Initial release
+
+Reservations and service catalog
+- Added appointment, participant-capacity session, diagnostic request and individual-vehicle rental workflows.
+- Added services, categories, locations, resource requirements, schedules, exceptions and current availability checks.
+- Added time-limited quotes, booking approval and lifecycle controls, grouped visits, recurrence, packages, waitlists, coupons and vouchers.
+- Added Calendar and schedule views, filtered exports and individual calendar downloads with local date/time presentation and UTC event boundaries.
+
+Customers, vehicles and service work
+- Added explicit customer/account ownership, vehicle relationships, vehicle categories, odometer and engine-hour readings.
+- Added configurable customer fields, protected evidence files, diagnostic leads, deliberate customer merge previews and archive-preserved history.
+- Added work orders, estimates and approvals, staff assignments, inspection checklists, progress, performed-service history and maintenance reminders.
+- Added rental eligibility, policy snapshots, pickup/return checklists and refundable-security accounting.
+
+Finance and documents
+- Added financial accounts, charge and balance reconciliation, payment/deposit policies, held-security application and explicit refund/release workflows.
+- Added seller identity settings and generated financial documents with PDF and structured document output.
+- Added provider-specific payment connections for Stripe, PayPal, Authorize.net and Square, with authenticated status and receipt handling.
+- Added optional WooCommerce checkout with joined booking/account records and preserved line-level discounts and mixed taxes.
+
+Customer access and communications
+- Added public booking, catalog and portal interfaces, inline and popup display, and shared filtering/preselection controls.
+- Added customer and staff access boundaries, privacy export/erasure and retention controls that preserve required operational and financial history.
+- Added notification policies, delivery history, selected eligible retries, maintenance notifications and optional email/messaging connections.
+- Added optional maps, marketing, social-access and anti-spam integrations with saved connection settings and setup status.
+
+Administration and training
+- Added the TorqueHarbor navigation, task-based Settings categories, Advanced tabs, scoped Tools, Export/Import, Instructions and Support.
+- Added functional demonstrations: eight linked training examples, zero prices/security, communications off and explicit recorded advancement.
+- Added scoped JSON portability with preview, validation and deliberate import actions.
+
+Compatibility and localization
+- Added native standard WordPress/Gutenberg, Elementor and WPBakery Page Builder interfaces using shared display behavior.
+- Validated WordPress 7.1.4 and PHP 8.3.35, with optional host checks on WooCommerce 11.2.1, Elementor 4.3.6 and WPBakery Page Builder 8.5.
+- Added translatable English source strings and a POT catalog; verified ordinary WordPress locale switching with English plugin fallback.
+- Supported scope is standard single-site WordPress with a left-to-right interface and PHP 8.3.
+
+External service verification
+- Local validation covers implemented workflows and provider request/status handling. Live provider connectivity, message arrival and financial settlement require the installation's own valid service setup and separate verification.

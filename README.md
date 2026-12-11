@@ -1,27 +1,28 @@
 # TorqueHarbor
 
-TorqueHarbor is an in-development premium WordPress plugin for vehicle maintenance, work orders and vehicle rentals.
+TorqueHarbor is a WordPress plugin for vehicle maintenance, work orders and individual-vehicle rentals. Manage customers and vehicles, schedule service appointments, prepare estimates, and track maintenance history and rental reservations. Publish a booking form, service catalog or customer portal on your WordPress site.
 
-The intended product connects customer and vehicle records with service appointments, estimates, repair history, preventive maintenance and individual-vehicle rental reservations. These describe the product's direction; they are not a list of released or verified features.
+## Requirements
 
-## Availability
+- WordPress 7.1 minimum. Tested with WordPress 7.1.4.
+- PHP 8.3. Tested with PHP 8.3.35.
+- An optional integration requires its associated service or WordPress plugin. See the guide for tested versions and instructions for verifying your own service connections.
 
-No installable release is published by this repository yet. Installation instructions, release notes and confirmed compatibility information will accompany a release. A GitHub source archive is not an installable plugin package.
+## Installation and documentation
 
-Development targets PHP 8.3 and a standard WordPress installation with a left-to-right interface. This target is not a compatibility certification or a production-readiness claim.
+The plugin version is 1.0.0. To install, open **Plugins → Add New Plugin → Upload Plugin** in WordPress. Select `torqueharbor-1.0.0-installable.zip`, choose **Install Now**, then **Activate Plugin**. GitHub’s automatic source archives contain the repository layout.
 
-## Author and contact
+Open **TorqueHarbor → Instructions** for the quick reference or **Docs** in the TorqueHarbor header for the full guide. The repository copy contains the [customer guide](torqueharbor/documentation/index.html) and [changelog](torqueharbor/changelog.txt).
+
+## Author and support
 
 TorqueHarbor is maintained by **Eduardo Silveira Rios**.
 
-- Repository: [eduardosrios/plugindev15](https://github.com/eduardosrios/plugindev15).
-- Author and support contact: [webdesigntrade on CodeCanyon](https://codecanyon.net/user/webdesigntrade).
-- Security reports: follow [SECURITY.md](SECURITY.md); keep vulnerabilities and customer data out of public issues.
-
-No marketplace item listing, purchase availability or support response time is claimed here.
+- Support: [webdesigntrade on CodeCanyon](https://codecanyon.net/user/webdesigntrade).
+- Vulnerability reports: follow [SECURITY.md](SECURITY.md) for private reporting.
 
 ## Participation and licensing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [CONTRIBUTORS.md](CONTRIBUTORS.md) before participating.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-[LICENSE](LICENSE) explains the GPL-covered code and documentation, the treatment of separable assets and third-party notices. The full GNU GPL version 2 is included in [COPYING](COPYING).
+[LICENSE](LICENSE) explains the GPL-covered code and documentation, separable assets, and third-party notices. [COPYING](COPYING) contains the full GNU GPL version 2 terms.

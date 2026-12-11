@@ -1,7 +1,5 @@
 # Contributing to TorqueHarbor
 
-TorqueHarbor is in development. There is no published installable release or complete contributor setup guide yet.
-
 ## Reports and proposals
 
 For a reproducible defect, describe the expected result, actual result, relevant version or commit, WordPress/PHP versions and the smallest steps that demonstrate it. Include only the logs or screenshots needed to explain the issue, with private data removed.
